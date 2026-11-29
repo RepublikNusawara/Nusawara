@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-28T00:21:53+11:00",
-  "penduduk": 427,
+  "updatedAt": "2026-11-29T12:20:36+11:00",
+  "penduduk": 431,
   "warga": {
     "110_rey_masteryo.a": {
       "username": "110_rey_masteryo.a",
@@ -524,6 +524,13 @@
       "username": "ch3rriess___",
       "niwn": "NUS-000258",
       "terdaftar": "15 Nov 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "chanrenz04": {
+      "username": "chanrenz04",
+      "niwn": "NUS-000429",
+      "terdaftar": "28 Nov 2026",
       "houseId": null,
       "follow": null
     },
@@ -1143,6 +1150,13 @@
       "houseId": null,
       "follow": null
     },
+    "irsyada": {
+      "username": "irsyada",
+      "niwn": "NUS-000431",
+      "terdaftar": "28 Nov 2026",
+      "houseId": null,
+      "follow": null
+    },
     "iruzz": {
       "username": "iruzz",
       "niwn": "NUS-000137",
@@ -1577,6 +1591,13 @@
       "houseId": null,
       "follow": true
     },
+    "masedimas2901": {
+      "username": "masedimas2901",
+      "niwn": "NUS-000430",
+      "terdaftar": "28 Nov 2026",
+      "houseId": null,
+      "follow": null
+    },
     "matowkyyy.071126": {
       "username": "matowkyyy.071126",
       "niwn": "NUS-000133",
@@ -1982,6 +2003,13 @@
       "terdaftar": "13 Nov 2026",
       "houseId": null,
       "follow": true
+    },
+    "raven": {
+      "username": "raven",
+      "niwn": "NUS-000432",
+      "terdaftar": "28 Nov 2026",
+      "houseId": null,
+      "follow": null
     },
     "rehan_alfa_rizi": {
       "username": "Rehan Alfa Rizi",
@@ -3007,19 +3035,19 @@
     }
   },
   "billboards": {
-    "BHR-MAWAR-001": {
-      "kind": "text",
-      "title": "AdamJohnAaro",
-      "sub": "The Phantom Thieves of Hearts",
-      "bg": "#1f3a5f",
-      "fg": "#ff0000"
-    },
     "BACKDROP": {
       "kind": "text",
       "title": "Republik Nusawara",
       "sub": "",
       "bg": "#1f3a5f",
       "fg": "#ffffff"
+    },
+    "BHR-MAWAR-001": {
+      "kind": "text",
+      "title": "AdamJohnAaro",
+      "sub": "The Phantom Thieves of Hearts",
+      "bg": "#1f3a5f",
+      "fg": "#ff0000"
     }
   },
   "rumah": {
@@ -4032,6 +4060,7 @@
     "centyll.me": "88c096606cc6ecdbc514cde505b351531ea99f33289b7afd69340dfbc815d9dc",
     "ceo_gntng_11": "33c95085cc6e41a8d82c33a804bf8864a29fcfd405106c89468fdd1fa0283f2b",
     "ch3rriess___": "549927a13f5d2483e78263f6682b05336883a093c01611e2f725b4c0d9031439",
+    "chanrenz04": "4581d88ed747b154e100f3d0b3ded139184214c4e83934bcfa76574fbec10281",
     "chsyaahering_": "1caa2a6d5228ae4064645666f4e81751509d5b9a738dbd5b5d7f3bbc7d7c0cb4",
     "cik_am_18": "c2f2147580687b22319b2df79ddaf171c872558fc66d25d36d9a6112138a030f",
     "cristian12": "744cb4e8055f42fe86c2093f120b5ccd838fb2b637fb175e06c53ac8f5144603",
@@ -4118,6 +4147,7 @@
     "intanangraeni": "cf4f0cbefff8fd1e3bc4fe5d3d2fdcd79b643e2aee9d656935bf86d9d3cfa3aa",
     "irawati": "3acdaf8dd266b5ff4cc0e669da3cb11b7f9f931e620a00cb60471841b600a65a",
     "irfan94908": "abedadb25632d92e2ca65161792844b1e06d4b2224fa57e45caab2d2f0603fb4",
+    "irsyada": "f25463af13ed17e7acde6c998628191a43119badce81c504fe5b1f796cd796e4",
     "iruzz": "823b65c35ff7c3350b91da1a379c05868a5365cbdfe77752d0b4b890e0592d54",
     "itsme.violaw": "4c91f186472895a9811a7583788fc206779c1dba4d2c09586c1a5ecbd015e58b",
     "izaa": "56df38831b5c7ab04578c886d4950e9b01bee6d7b5d78a285235bd29e6f0391e",
@@ -4174,6 +4204,7 @@
     "marr_aja29": "78da43aa8200ca3826a96944c45e184d27a6099d0f1007ecf74a0cb2af1f08c8",
     "martin": "c1ffb90eef73800a7a47c6d27a57b45263fcecd27741ef21e8b471fc9a616f3b",
     "martunis": "8956256af474282c11c67dd953488e7fc3ddb431d26a02abeb808642e568a764",
+    "masedimas2901": "0b10f0c2d123c0b55244b04b5d6db2a6dd3bf4cf80fb28419f17702389357f47",
     "matowkyyy.071126": "8c487d519784f1b64e21f519d7e6582181a9e5cdf00eff33af419053034ded07",
     "matr90973gmail.com": "26b90199b10a9e949acbaee80e4cbbd3408260552a20b6409b49a3fda6efd861",
     "maulrajinmengaji": "cd63e6079d816da404b63209d7343547a6057a4f9a6e31c768db1b7e710fff28",
@@ -4232,6 +4263,7 @@
     "ramnzzz": "00677c26cd8917281b7528ec9c006b9b1d4c63dbca3bb10a6137ef4a94bfc58a",
     "rangga": "4e4e5199e233d296ec1876d0d6938ad96dc9441333f0d67929330b8e935229a9",
     "rapaaa_105": "5011d6769adf472b5913bfeba6058b2cf1f9e915d257ec39ad8b90197967d3b9",
+    "raven": "2068cc87ff0e65d1c060425b03245bd7c6859ab5384d927c5b579e81c95a3c0c",
     "rehan_alfa_rizi": "40f0c9240b1266354b32abc35fc73b33c2dddc8fc463d24fb9609ecd813d75b2",
     "rehanalfarizi": "aef819a862064c2092f2dfca9eaa72db210eb42e98124c2cfd952c37f3b2ad91",
     "rendra_ayoga": "acc3ed32c7ef1348bba3d39b54c2ff86a1557fa3cf9c08408c0bf516047a047f",
