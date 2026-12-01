@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-02T00:27:32+11:00",
-  "penduduk": 571,
+  "updatedAt": "2026-12-02T06:23:43+11:00",
+  "penduduk": 578,
   "warga": {
     "110_rey_masteryo.a": {
       "username": "110_rey_masteryo.a",
@@ -58,6 +58,13 @@
       "houseId": null,
       "follow": true
     },
+    "___zahra06": {
+      "username": "___zahra06",
+      "niwn": "NUS-000576",
+      "terdaftar": "1 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
     "__v4nnnnn__": {
       "username": "__v4nnnnn__",
       "niwn": "NUS-000036",
@@ -103,6 +110,13 @@
     "aa_aca": {
       "username": "aa_aca",
       "niwn": "NUS-000485",
+      "terdaftar": "1 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "aaaca": {
+      "username": "aaaca",
+      "niwn": "NUS-000577",
       "terdaftar": "1 Des 2026",
       "houseId": null,
       "follow": null
@@ -656,6 +670,13 @@
     "bangsat54_": {
       "username": "bangsat54_",
       "niwn": "NUS-000443",
+      "terdaftar": "1 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "bangsat54__": {
+      "username": "bangsat54__",
+      "niwn": "NUS-000575",
       "terdaftar": "1 Des 2026",
       "houseId": null,
       "follow": null
@@ -1220,6 +1241,13 @@
       "houseId": null,
       "follow": null
     },
+    "fathinrtf": {
+      "username": "fathinrtf",
+      "niwn": "NUS-000573",
+      "terdaftar": "2 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
     "fauzan_jr4": {
       "username": "fauzan_jr4",
       "niwn": "NUS-000499",
@@ -1475,6 +1503,13 @@
     "hania_syakira": {
       "username": "hania_syakira",
       "niwn": "NUS-000552",
+      "terdaftar": "1 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "haniasyakira": {
+      "username": "haniasyakira",
+      "niwn": "NUS-000579",
       "terdaftar": "1 Des 2026",
       "houseId": null,
       "follow": null
@@ -3894,6 +3929,13 @@
       "houseId": null,
       "follow": null
     },
+    "yu_aja": {
+      "username": "yu_aja",
+      "niwn": "NUS-000574",
+      "terdaftar": "2 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
     "yuda_pratama": {
       "username": "Yuda Pratama",
       "niwn": "NUS-000116",
@@ -3978,6 +4020,13 @@
       "houseId": null,
       "follow": null
     },
+    "zidan_jul14n__": {
+      "username": "zidan_jul14n__",
+      "niwn": "NUS-000578",
+      "terdaftar": "1 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
     "zuhana": {
       "username": "zuhana",
       "niwn": "NUS-000032",
@@ -4015,19 +4064,19 @@
     }
   },
   "billboards": {
-    "BACKDROP": {
-      "kind": "text",
-      "title": "Republik Nusawara",
-      "sub": "",
-      "bg": "#1f3a5f",
-      "fg": "#ffffff"
-    },
     "BHR-MAWAR-001": {
       "kind": "text",
       "title": "AdamJohnAaro",
       "sub": "The Phantom Thieves of Hearts",
       "bg": "#1f3a5f",
       "fg": "#ff0000"
+    },
+    "BACKDROP": {
+      "kind": "text",
+      "title": "Republik Nusawara",
+      "sub": "",
+      "bg": "#1f3a5f",
+      "fg": "#ffffff"
     }
   },
   "rumah": {
@@ -4976,6 +5025,7 @@
     "82_syaa": "91779b71c54c1404f9ed8d2228532796734a5429e04e8f4d05ae386574850234",
     "8_2_11_tgh": "6ad015cb47c810e9b6bbdb8b103befac71b9d6b9a13e52b3b572eb855c066636",
     "_12k1la": "747f5134f9141de7e4fd3f676391b2024a5b4964953bc13c0635c2f87a4bd8a7",
+    "___zahra06": "10555593e19c9f5d3b91170e2d977011272b7c0f5df837ebdff958416598cd15",
     "__v4nnnnn__": "cb9dc84fb4b18985fc32ea7c1060795f3c94ac319946e930124edd341bafff5d",
     "_ayaaeriee": "294ad840e9b6f5363cc790f87d40086dbb7e20094e1571fd9363e617b76c405c",
     "_muhamadrayhann": "a99147ab82e45547cc98efbd27c179f18a7c5e4cb8b74b749bf9c54b806c9126",
@@ -4983,6 +5033,7 @@
     "_petoongg_": "354a38aefe600f47ae8c6781bb0ca1d73543a38c603a64db42ec80fd414cad25",
     "_zahra06": "a0f8549c0e3a27ad66b60b9f8733472453ad6e8c56f5de2a2806541f11b01f9e",
     "aa_aca": "2056377495329dfeed283450bd2081addacf0d8ee5524095d5c08dcdc36e2bba",
+    "aaaca": "0d13cb62942b2f8b3f99045f4c7c0d6571475703884a89529b211ac9fb57167f",
     "aadamaalto": "905008150fae3ade87919f072ec20fafba3e475e23dd8e28d4c602c40a207024",
     "aatlorenza": "7948497c69c9159a56311ec0830f6fc2aba1bbbe1fc457a7b66cf12f90c050d6",
     "abdillahyusufprima": "d65ad6f9e75b2725bb85e1b930dc90863989ca74b720cb5678122fce8b688bac",
@@ -5051,12 +5102,15 @@
     "auliaa_prmta": "6d0aef895d50efa982b72c6e9ff422a6f773e2f44ec01bcef6264b352480da30",
     "auradw.ihendika": "bb7851cb33f2579633a76dcf748d5a1fab49dfc4224e90dad4850ec51e676486",
     "aza_m1009": "d80d6940bc5f5440f26c69f479568032bcb14ccd4a5d71a2ed362bc1d5fa4bc8",
+    "azharaiko3gmail.com": "64953d15e6627559f62041811f5a2f27b61ec36287367bca191bad9141c8f279",
     "azizah_khansa02": "8c07e6d6481e0bad5bba4f264663c3f9450e693a051f0d2cf84f99eba53e578f",
     "azkayra": "57f74a7f192e07e472739d923ad6d05778255a6f984961952fd7be695b1a2fc1",
     "azkyhftihafhri": "1dd80c923e0c25826cffc8bfab0888b4631995662d6519f5ace0009a47b719d9",
     "bajrilstyle": "31f23aecbe77616a49f417467ccdd4f1e30c3e4ab2ed4ff3cdd91f46f25d483b",
+    "bakrisaepul75gmail.com": "3fb3844da00e281ad1d93e555b2f0079af0f80011ee4a192eb281255290da3ab",
     "bangrajab84": "028c1ee16afbfda45a4b00f288d7fbf65cbcb5f6fdd5e0fbf15f9862a3830128",
     "bangsat54_": "66294aac9be4e657a0ad5244940475fcfd547504414ef654a9e7d32b8e094672",
+    "bangsat54__": "10878dbd8d89946a02110bdc8d558c3e2499cf4de90d8ad1b59f8400ca8a6ba5",
     "banyu_santaa": "e4d40e8f4d4afece84810dc00abfac99ecdb3da93553b2abcf2b54eb8f232651",
     "barudak6b": "94fe5621e24bc4575d845f96f82851d01a3be5944e59e925fee9219059ee1bda",
     "bexze88": "7aa6c8a8e9028b192b5739e7e8cbfd4cacb62d274732583d55b606bdc8d09c92",
@@ -5107,6 +5161,7 @@
     "eh_eh_eh": "322f808400e4f5bfed3985f983c243e9b96a8d83f57aa46db9e871072fc71c64",
     "ehan": "34c394ca087bccbe48da3ac96f2768174efab97458aac1a64bb566b7f2b8dd6f",
     "eheheh": "0b5cb37e6ad122f224bbcaf83b9c9cd06c2d2c6d540bc00ae907be8365ff97ab",
+    "eka381343gmail.com": "ccf93f98ea2561823e4bb14b568f45652706d9a119c433a7b2b51ac89d1f54ec",
     "ekaputri": "c6f18bfb4f39f416393bee412829d388603d90c9d06ad041616a20481b0a7438",
     "el_ysiaaaa": "e155defb5a574190e55d29368a112fb045d41d39e376d82a13654ca062b6156e",
     "elfrado.mrbnn": "fd34ea99891fd0694a52831b07607dee27fe577bd15b46cd1c8b56988e7c9cd4",
@@ -5115,6 +5170,7 @@
     "elll_elll_____": "caace69bf0fd0b6f52f84bfc909f71d505916cd52d10652c1d27299b81e0d641",
     "elva0206": "fb8ab0c684aebc47e706f81a3188c7105077cf2bea1e61502caffcf20cacd3c7",
     "empidorego": "5ba486b95dbda899fc00d9c1e84c4c79f9baf0e3e4d2d5b2eae5f30bf659068f",
+    "eniekavandrogmail.com": "20b665ed80f7763f8f4d6fc2ec5a0557da06ef6aa8a73ad8cc556258d76b91c6",
     "erikaerikahutauruk": "661f74fd7dbc0ac176bbbe4f4bf9fbee0ff1b8126b790c87e1fa584476018b91",
     "erlanggamakanserangga": "a4ac6319100010a5173733dfc2644b603b09b97550abd195b9ec22f8119b3708",
     "ethernalkyzenruzz": "6b1b2b0bc2ae5bb42321f13eef958a69ba82707eeb609e9d41fb015362715872",
@@ -5133,6 +5189,7 @@
     "fannz_dzzy": "301b86b0dc639e660ed018f6bdaa2c5ab4215eb1694704663e568e0b4e6f10a9",
     "farhan": "60c5108deb61dd7785ee0e150b789bed776cbb7377a883d21ebe56d022aced2b",
     "fastracknk": "11db13a16e3fbc6b136fe793841d0561a0fb5dfc01c55562c16e023743a26ede",
+    "fathinrtf": "8acdd01138a34e521148792ac34399818ec8baac42e9a5ccc4695e6235d7cd5b",
     "fauzan_jr4": "0a32696e6ace0fdb02742d90f7687bc6a655b04f4feb26b99b2dff728778945b",
     "fauzanyusuf481gmail.com": "ba7e355ae24553a015afdf6f11fced7961ee2601fa9cf5372571c3fc3109602c",
     "fdhiiz": "8253e231027b83dd04cdc120c7a1a7037f6305306821d892ef5ac44c4d07a245",
@@ -5143,6 +5200,7 @@
     "ferdiboyfer": "c5b0a9217825dc7ac28e4fc5228cb35be096c2f3dd2ba588e6bdbccb970b4612",
     "feronfransisco": "4f4bbcdde10703465b4d27ca7e6ca90ea62f1f963df774bf7caf6fc7a228c6a1",
     "fiqihhh_69": "f91f65250dfca9cc2305fd04a0b7fef25916b1fc5b792de12ab9c23cd47e5bf5",
+    "fitraramadhaniittagmail.com": "4491a69ba3edc8664be7a025b5e701eb5b283949470ff9d75b8c4f2f8fbdaea4",
     "fizz": "d4269658a5bc7fecc7d6d6034aeee5d33a6f115bf13020d241f2dc97177cb22d",
     "frii.hart": "5eaf4763cdb940054ee74832a4db2f73978c9a8c83eb9f4334491de43cc701a1",
     "gabriel": "e2e7c4009477c99c96ce0bf663dcafd24b22652e6c47d41d305203b1eb33de30",
@@ -5169,6 +5227,7 @@
     "han_re1920": "78a36a1b23881c898d4c25a789213cafbfb855b6eb26146c53339d45e5867c1a",
     "hanan_zero5four": "9309a7712fd04fda453569f75c9154df6ce29440faba0bb6345a563eb0cee777",
     "hania_syakira": "fc57b4df05b8690afe463f8719ae7dcfb637b9c586b5efe7728fe2c2450ade5d",
+    "haniasyakira": "484e8dabaf9e23f275bffb05f57c756f6e26bbc0aad353267c61c6223dae99a5",
     "harviansyahs": "3c1bbd10bacec386a7354b6134b1cf44412ff47b9a442e2133c1057d7d8506ff",
     "hasna_maryam": "34f33d8159a975793c643bccc2807b067635041bc9fdf4e835fb56438b9ad39c",
     "hasnamaryam": "8b1753dddeb2a2e8b52529b3ca0dea0f99c98fa8c63d7d21b1796d7609e145b8",
@@ -5204,6 +5263,7 @@
     "j3kyy_": "6dc24cecd0adab31a1cce0face59d8d5191e0c8f0490d369cdcab05c60a33d6f",
     "j4ury4everr": "1b8c6c440bffab078d992aed4987b8ba18789569fa536691aa61be5126c8960e",
     "jamm.1202": "b6d6f512c6a02e13124858a5fcb47221697035a1d1cedde8c7de32b7a6e4394c",
+    "jihantalitaulfa315gmail.com": "b96098d4eaef1e1e8b8688b109b19b4ff6d01ff7143042f2ca4ffb93b2aaa4da",
     "jijiji_jik": "73c044108f25b76578ddb33be22d11af9d431cbe9a84dc7ffc340d45eab95166",
     "julianto_jul": "efb15dd383947216df468c34e1096a24f0128b40dc536b3cfe8dc9f5344002d5",
     "justcallmearkaa": "f91e603632aa673dc0d241f3cf55a2c9cbdaf351af1eeccef8f3c6d8d7af33b1",
@@ -5499,16 +5559,20 @@
     "yolatuuuu874": "f2ddc2ceec7df511426fe142eb7b489a744233a9624c073d67b3b3921d7a0d76",
     "younkbayu": "a9ed9381029d43364a25cfc19498ed8926276620df3e5375147b88ebfb8b1a8c",
     "yoxx": "8a20a55f49138fe9c4ac64c126cb35ea20ccaf7a73fb6fa3d9e11caa593a305f",
+    "yu_aja": "2afd1d56a12caffb2dc4aece01dfc20b6cbd40deffb250936d8cd892c4c3bca8",
     "yuda_pratama": "f2369e57ffd0078c4a39985779f18a0b7a3d62ece09e081eb2da6fe2160f9eb0",
     "yudapratama": "ceec025cb4f9cb6e65933cbe960d85560d1c710ca4b033fa5243a01693b6cbf0",
     "yul.irah": "067faf6cfed3e4ccd2efbe79ea3f4e5ad7b7a3fa112e708f2227bba4c99d2322",
     "yunyun_016": "3f62e2361481733b13a0d8d9c0df3fd6b3f09d7534f10c62e5eca8b159e45c71",
     "yuser": "e1d1c0999c7f75a29c98ea317860b6fbf8b5243a733b22376aca26becc5f2488",
     "yxleo___": "5caaa8ebb1c6afc39fe4ab9b1398537a8ad0e7fb350757a45fb1758bc921fe8f",
+    "zafirah8820gmail.com": "640ebc1b7b0d1246c49e2d969300ddf6641dcf4de7dad8ff9a3d5265c67bb3e3",
     "zafril_aja2": "bc57e2fe89eab9857c0c32b93c72ce525718bb3c95ba67adca05f88ba390108b",
     "zahfran_567": "dfd8b7125bcff6838e8e3fe8ec9e1709a7d397771c0ef24ac3c5d1d24e31075f",
     "zakia": "35eb7be2babe5d0cd627599f0964e4351542c42ff58f1312dfbc0035d69b78a8",
+    "zaskiayanti03gmail.com": "f3fa51237e55efe73656d2d870b89fe96a7df55d753d7372d43b2f1aa214c7f4",
     "zidan_jul14n_": "aa881bfd13938e1fad52245a161a069709e38722f73b4e9abd697909c5afb377",
+    "zidan_jul14n__": "239e650e319263bdd627a2b68fde95c9751b2a0a5a36dcf86a19d2f1bbe4a3f9",
     "zuhana": "d1702eb0819e0ebe3325b3540792f297358bda9b714460ded1205ae41a44099c",
     "zuhana836": "d3ecf7316ca1ad1b5157f54d17f097a3fa79ecfac73807fa94cda7a66647a833",
     "zylaa_3": "00cc6bc17661cda41bd721e869206db217dd77c2f4ce8f8324e18fda7171c68b",
