@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
-<meta name="nusawara-build" content="20261203-0100">
+<meta name="nusawara-build" content="20261203-0930">
 <script>window.addEventListener('error',function(e){try{if(/Autofill|Script error/.test(e.message||''))return;var d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:6px;bottom:60px;z-index:99;font:600 11px system-ui,sans-serif;color:#fff;background:#c62828ee;border-radius:6px;padding:4px 8px;max-width:92vw;pointer-events:none';(document.body||document.documentElement).appendChild(d)}d.textContent='ERR: '+e.message+' @'+(e.lineno||'')+':'+(e.colno||'')}catch(_){}});</script>
 <script>(function(){try{var m=document.querySelector('meta[name=nusawara-build]'),cur=m&&m.content;if(!cur)return;
 fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="nusawara-build" content="([^"]+)"/);
@@ -3541,7 +3541,7 @@ function profileHTML(key){
   return `<div class="kicker">Warga Republik Nusawara</div>
     <div class="idcard"><div class="ih">🛡️ REPUBLIK NUSAWARA · KARTU WARGA</div>
       <div class="ib"><button class="ip" ${unlocked ? `data-follow="${esc(key)}"` : `data-unlock="${esc(key)}"`} aria-label="Lihat karakter">${img ? `<img src="${img}" alt="">` : ''}<span>${unlocked ? '🧍 Lihat karakter' : '🔒 Terkunci'}</span></button>
-        <div class="if"><b>@${esc(u)}</b><div>NIWN</div><p class="mono">${esc(w.niwn || '-')}</p><div>STATUS</div><p>Warga (WRN)</p><div>PEKERJAAN & JABATAN</div><p>${esc(pjTeks(key))}</p><div>TERDAFTAR</div><p>${esc(w.terdaftar || '-')}</p><div>PEKERJAAN</div><p>${esc(typeof kerjaLabel === 'function' ? kerjaLabel(key) : 'Belum bekerja')}</p></div></div>
+        <div class="if"><b>@${esc(u)}</b><div>NIWN</div><p class="mono">${esc(w.niwn || '-')}</p><div>STATUS</div><p>Warga (WRN)</p><div>PEKERJAAN & JABATAN</div><p>${pjHTML(key)}</p><div>TERDAFTAR</div><p>${esc(w.terdaftar || '-')}</p><div>PEKERJAAN</div><p>${esc(typeof kerjaLabel === 'function' ? kerjaLabel(key) : 'Belum bekerja')}</p></div></div>
       <div class="ifoot"><span>${esc(w.niwn || '')}</span><span>${und.split(' ')[0]}</span></div></div>
     <p style="margin:0 0 10px;font-size:13px">${und}</p>
     ${unlocked ? '' : `<div class="card"><h3>🔒 Profil ini terkunci</h3><p>Hanya pemilik @${esc(u)} yang bisa membuka rumah, gaya karakter, dan memainkan karakter ini. Masukkan Kata Sandi Warga untuk membuka.</p>
@@ -3549,7 +3549,7 @@ function profileHTML(key){
     ${unlocked ? `<div class="prow"><button class="btn" data-follow="${esc(key)}">🧍 Lihat karakter</button><button class="btn" data-gaya="${esc(key)}">👕 Wardrobe${isOwner ? '' : ' 🔑'}</button></div>
     <button class="btn" data-main="${esc(key)}" style="margin-top:8px;background:#f2b134;color:#2a1b00">🎮 Main karakter (jalan, lompat, lari)</button>
     ${land}${(()=>{ const ks = (window.KERJA_ALL || []).filter(r=>String(r.username||'').toLowerCase() === key && FAS[r.fasilitas]); if (!ks.length && kerjaOf(key)) ks.push(Object.assign({username:key}, kerjaOf(key)));
-      return ks.length ? `<div class="card"><h3>💼 Pekerjaan</h3>${ks.map(k=>`<div class="prow" style="align-items:center"><p style="flex:1;margin:0">${FAS[k.fasilitas].ikon} ${esc(k.posisi)} · ${esc(FAS[k.fasilitas].nama)}</p><button class="btn ghost" style="flex:none;width:auto" data-keluar="${esc(key)}|${esc(k.fasilitas)}">Keluar</button></div>`).join('')}<p class="note">Satu warga hanya boleh <b>satu pekerjaan</b> dan <b>satu jabatan</b>. Wakil Presiden hanya boleh memegang jabatan.</p></div>` : ''; })() || `<div class="card"><h3>💼 Pekerjaan</h3><p>Belum bekerja. Ketuk Rumah Sakit, Kopi Nusawara, atau gedung lain di peta untuk melihat lowongan.</p></div>`}${own}` : ''}`;
+      return ks.length ? `<div class="card"><h3>💼 Pekerjaan</h3>${ks.map(k=>`<div class="prow" style="align-items:center"><p style="flex:1;margin:0">${FAS[k.fasilitas].ikon} ${esc(k.posisi)} · ${esc(FAS[k.fasilitas].nama)}</p><button class="btn ghost" style="flex:none;width:auto" data-keluar="${esc(key)}|${esc(k.fasilitas)}">Keluar</button></div>`).join('')}<p class="note">Satu warga hanya boleh <b>satu pekerjaan</b> dan <b>satu jabatan</b>. Wakil Presiden hanya boleh memegang jabatan.</p></div>` : ''; })() || `<div class="card"><h3>💼 Pekerjaan</h3><p>${polisiDari(key) ? lencanaImg(polisiDari(key).lv) + '<b>Anggota Polisi</b> · ' + esc(polisiDari(key).pangkat) + '. Polisi tidak dihitung sebagai pekerjaan, jadi kamu tetap bisa melamar kerja: ketuk Rumah Sakit, Kopi Nusawara, atau gedung lain di peta.' : 'Belum bekerja. Ketuk Rumah Sakit, Kopi Nusawara, atau gedung lain di peta untuk melihat lowongan.'}</p></div>`}${own}` : ''}`;
 }
 function sandiCard(key, u){
   const k = typeof SANDI !== 'undefined' ? SANDI[key] : null;
@@ -3922,6 +3922,13 @@ function pekerjaanJabatan(key){
     else for (const kode in JAB.pem) if (JAB.pem[kode].includes(u)){ const x = JAB.kat.find(a=>a.kode === kode); if (x) j = x.nama; }
     if (j) p.push('🏛️ ' + j.slice(0, 26)); } catch(_) {}
   return p; }
+function polisiDari(key){ const pol = POLW[String(key || '').toLowerCase().replace(/^@+/,'')]; if (!pol) return null; const lv = Math.max(1, Math.min(5, pol.lv || 1)); return {lv, pangkat: POL_PANGKAT[lv-1]}; }
+const LENCANA_URL = {};
+function lencanaImg(lv, px=18){ if (!LENCANA_URL[lv]){ const c = document.createElement('canvas'); c.width = 56; c.height = 64; gambarLencana(c.getContext('2d'), 0, 0, 64, lv); LENCANA_URL[lv] = c.toDataURL(); }
+  return `<img src="${LENCANA_URL[lv]}" alt="Lencana" style="height:${px}px;width:auto;vertical-align:-4px;margin-right:5px">`; }
+// kolom Pekerjaan & Jabatan: polisi = lencana + pekerjaan (jika ada) atau lencana + pangkat
+function pjHTML(key){ const pol = polisiDari(key); if (!pol) return esc(pjTeks(key)); const p = pekerjaanJabatan(key);
+  return lencanaImg(pol.lv) + esc(p.length ? p.map(x=>x.replace(/^💼 /,'')).join(' · ') : pol.pangkat); }
 function pjTeks(key){ const p = pekerjaanJabatan(key); if (p.length) return p.join(' · '); const pol = POLW[String(key || '').toLowerCase().replace(/^@+/,'')]; return pol ? '🛡️ ' + POL_PANGKAT[Math.max(1, Math.min(5, pol.lv || 1)) - 1] : '💼 Pengangguran'; }
 const PINEMOJI = {penasihat:'🟡', utama:'🔴', pembangunan:'🟠', ekonomi:'🟢', sosial:'🔵', budaya:'🟣', pendukung:'🔘', perwakilan:'🔷', daerah:'🟤', peradilan:'⚪', kota:'🟨'};
 function jabatanDari(key){   // {nama, pin} jabatan kenegaraan seseorang, atau null
@@ -6024,7 +6031,7 @@ function kartuPop(key){ const w = wInfo(key); if (!w) return; let el = document.
   el.innerHTML = `<div style="width:100%;max-width:360px;position:relative"><button aria-label="Tutup" data-kpx style="position:absolute;top:-14px;right:-6px;z-index:2;width:34px;height:34px;border-radius:50%;border:2px solid #f2b134;background:#1f3a5f;color:#fff;font:900 16px/1 system-ui,sans-serif;cursor:pointer">✕</button>
     <div class="idcard" style="margin:0"><div class="ih">🛡️ REPUBLIK NUSAWARA · KARTU WARGA</div>
       <div class="ib"><div class="ip" style="cursor:default">${img ? `<img src="${img}" alt="">` : ''}</div>
-        <div class="if"><b>${esc(u)}</b><div>NIWN</div><p class="mono">${esc(w.niwn || '-')}</p><div>STATUS</div><p>Warga (WRN)</p><div>PEKERJAAN & JABATAN</div><p>${esc(pjTeks(key))}</p><div>TERDAFTAR</div><p>${esc(w.terdaftar || '-')}</p></div></div>
+        <div class="if"><b>${esc(u)}</b><div>NIWN</div><p class="mono">${esc(w.niwn || '-')}</p><div>STATUS</div><p>Warga (WRN)</p><div>PEKERJAAN & JABATAN</div><p>${pjHTML(key)}</p><div>TERDAFTAR</div><p>${esc(w.terdaftar || '-')}</p></div></div>
       <div class="ifoot"><span>${esc(w.niwn || '')}</span><span>🟢 Online</span></div></div></div>`;
   el.addEventListener('click', ev=>{ if (ev.target === el || ev.target.closest('[data-kpx]')) el.remove(); });
   document.body.appendChild(el); }
@@ -7508,7 +7515,7 @@ function facBoard(id, title, sub, bg, fg, w, hh, x, y, z, g){
   facBoard('SEKOLAH-NUSAWARA', 'AKADEMI NUSAWARA', 'Belajar bareng warga!', '#c8101f', '#ffffff', 5.6, 3, -7.6, 9.4, -4.5, SEKOLAH);
 }
 function kerjaOf(u){ const k = KERJA[String(u||'').toLowerCase()]; return k && FAS[k.fasilitas] ? k : null; }
-function kerjaLabel(u){ const k = kerjaOf(u); return k ? `${k.posisi} · ${FAS[k.fasilitas].nama}` : 'Belum bekerja'; }
+function kerjaLabel(u){ const k = kerjaOf(u); return k ? `${k.posisi} · ${FAS[k.fasilitas].nama}` : (polisiDari(u) ? 'Anggota Polisi' : 'Belum bekerja'); }
 function fasHTML(id){
   const F = FAS[id]; if (!F) return '';
   const isi = {}; (window.KERJA_ALL || Object.entries(KERJA).map(([u,k])=>({username:u, fasilitas:k.fasilitas, posisi:k.posisi}))).forEach(k=>{ if (k.fasilitas === id) (isi[k.posisi] = isi[k.posisi] || []).push(k.username); });
@@ -8283,6 +8290,6 @@ loop();
 })();
 
 </script>
-<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:5;font:600 10px system-ui,sans-serif;color:#fff;background:#0007;border-radius:6px;padding:2px 6px;pointer-events:none">versi 3 Des 01:00</div>
+<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:5;font:600 10px system-ui,sans-serif;color:#fff;background:#0007;border-radius:6px;padding:2px 6px;pointer-events:none">versi 3 Des 09:30</div>
 </body>
 </html>
