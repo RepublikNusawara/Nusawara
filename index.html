@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
-<meta name="nusawara-build" content="20261120-0035">
+<meta name="nusawara-build" content="20261203-0100">
 <script>window.addEventListener('error',function(e){try{if(/Autofill|Script error/.test(e.message||''))return;var d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:6px;bottom:60px;z-index:99;font:600 11px system-ui,sans-serif;color:#fff;background:#c62828ee;border-radius:6px;padding:4px 8px;max-width:92vw;pointer-events:none';(document.body||document.documentElement).appendChild(d)}d.textContent='ERR: '+e.message+' @'+(e.lineno||'')+':'+(e.colno||'')}catch(_){}});</script>
 <script>(function(){try{var m=document.querySelector('meta[name=nusawara-build]'),cur=m&&m.content;if(!cur)return;
 fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="nusawara-build" content="([^"]+)"/);
@@ -480,16 +480,30 @@ function wrap(g, text, maxW){
     if (g.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
   lines.push(line); return lines;
 }
+// lencana pangkat polisi (perisai biru, list emas; Lv1-3 garis, Lv4 bintang, Lv5 dua bintang + daun) — digambar di kiri tag
+function gambarLencana(g, x, y, bh, lv){ const k = bh/64; g.save(); g.translate(x, y); g.scale(k, k);
+  g.beginPath(); g.moveTo(28,2); g.lineTo(52,10); g.lineTo(52,30); g.bezierCurveTo(52,46,41,56,28,62); g.bezierCurveTo(15,56,4,46,4,30); g.lineTo(4,10); g.closePath();
+  g.fillStyle = '#16357f'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#f2c14e'; g.stroke();
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  if (lv <= 0){ g.beginPath(); g.arc(28,30,8,0,7); g.lineWidth = 3.5; g.stroke(); }
+  if (lv >= 1 && lv <= 3){ g.strokeStyle = '#f7d774'; g.lineWidth = 5; for (let i=0;i<lv;i++){ const yy = 22 + i*9 - (lv-1)*4; g.beginPath(); g.moveTo(15,yy); g.lineTo(28,yy+8); g.lineTo(41,yy); g.stroke(); } }
+  const bintang = (cx,cy,r)=>{ g.beginPath(); for (let i=0;i<10;i++){ const a = -Math.PI/2 + i*Math.PI/5, rr = i%2 ? r*.45 : r; g.lineTo(cx+Math.cos(a)*rr, cy+Math.sin(a)*rr); } g.closePath(); g.fillStyle = '#f7d774'; g.fill(); };
+  if (lv === 4) bintang(28,30,12);
+  if (lv >= 5){ bintang(20,27,8); bintang(36,27,8); g.strokeStyle = '#7ee08a'; g.lineWidth = 3; g.beginPath(); g.moveTo(14,40); g.quadraticCurveTo(28,50,42,40); g.stroke(); }
+  g.restore(); }
 function label(text, {h=3, bg='rgba(255,253,248,.95)', fg='#1f3a5f', size=40, onTop=false}={}){
+  let lv = -1; const mk = /^\u0001L(\d)\u0001/.exec(text); if (mk){ lv = +mk[1]; text = text.slice(mk[0].length); }   // penanda lencana polisi
   const pad = 22, ctx = document.createElement('canvas').getContext('2d');
   ctx.font = `800 ${size}px ${FONT}`;
-  const w = Math.ceil(ctx.measureText(text).width) + pad*2, ht = size + pad*1.3;
+  const bh = size*1.15, bw = lv >= 0 ? bh*56/64 + 10 : 0;
+  const w = Math.ceil(ctx.measureText(text).width) + pad*2 + bw, ht = size + pad*1.3;
   const tex = canvasTex(w, ht, (g,W,H)=>{
     g.fillStyle = bg; const r = H/2;
     g.beginPath(); g.moveTo(r,0); g.lineTo(W-r,0); g.arc(W-r,r,r,-Math.PI/2,Math.PI/2);
     g.lineTo(r,H); g.arc(r,r,r,Math.PI/2,Math.PI*1.5); g.fill();
+    if (lv >= 0) gambarLencana(g, pad*.7, (H - bh)/2, bh, lv);
     g.fillStyle = fg; g.font = `800 ${size}px ${FONT}`; g.textAlign='center'; g.textBaseline='middle';
-    g.fillText(text, W/2, H/2+2);
+    g.fillText(text, (W + bw)/2 - (lv >= 0 ? pad*.15 : 0), H/2+2);
   });
   const s = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, depthTest:!onTop, transparent:true}));
   s.scale.set(h*w/ht, h, 1); s.renderOrder = onTop?10:1; scene.add(s); return s;
@@ -3908,7 +3922,7 @@ function pekerjaanJabatan(key){
     else for (const kode in JAB.pem) if (JAB.pem[kode].includes(u)){ const x = JAB.kat.find(a=>a.kode === kode); if (x) j = x.nama; }
     if (j) p.push('🏛️ ' + j.slice(0, 26)); } catch(_) {}
   return p; }
-function pjTeks(key){ const p = pekerjaanJabatan(key); return p.length ? p.join(' · ') : '💼 Pengangguran'; }
+function pjTeks(key){ const p = pekerjaanJabatan(key); if (p.length) return p.join(' · '); const pol = POLW[String(key || '').toLowerCase().replace(/^@+/,'')]; return pol ? '🛡️ ' + POL_PANGKAT[Math.max(1, Math.min(5, pol.lv || 1)) - 1] : '💼 Pengangguran'; }
 const PINEMOJI = {penasihat:'🟡', utama:'🔴', pembangunan:'🟠', ekonomi:'🟢', sosial:'🔵', budaya:'🟣', pendukung:'🔘', perwakilan:'🔷', daerah:'🟤', peradilan:'⚪', kota:'🟨'};
 function jabatanDari(key){   // {nama, pin} jabatan kenegaraan seseorang, atau null
   const u = String(key || '').toLowerCase().replace(/^@+/,'');
@@ -3918,7 +3932,10 @@ function jabatanDari(key){   // {nama, pin} jabatan kenegaraan seseorang, atau n
 }
 function tagTeks(key, w){ if (w && w.tamu) return '🌍 ' + String(w.username||key);
   const jb = jabatanDari(key); if (jb) return jb.pin + ' ' + jb.nama.slice(0, 32) + ' - @' + String((w && w.username) || key).replace(/^@+/,'');   // pemegang jabatan: (Pin) Jabatan - Username
-  const p = pekerjaanJabatan(key); return (p.length ? p.join(' · ') : '💼 Pengangguran') + ' · @' + String((w && w.username) || key).replace(/^@+/,''); }
+  const p = pekerjaanJabatan(key), nm = '@' + String((w && w.username) || key).replace(/^@+/,''), pol = POLW[String(key || '').toLowerCase().replace(/^@+/,'')];
+  if (pol){ const lv = Math.max(1, Math.min(5, pol.lv || 1));   // anggota polisi: lencana pangkat di kiri, tidak dianggap pengangguran
+    return '\u0001L' + lv + '\u0001' + (p.length ? p.map(x=>x.replace(/^💼 /,'')).join(' · ') + ' · ' + nm : POL_PANGKAT[lv-1] + ' - ' + nm); }
+  return (p.length ? p.join(' · ') : '💼 Pengangguran') + ' · ' + nm; }
 function tagPerbarui(){ if (typeof WALKERS === 'undefined') return; for (const k in WALKERS){ const W = WALKERS[k], t = tagTeks(k, WINFO[k]); if (W.tagT === t) continue; W.tagT = t;
   const nl = label(t, {h:.75, size:28, bg:'rgba(255,253,248,.95)', fg:'#1f3a5f', onTop:true}); W.tag.material.map = nl.material.map; W.tag.material.needsUpdate = true; W.tag.scale.copy(nl.scale); scene.remove(nl); } }
 async function lvMuat(){ try { const r = await SB.rpc('level_warga', {}); if (r && typeof r === 'object') window.LVW = r; } catch(_) {} tagPerbarui(); }
@@ -8266,6 +8283,6 @@ loop();
 })();
 
 </script>
-<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:5;font:600 10px system-ui,sans-serif;color:#fff;background:#0007;border-radius:6px;padding:2px 6px;pointer-events:none">versi 22 Nov 17:55</div>
+<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:5;font:600 10px system-ui,sans-serif;color:#fff;background:#0007;border-radius:6px;padding:2px 6px;pointer-events:none">versi 3 Des 01:00</div>
 </body>
 </html>
