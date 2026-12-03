@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-03T06:25:56+11:00",
-  "penduduk": 612,
+  "updatedAt": "2026-12-03T18:24:24+11:00",
+  "penduduk": 616,
   "warga": {
     "julianto_jul": {
       "username": "julianto_jul",
@@ -4299,6 +4299,34 @@
       "terdaftar": "3 Des 2026",
       "houseId": null,
       "follow": null
+    },
+    "tio.fara": {
+      "username": "tio.fara",
+      "niwn": "NUS-000615",
+      "terdaftar": "3 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "brielle70582": {
+      "username": "brielle70582",
+      "niwn": "NUS-000616",
+      "terdaftar": "3 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "2ndj4rr": {
+      "username": "2ndj4rr",
+      "niwn": "NUS-000617",
+      "terdaftar": "3 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "temoktopan": {
+      "username": "temoktopan",
+      "niwn": "NUS-000618",
+      "terdaftar": "3 Des 2026",
+      "houseId": null,
+      "follow": null
     }
   },
   "billboards": {
@@ -5850,6 +5878,10 @@
     "zylaa_3": "00cc6bc17661cda41bd721e869206db217dd77c2f4ce8f8324e18fda7171c68b",
     "zylaa_azmiaa": "2b1b8ca1841463be4e54bd3dd8cd4f6b3a855d8df3e1ba88abc61dcfbaa10baa",
     "zzam": "aa25b44f6ae55d177e149d4a8dc2cc4c2e99c118222eeac60ce74bdcc55bc7fc",
-    "warga_c6500b9b": "0bdc01a177af7b914f36f8499329c984b0d55ea715eec500ccf2e2563cfcdd51"
+    "warga_c6500b9b": "0bdc01a177af7b914f36f8499329c984b0d55ea715eec500ccf2e2563cfcdd51",
+    "brielle70582": "b84960f898c511812f60e2fe112cf5b287c38df91b613189a2d1a2b6c4b8b5ef",
+    "temoktopan": "b58913abe309587ba57f83c8192f54aad2126ec652ac638e816e117859fb3f60",
+    "tio.fara": "698877d535c9f36da5074ada01f53dcdb5a1eff5f8ba745946615e325194cc6f",
+    "2ndj4rr": "20c50d1ee4d4b0412db81f0d441293a484cf23a2e9091cafa8e31beb1439f9ba"
   }
 }
