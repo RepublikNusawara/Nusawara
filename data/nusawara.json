@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-04T12:25:18+11:00",
-  "penduduk": 623,
+  "updatedAt": "2026-12-05T06:20:10+11:00",
+  "penduduk": 627,
   "warga": {
     "julianto_jul": {
       "username": "julianto_jul",
@@ -4376,6 +4376,34 @@
       "terdaftar": "3 Des 2026",
       "houseId": null,
       "follow": null
+    },
+    "fadillah": {
+      "username": "fadillah",
+      "niwn": "NUS-000626",
+      "terdaftar": "4 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "musyawarah": {
+      "username": "musyawarah",
+      "niwn": "NUS-000627",
+      "terdaftar": "4 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "bisadipanggil_nwa_wawa_jua": {
+      "username": "bisadipanggil_nwa_wawa_jua",
+      "niwn": "NUS-000628",
+      "terdaftar": "4 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "syahdatuljanah_": {
+      "username": "syahdatuljanah_",
+      "niwn": "NUS-000629",
+      "terdaftar": "4 Des 2026",
+      "houseId": null,
+      "follow": null
     }
   },
   "billboards": {
@@ -5927,7 +5955,6 @@
     "zylaa_3": "00cc6bc17661cda41bd721e869206db217dd77c2f4ce8f8324e18fda7171c68b",
     "zylaa_azmiaa": "2b1b8ca1841463be4e54bd3dd8cd4f6b3a855d8df3e1ba88abc61dcfbaa10baa",
     "zzam": "aa25b44f6ae55d177e149d4a8dc2cc4c2e99c118222eeac60ce74bdcc55bc7fc",
-    "warga_c6500b9b": "0bdc01a177af7b914f36f8499329c984b0d55ea715eec500ccf2e2563cfcdd51",
     "brielle70582": "b84960f898c511812f60e2fe112cf5b287c38df91b613189a2d1a2b6c4b8b5ef",
     "temoktopan": "b58913abe309587ba57f83c8192f54aad2126ec652ac638e816e117859fb3f60",
     "tio.fara": "698877d535c9f36da5074ada01f53dcdb5a1eff5f8ba745946615e325194cc6f",
@@ -5938,6 +5965,9 @@
     "isti_qomahzaen": "f86517df7cec2cb9adada244d8e27ca8bb6a7732b812d1aab21bc77725e0aa8f",
     "keziaa_0895": "fc50bbb76ccd81f49ad273fe54e1c77f637e5fede660303cc35ed895ccc221da",
     "mirza150714": "2a9c652e4816fe368ffcf10424842a5557258b5ee7928079825360d7574b7c4a",
-    "sryadk_": "42c607950bd600e495db594af90e0c4fae7c3e8955fa79fd17cdbdc1f29e7831"
+    "sryadk_": "42c607950bd600e495db594af90e0c4fae7c3e8955fa79fd17cdbdc1f29e7831",
+    "fadillah": "ad595d246843c0b6dc14a161a7e524ac62b95a2053b08b294be61bfc194a79f8",
+    "bisadipanggil_nwa_wawa_jua": "e4bddb78ba570600bb41cfe0978368f2bb5f39c57439688464898dd9a09a5a04",
+    "syahdatuljanah_": "f82af1a9d4cc69c208eba8142a7497b3d899f77cf311ec6bec9e67ce0b97780e"
   }
 }
