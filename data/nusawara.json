@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-05T06:20:10+11:00",
-  "penduduk": 627,
+  "updatedAt": "2026-12-05T12:23:12+11:00",
+  "penduduk": 631,
   "warga": {
     "julianto_jul": {
       "username": "julianto_jul",
@@ -4404,6 +4404,34 @@
       "terdaftar": "4 Des 2026",
       "houseId": null,
       "follow": null
+    },
+    "warga_c6500b9b": {
+      "username": "warga_c6500b9b",
+      "niwn": "NUS-000274",
+      "terdaftar": "16 Nov 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "ima_khansa": {
+      "username": "ima_khansa",
+      "niwn": "NUS-000630",
+      "terdaftar": "5 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "zehra_putria": {
+      "username": "zehra_putria",
+      "niwn": "NUS-000631",
+      "terdaftar": "5 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "afrisiti288gmail.com": {
+      "username": "afrisiti288gmail.com",
+      "niwn": "NUS-000632",
+      "terdaftar": "5 Des 2026",
+      "houseId": null,
+      "follow": null
     }
   },
   "billboards": {
@@ -5968,6 +5996,10 @@
     "sryadk_": "42c607950bd600e495db594af90e0c4fae7c3e8955fa79fd17cdbdc1f29e7831",
     "fadillah": "ad595d246843c0b6dc14a161a7e524ac62b95a2053b08b294be61bfc194a79f8",
     "bisadipanggil_nwa_wawa_jua": "e4bddb78ba570600bb41cfe0978368f2bb5f39c57439688464898dd9a09a5a04",
-    "syahdatuljanah_": "f82af1a9d4cc69c208eba8142a7497b3d899f77cf311ec6bec9e67ce0b97780e"
+    "syahdatuljanah_": "f82af1a9d4cc69c208eba8142a7497b3d899f77cf311ec6bec9e67ce0b97780e",
+    "warga_c6500b9b": "0bdc01a177af7b914f36f8499329c984b0d55ea715eec500ccf2e2563cfcdd51",
+    "ima_khansa": "4873317c57ca4fd76d6055017630581014256a4ff2b3eb72b49a77e32c97f9fe",
+    "zehra_putria": "297627a53b5ecc23479c7129de75ae2ad04fc0613b6499573651f4101c46160c",
+    "afrisiti288gmail.com": "22d6e503a6cd9f9cf30c39588c365d9cb1e16b79e49d280f1471f36017cfd67b"
   }
 }
