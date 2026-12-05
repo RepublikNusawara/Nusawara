@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-05T12:23:12+11:00",
-  "penduduk": 631,
+  "updatedAt": "2026-12-06T06:25:12+11:00",
+  "penduduk": 634,
   "warga": {
     "julianto_jul": {
       "username": "julianto_jul",
@@ -4432,6 +4432,27 @@
       "terdaftar": "5 Des 2026",
       "houseId": null,
       "follow": null
+    },
+    "mut1eu_": {
+      "username": "mut1eu_",
+      "niwn": "NUS-000633",
+      "terdaftar": "5 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "ajanusantara": {
+      "username": "ajanusantara",
+      "niwn": "NUS-000634",
+      "terdaftar": "2 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "willyarya_c": {
+      "username": "willyarya_c",
+      "niwn": "NUS-000635",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
     }
   },
   "billboards": {
@@ -6000,6 +6021,9 @@
     "warga_c6500b9b": "0bdc01a177af7b914f36f8499329c984b0d55ea715eec500ccf2e2563cfcdd51",
     "ima_khansa": "4873317c57ca4fd76d6055017630581014256a4ff2b3eb72b49a77e32c97f9fe",
     "zehra_putria": "297627a53b5ecc23479c7129de75ae2ad04fc0613b6499573651f4101c46160c",
-    "afrisiti288gmail.com": "22d6e503a6cd9f9cf30c39588c365d9cb1e16b79e49d280f1471f36017cfd67b"
+    "afrisiti288gmail.com": "22d6e503a6cd9f9cf30c39588c365d9cb1e16b79e49d280f1471f36017cfd67b",
+    "ajanusantara": "093786b5954a45d20def688a0b34fa92516d792b7ce1f16447d123a489727b4b",
+    "mut1eu_": "ae77f61f004a40c408718e90d64f080a2c289269c2e487dbecb6ac8ad3ba4513",
+    "willyarya_c": "1db31477fae22ccc22ec339772b40d16ef33ccfeb1a127c19b69733a167e80d8"
   }
 }
