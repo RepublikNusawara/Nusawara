@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-06T06:25:12+11:00",
-  "penduduk": 634,
+  "updatedAt": "2026-12-06T18:22:04+11:00",
+  "penduduk": 651,
   "warga": {
     "julianto_jul": {
       "username": "julianto_jul",
@@ -4453,6 +4453,125 @@
       "terdaftar": "6 Des 2026",
       "houseId": null,
       "follow": null
+    },
+    "baim_26": {
+      "username": "baim_26",
+      "niwn": "NUS-000639",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "bevv_ly": {
+      "username": "bevv_ly",
+      "niwn": "NUS-000638",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "bevv_lyy": {
+      "username": "bevv_lyy",
+      "niwn": "NUS-000637",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "bimzz3407": {
+      "username": "bimzz3407",
+      "niwn": "NUS-000641",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "dani": {
+      "username": "dani",
+      "niwn": "NUS-000648",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "diviara8gmail.com": {
+      "username": "diviara8gmail.com",
+      "niwn": "NUS-000647",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "diviatheseries": {
+      "username": "diviatheseries",
+      "niwn": "NUS-000646",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "fajaree": {
+      "username": "fajaree",
+      "niwn": "NUS-000645",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "farxzyy": {
+      "username": "farxzyy",
+      "niwn": "NUS-000650",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "fatirsaja": {
+      "username": "fatirsaja",
+      "niwn": "NUS-000636",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "ibrhmelzhrm": {
+      "username": "ibrhmelzhrm",
+      "niwn": "NUS-000651",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "magdalenaariefsupenogmail.com": {
+      "username": "magdalenaariefsupenogmail.com",
+      "niwn": "NUS-000640",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "pidell._": {
+      "username": "pidell._",
+      "niwn": "NUS-000644",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "raffa_malkk": {
+      "username": "raffa_malkk",
+      "niwn": "NUS-000643",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "rifaelnapitt": {
+      "username": "rifaelnapitt",
+      "niwn": "NUS-000649",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "riskiee_rmdhn": {
+      "username": "riskiee_rmdhn",
+      "niwn": "NUS-000652",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "watiaulya": {
+      "username": "watiaulya",
+      "niwn": "NUS-000642",
+      "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
     }
   },
   "billboards": {
@@ -6024,6 +6143,10 @@
     "afrisiti288gmail.com": "22d6e503a6cd9f9cf30c39588c365d9cb1e16b79e49d280f1471f36017cfd67b",
     "ajanusantara": "093786b5954a45d20def688a0b34fa92516d792b7ce1f16447d123a489727b4b",
     "mut1eu_": "ae77f61f004a40c408718e90d64f080a2c289269c2e487dbecb6ac8ad3ba4513",
-    "willyarya_c": "1db31477fae22ccc22ec339772b40d16ef33ccfeb1a127c19b69733a167e80d8"
+    "willyarya_c": "1db31477fae22ccc22ec339772b40d16ef33ccfeb1a127c19b69733a167e80d8",
+    "baim_26": "6630c88128dbfb99b13ec288ef934192887cd3e07f2ab4e973a246f9d6bee0bb",
+    "bevv_ly": "af076c033892165408ba69c881f1e3b8ac58255e95f17f679f7cc19ac8c0fd01",
+    "bevv_lyy": "9e68c5c05a86d888394353a032af92bce90ad47155d6b834fb52d9c266b6bbe8",
+    "fatirsaja": "bacb52031ca4d0e92e3b16416f0be2b805a9d69b84c1947ade90c2d08df1b3d7"
   }
 }
