@@ -3,7 +3,7 @@
 <head><base href="../"><meta name="robots" content="noindex"><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
-<meta name="nusawara-build" content="20261207-1530">
+<meta name="nusawara-build" content="20261207-1645">
 <script>window.addEventListener('error',function(e){try{if(/Autofill|Script error/.test(e.message||''))return;var d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:6px;bottom:60px;z-index:99;font:600 11px system-ui,sans-serif;color:#fff;background:#c62828ee;border-radius:6px;padding:4px 8px;max-width:92vw;pointer-events:none';(document.body||document.documentElement).appendChild(d)}d.textContent='ERR: '+e.message+' @'+(e.lineno||'')+':'+(e.colno||'')}catch(_){}});</script>
 <script>(function(){try{var m=document.querySelector('meta[name=nusawara-build]'),cur=m&&m.content;if(!cur)return;
 fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="nusawara-build" content="([^"]+)"/);
@@ -7740,19 +7740,23 @@ addEventListener('resize', ()=>{
   renderer.setSize(innerWidth, innerHeight);
 });
 /* ================= PATUNG RAKSASA PRESIDEN (1.000.000 nama penonton) =================
-   Presiden menunjuk ke depan, berdiri di utara kota (belakang Mall), menghadap +z (ke kota & podium).
+   Presiden chibi melambai (desain Bapak), berjubah, berdiri di utara kota (belakang Mall), menghadap +z (ke kota & podium).
    Setiap nama = 1 titik warna di bagian tubuh yang dipilih. Data: Supabase patung_isi (RPC patung_*). */
 const PATUNG = (()=>{
   const POS = new THREE.Vector3(18, 0, -400);
   const BAG = [
-    {k:'kepala',       n:'Kepala',                 q:80000},
-    {k:'badan',        n:'Badan (Jas)',            q:300000},
-    {k:'dasi',         n:'Dasi & Lencana',         q:20000},
-    {k:'lengan_kanan', n:'Lengan Kanan (Menunjuk)',q:120000},
-    {k:'lengan_kiri',  n:'Lengan Kiri',            q:100000},
-    {k:'kaki_kanan',   n:'Kaki Kanan',             q:165000},
-    {k:'kaki_kiri',    n:'Kaki Kiri',              q:165000},
-    {k:'sepatu',       n:'Sepatu',                 q:50000}];
+    {k:'kepala',       n:'Kepala',        q:150000, a:2.2},
+    {k:'wajah',        n:'Wajah',         q:100000, a:1.3, t:[176,172,164]},
+    {k:'rambut',       n:'Rambut',        q:50000,  a:2.2, t:[96,92,86]},
+    {k:'kacamata',     n:'Kacamata',      q:20000,  a:4},
+    {k:'telinga',      n:'Telinga',       q:20000,  a:2, t:[176,172,164]},
+    {k:'badan',        n:'Badan / Jas',   q:200000, a:2.4},
+    {k:'lambang',      n:'Lambang Dada',  q:40000,  a:1.5},
+    {k:'tangan_kanan', n:'Tangan Kanan',  q:80000,  a:1},
+    {k:'tangan_kiri',  n:'Tangan Kiri',   q:80000,  a:1},
+    {k:'jubah',        n:'Jubah',         q:100000, a:2.4, t:[128,128,124]},
+    {k:'kaki_kanan',   n:'Kaki Kanan',    q:80000,  a:1.3},
+    {k:'kaki_kiri',    n:'Kaki Kiri',     q:80000,  a:1.3}];
   const TOTAL = 1000000;
   const PAL = ['#e53935','#fb8c00','#fdd835','#43a047','#1b5e20','#00acc1','#4fc3f7','#1e88e5','#1f3a5f','#8e24aa','#f06292','#6d4c41','#212121','#fafafa','#f2c14e','#90a4ae'];
   const PALN = ['Merah','Oranye','Kuning','Hijau','Hijau Tua','Tosca','Biru Muda','Biru','Navy','Ungu','Pink','Coklat','Hitam','Putih','Emas','Abu'];
@@ -7766,7 +7770,7 @@ const PATUNG = (()=>{
     const cols = Math.max(8, Math.round(Math.sqrt(b.q * aspect))), rows = Math.ceil(b.q / cols);
     const cv = document.createElement('canvas'); cv.width = cols; cv.height = rows;
     const g = cv.getContext('2d'), img = g.createImageData(cols, rows), d = img.data;
-    for (let i=0;i<cols*rows;i++){ const n = (Math.random()*22)|0, o = i*4; d[o]=150+n; d[o+1]=150+n; d[o+2]=146+n; d[o+3]=255; }   // batu abu-abu
+    const t = b.t || [150,150,146]; for (let i=0;i<cols*rows;i++){ const n = (Math.random()*22)|0, o = i*4; d[o]=t[0]+n; d[o+1]=t[1]+n; d[o+2]=t[2]+n; d[o+3]=255; }   // batu abu-abu
     g.putImageData(img, 0, 0);
     const tex = new THREE.CanvasTexture(cv); tex.magFilter = THREE.NearestFilter; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 4;
     Object.assign(b, {cols, rows, cv, g, img, tex, n:0, dirty:false});
@@ -7783,87 +7787,104 @@ const PATUNG = (()=>{
     m.castShadow = true; m.receiveShadow = true; if (part){ m.userData.part = part; meshes.push(m); } G.add(m); return m; }
   const cyl = (rt, rb, h, s=16) => new THREE.CylinderGeometry(rt, rb, h, s, 1, false);
 
-  // ukuran (tinggi figur ±112 di atas alas 18)
-  const A = 18;   // tinggi alas
-  siapkanTex(B.sepatu, 2*(2*Math.PI*4.5)/6);
-  siapkanTex(B.kaki_kanan, 2*Math.PI*4.8/40); siapkanTex(B.kaki_kiri, 2*Math.PI*4.8/40);
-  siapkanTex(B.badan, 2*Math.PI*11.5/40);
-  siapkanTex(B.dasi, 2*Math.PI*1.8/24);
-  siapkanTex(B.lengan_kanan, 2*Math.PI*4.2/36); siapkanTex(B.lengan_kiri, 2*Math.PI*4.2/36);
-  siapkanTex(B.kepala, 2*Math.PI*12/(Math.PI*12));
+  // ===== desain v2 (dari gambar Bapak): chibi, kepala besar, tangan kanan melambai, tangan kiri mengepal, jubah, lambang Garuda =====
+  BAG.forEach(b=>siapkanTex(b, b.a));
+  const A = 14;   // tinggi alas bundar
+  const D2 = THREE.DoubleSide;
+  // atur ulang UV sebuah geometri ke potongan tekstur (agar beberapa mesh berbagi 1 grid tanpa dobel)
+  function uvPotong(geo, u0, u1, v0=0, v1=1){ const uv = geo.attributes.uv; for (let i=0;i<uv.count;i++){ uv.setXY(i, u0 + uv.getX(i)*(u1-u0), v0 + uv.getY(i)*(v1-v0)); } return geo; }
+  const M = k => matB(B[k]);
+  // --- alas bundar 2 tingkat (tidak dihitung kuota) ---
+  add(new THREE.CylinderGeometry(50,52,6,48), BATU2, null, 0,3,0);
+  add(new THREE.CylinderGeometry(42,44,8,48), BATU, null, 0,10,0);
+  for (let i=0;i<16;i++){ const a = i/16*Math.PI*2; add(new THREE.BoxGeometry(3,5,1.2), BATU2, null, Math.sin(a)*43.6, 10, Math.cos(a)*43.6, 0, a, 0); }
+  // --- kaki + sepatu ---
+  [['kaki_kanan',-8.5],['kaki_kiri',8.5]].forEach(([k,x])=>{
+    add(uvPotong(cyl(7.6,7.2,28,20),0,1,.22,1), M(k), k, x, A+22, 0);   // celana
+    add(uvPotong(new THREE.TorusGeometry(7.3,1.1,8,20),0,1,.18,.22), M(k), k, x, A+8.6, 0, Math.PI/2);   // lipatan celana
+    add(uvPotong(new THREE.SphereGeometry(7.4,22,14),0,1,0,.18), M(k), k, x, A+4.3, 3.2, 0,0,0, 1.12,.68,1.6); });   // sepatu
+  // --- jubah (di belakang, melebar ke bawah, berkibar ke kanan patung) ---
+  const jub = add(new THREE.CylinderGeometry(17,36,66,30,6,true,Math.PI-1.75,3.5), new THREE.MeshStandardMaterial({map:B.jubah.tex, roughness:.75, side:D2, fog:false}), 'jubah', -3, A+37, -3, 0,-.22,.1);
+  { const p = jub.geometry.attributes.position; for (let i=0;i<p.count;i++){ const y = p.getY(i), x = p.getX(i), t = (33 - y)/66; p.setX(i, x - t*t*9); p.setZ(i, p.getZ(i) + Math.sin(x*.25)*t*2.2); } jub.geometry.computeVertexNormals(); }
+  // --- badan / jas ---
+  add(cyl(1,1.07,36,30), M('badan'), 'badan', 0, A+53, 0, 0,0,0, 17.5,1,12);
+  [-16.5,16.5].forEach(x=> add(uvPotong(new THREE.SphereGeometry(8.4,18,12),0,1,.9,1), M('badan'), 'badan', x, A+67, 0));   // bahu
+  add(uvPotong(new THREE.SphereGeometry(1,28,10,0,Math.PI*2,0,Math.PI/2),0,1,.9,1), M('badan'), 'badan', 0, A+70.5, 0, 0,0,0, 17.2,3.6,11.8);
+  [-1,1].forEach(s=>{ add(uvPotong(new THREE.BoxGeometry(4.2,22,.5),0,1,.4,.9), M('badan'), 'badan', s*5.8, A+60, 12.1, -.08, 0, s*.38); });   // kerah/lapel
+  add(uvPotong(cyl(1.4,2.6,20,4),0,1,.4,.9), M('badan'), 'badan', 0, A+57, 12.2, -.06, Math.PI/4, 0, 1,1,.35);   // dasi
+  [A+46, A+40].forEach(y=> add(new THREE.SphereGeometry(1.2,10,8), BATU2, null, 1.8, y, 12.4));   // kancing
+  [-1,1].forEach(s=> add(new THREE.BoxGeometry(7,1.2,1.2), BATU2, null, s*10.5, A+44, 11.4, 0, s*-.38, 0));   // saku
+  // --- lambang Garuda di dada (kiri patung) ---
+  add(uvPotong(cyl(3.6,3.6,1.2,6),.3,.7), M('lambang'), 'lambang', 9, A+60, 11.9, Math.PI/2, 0, 0);
+  [-1,1].forEach(s=> add(uvPotong(new THREE.SphereGeometry(3.4,14,10), s<0?0:.7, s<0?.3:1), M('lambang'), 'lambang', 9 + s*4.6, A+61.6, 11.4, 0, 0, s*-.5, 1.3,.6,.4));   // sayap
+  add(uvPotong(new THREE.SphereGeometry(1.4,10,8),.3,.7), M('lambang'), 'lambang', 9, A+65, 12.1);   // kepala garuda
+  // --- kepala besar ---
+  const HY = A+97, HR = 25;
+  const kpl = new THREE.Group(); kpl.position.set(0, HY, 0); kpl.scale.set(1.04,.96,.94); G.add(kpl);
+  const addK = (geo, mat, part, x,y,z, rx=0,ry=0,rz=0, sx=1,sy=1,sz=1)=>{ const m = new THREE.Mesh(geo, mat); m.position.set(x,y,z); m.rotation.set(rx,ry,rz); m.scale.set(sx,sy,sz); m.castShadow = true; if (part){ m.userData.part = part; meshes.push(m); } kpl.add(m); return m; };
+  const FF = 1.15;   // lebar wajah (radian kiri-kanan dari depan)
+  addK(new THREE.SphereGeometry(HR, 40, 28, Math.PI/2 - FF, FF*2, Math.PI*.36, Math.PI*.64), M('wajah'), 'wajah', 0,0,0);   // wajah (depan)
+  addK(uvPotong(new THREE.SphereGeometry(HR, 40, 28, Math.PI/2 + FF, Math.PI*2 - FF*2, 0, Math.PI),0,.82), M('kepala'), 'kepala', 0,0,0);   // kepala samping & belakang
+  addK(uvPotong(new THREE.SphereGeometry(HR, 24, 10, Math.PI/2 - FF, FF*2, 0, Math.PI*.36),.82,1), M('kepala'), 'kepala', 0,0,0);   // kepala atas depan
+  add(uvPotong(cyl(9,10,8,18),0,.82,0,.08), M('kepala'), 'kepala', 0, A+73, 0);   // leher
+  // rambut (pompadour)
+  addK(uvPotong(new THREE.SphereGeometry(HR*1.07, 36, 16, 0, Math.PI*2, 0, Math.PI*.55),0,.75), M('rambut'), 'rambut', 0,1.2,-1.8, -.5,0,0);
+  addK(uvPotong(new THREE.SphereGeometry(10, 20, 12),.75,1,0,.5), M('rambut'), 'rambut', -4, HR*.84, 10, -.25,0,.2, 2.3,1.05,1.35);   // jambul depan
+  addK(uvPotong(new THREE.SphereGeometry(7, 16, 10),.75,1,.5,1), M('rambut'), 'rambut', 10, HR*.78, 11, 0,0,-.35, 1.6,.85,1.15);
+  // telinga
+  [[-1,0,.5],[1,.5,1]].forEach(([s,u0,u1])=> addK(uvPotong(new THREE.SphereGeometry(5.5,16,12),u0,u1), M('telinga'), 'telinga', s*HR*.98, -2, -1, 0,0,0, .55,1,.8));
+  // mata (tidak diwarnai, supaya wajah tetap terbaca)
+  const MATA = new THREE.MeshStandardMaterial({color:0x2a2622, roughness:.3, fog:false}), PUTIH = new THREE.MeshBasicMaterial({color:0xffffff, fog:false});
+  [-1,1].forEach(s=>{ addK(new THREE.SphereGeometry(4,16,12), MATA, null, s*8.6, 1.5, 22.4, 0,0,0, 1,1.15,.45); addK(new THREE.SphereGeometry(1.1,8,6), PUTIH, null, s*8.6+1.2, 3.2, 24.2);
+    addK(new THREE.BoxGeometry(7,1.3,1.6), MATA, null, s*8.8, 10.2, 21.6, 0, 0, s*-.12); });   // alis
+  addK(uvPotong(new THREE.SphereGeometry(2.2,12,10),.45,.55,.6,.7), M('wajah'), 'wajah', 0, -3, 24.4, 0,0,0, 1,.8,.8);   // hidung
+  const mulut = addK(new THREE.CircleGeometry(6, 24, Math.PI, Math.PI), new THREE.MeshStandardMaterial({color:0x5a1f1f, roughness:.6, fog:false}), null, 0, -8.2, 22.9, -.28);
+  addK(new THREE.PlaneGeometry(7.6,1.6), PUTIH, null, 0, -8.9, 23.0, -.28);   // gigi
+  // kacamata bulat (diwarnai, 2 lensa berbagi grid)
+  [[-1,0,.45],[1,.55,1]].forEach(([s,u0,u1])=> addK(uvPotong(new THREE.TorusGeometry(7,1.3,10,28),u0,u1), M('kacamata'), 'kacamata', s*8.8, 1.6, 23.4, 0, s*.14, 0));
+  addK(uvPotong(cyl(.8,.8,4,8),.45,.55), M('kacamata'), 'kacamata', 0, 2.6, 25.2, 0,0,Math.PI/2);
+  [-1,1].forEach(s=> addK(uvPotong(cyl(.7,.7,14,8),.45,.55), M('kacamata'), 'kacamata', s*16.4, 2, 15, Math.PI/2, 0, 0, 1,1,1));   // gagang
+  // --- tangan kiri: turun, mengepal ---
+  const tki = new THREE.Group(); tki.position.set(19, A+65, 0); tki.rotation.z = .28; G.add(tki);
+  [[cyl(5.6,5,26,16),0,-13,0,0,.85],[new THREE.TorusGeometry(5.3,1.3,8,18),0,-25.5,0,.85,.9],[new THREE.SphereGeometry(6.4,16,12),0,-31,0,.9,1]].forEach(([g,x,y,z,v0,v1])=>{
+    const m = new THREE.Mesh(uvPotong(g,0,1,v0,v1), M('tangan_kiri')); m.position.set(x,y,z); if (g.type === 'TorusGeometry') m.rotation.x = Math.PI/2; m.castShadow = true; m.userData.part = 'tangan_kiri'; meshes.push(m); tki.add(m); });
+  // --- tangan kanan: terangkat melambai, telapak terbuka ---
+  const tka = new THREE.Group(); tka.position.set(-19, A+67, 2); tka.rotation.set(.18, 0, -2.45); G.add(tka);
+  const addT = (g, x,y,z, rx=0,ry=0,rz=0, sx=1,sy=1,sz=1)=>{ const m = new THREE.Mesh(g, M('tangan_kanan')); m.position.set(x,y,z); m.rotation.set(rx,ry,rz); m.scale.set(sx,sy,sz); m.castShadow = true; m.userData.part = 'tangan_kanan'; meshes.push(m); tka.add(m); return m; };
+  addT(uvPotong(cyl(5.6,5,28,16),0,1,0,.7), 0,-14,0);
+  addT(uvPotong(new THREE.TorusGeometry(5.3,1.3,8,18),0,1,.7,.75), 0,-27.5,0, Math.PI/2);
+  addT(uvPotong(new THREE.SphereGeometry(6,16,12),0,1,.75,.85), 0,-34,0, 0,0,0, 1.4,1.45,.6);   // telapak
+  [-3.6,-1.2,1.2,3.6].forEach((x,i)=>{ const len = [6.2,7.4,7.2,6].at(i); addT(uvPotong(cyl(1.7,1.9,len*1.3,10),0,1,.85,.97), x*1.4,-40-len*.65+3,0, 0,0,x*.06); addT(uvPotong(new THREE.SphereGeometry(1.7,10,8),0,1,.97,1), x*1.4+x*.06*-(len*.65), -40-len*1.3+3+.2, 0); });
+  addT(uvPotong(cyl(1.9,2.1,8,10),0,1,.85,.97), -8.6,-32,1, 0,0,-1.0);   // ibu jari
 
-  // --- alas / pedestal bertingkat ---
-  add(new THREE.BoxGeometry(70,4,58), BATU2, null, 0,2,0);
-  add(new THREE.BoxGeometry(58,4,48), BATU, null, 0,6,0);
-  add(new THREE.BoxGeometry(46,10,38), BATU2, null, 0,13,0);
-  // plakat depan
+  // plakat & papan hitungan di depan alas bundar
   const plak = canvasTex(1024, 300, (g,W,H)=>{ g.fillStyle='#1f3a5f'; g.fillRect(0,0,W,H); g.strokeStyle='#f2c14e'; g.lineWidth=14; g.strokeRect(10,10,W-20,H-20);
     g.fillStyle='#f2c14e'; g.textAlign='center'; g.font=`900 66px ${FONT}`; g.fillText('PATUNG PRESIDEN', W/2, 105);
     g.fillStyle='#fff'; g.font=`800 40px ${FONT}`; g.fillText('REPUBLIK NUSAWARA', W/2, 165); g.font=`700 34px ${FONT}`; g.fillStyle='#cfe0f5'; g.fillText('Diwarnai oleh 1.000.000 nama rakyat', W/2, 235); });
-  const plakM = new THREE.Mesh(new THREE.PlaneGeometry(30, 8.8), new THREE.MeshBasicMaterial({map:plak, fog:false})); plakM.position.set(0, 13.4, 19.05); G.add(plakM);
-  // papan hitungan di depan alas
+  const plakM = new THREE.Mesh(new THREE.PlaneGeometry(30, 8.8), new THREE.MeshBasicMaterial({map:plak, fog:false})); plakM.position.set(0, 9.8, 44.3); G.add(plakM);
   const cntCv = document.createElement('canvas'); cntCv.width = 1024; cntCv.height = 200; const cntTex = new THREE.CanvasTexture(cntCv);
-  const cntM = new THREE.Mesh(new THREE.PlaneGeometry(40, 7.8), new THREE.MeshBasicMaterial({map:cntTex, fog:false})); cntM.position.set(0, 4.1, 29.05); G.add(cntM);
+  const cntM = new THREE.Mesh(new THREE.PlaneGeometry(30, 5.9), new THREE.MeshBasicMaterial({map:cntTex, fog:false})); cntM.position.set(0, 3, 52.4); G.add(cntM);
   function gambarHitung(){ const g = cntCv.getContext('2d'), W = 1024, H = 200, n = totalIsi();
     g.fillStyle='#10233d'; g.fillRect(0,0,W,H); g.fillStyle='#f2c14e'; g.fillRect(0,H-26,W*Math.min(1,n/TOTAL),26);
     g.fillStyle='#fff'; g.textAlign='center'; g.font=`900 78px ${FONT}`; g.fillText(n.toLocaleString('id-ID') + ' / 1.000.000', W/2, 100);
     g.font=`800 34px ${FONT}`; g.fillStyle='#9fc3ea'; g.fillText('NAMA SUDAH MEWARNAI PATUNG  •  ' + (n/TOTAL*100).toFixed(2).replace('.',',') + '%', W/2, 156); cntTex.needsUpdate = true; }
-
-  // --- sepatu (2 sepatu berbagi 1 tekstur: kanan = u 0–0,5, kiri = u 0,5–1) ---
-  [[-5.8,0],[5.8,.5]].forEach(([x,off])=>{ const geo = new THREE.SphereGeometry(4.5, 20, 12); const uv = geo.attributes.uv; for (let i=0;i<uv.count;i++) uv.setX(i, uv.getX(i)*.5 + off);
-    add(geo, matB(B.sepatu), 'sepatu', x, A+3, 2.6, 0,0,0, 1.05,.75,1.75); });
-  // --- kaki ---
-  const kakiR = add(cyl(5.4,4.6,40,18), matB(B.kaki_kanan), 'kaki_kanan', -5.8, A+24, 0);
-  const kakiL = add(cyl(5.4,4.6,40,18), matB(B.kaki_kiri), 'kaki_kiri', 5.8, A+24, 0);
-  // --- badan (jas) ---
-  const badan = add(cyl(1,0.92,40,28), matB(B.badan), 'badan', 0, A+62, 0, 0,0,0, 14,1,8.2);
-  [-13.2,13.2].forEach(x=> add(new THREE.SphereGeometry(6.4,18,12), matB(B.badan), 'badan', x, A+79, 0));   // bahu
-  add(new THREE.SphereGeometry(1,24,10,0,Math.PI*2,0,Math.PI/2), matB(B.badan), 'badan', 0, A+81.5, 0, 0,0,0, 13.8,3,8.1);   // puncak bahu
-  // --- dasi & lencana ---
-  const dasi = add(cyl(1.4,2.6,24,4), matB(B.dasi), 'dasi', 0, A+67, 8.2, -.06,Math.PI/4,0, 1,1,.35);
-  add(new THREE.SphereGeometry(1.6,12,8), matB(B.dasi), 'dasi', 0, A+80, 8.0, 0,0,0, 1,.8,.6);   // simpul dasi
-  { const geo = new THREE.CylinderGeometry(2.2,2.2,.8,6); const m = add(geo, matB(B.dasi), 'dasi', 7, A+74, 7.6, Math.PI/2+.1,0,0); }   // lencana perisai-rumah
-  // --- leher & kepala ---
-  add(cyl(4.4,4.8,6,16), matB(B.kepala), 'kepala', 0, A+84, 0);
-  const kepala = add(new THREE.SphereGeometry(12, 32, 22), matB(B.kepala), 'kepala', 0, A+97, 0, 0,0,0, 1,1.06,.98);
-  add(new THREE.SphereGeometry(1.8,12,10), matB(B.kepala), 'kepala', 0, A+95, 11.8, 0,0,0, 1,1.1,1);   // hidung
-  add(new THREE.TorusGeometry(3,.45,8,20,Math.PI), HITAM, null, 0, A+91.2, 10.6, 0,0,Math.PI);   // senyum
-  // kacamata bulat hitam (tidak diwarnai)
-  [-4.6,4.6].forEach(x=> add(new THREE.TorusGeometry(3.1,.55,8,22), HITAM, null, x, A+98, 11.3));
-  add(new THREE.BoxGeometry(3,.6,.6), HITAM, null, 0, A+98.6, 11.6);
-  // --- lengan kiri (turun di samping) ---
-  const lkG = new THREE.Group(); lkG.position.set(14.6, A+78, 0); lkG.rotation.z = .16; G.add(lkG);
-  { const m = new THREE.Mesh(cyl(4.4,3.9,36,16), matB(B.lengan_kiri)); m.position.y = -18; m.castShadow = true; m.userData.part = 'lengan_kiri'; meshes.push(m); lkG.add(m);
-    const h = new THREE.Mesh(new THREE.SphereGeometry(4.3,16,12), matB(B.lengan_kiri)); h.position.y = -37; h.userData.part = 'lengan_kiri'; meshes.push(h); lkG.add(h); }
-  // --- lengan kanan menunjuk ke depan (ke arah kota) ---
-  const lnG = new THREE.Group(); lnG.position.set(-14.6, A+78, 0); lnG.rotation.x = -(Math.PI/2 - .3); lnG.rotation.z = .1; G.add(lnG);
-  { const m = new THREE.Mesh(cyl(4.4,3.9,36,16), matB(B.lengan_kanan)); m.position.y = -18; m.castShadow = true; m.userData.part = 'lengan_kanan'; meshes.push(m); lnG.add(m);
-    const h = new THREE.Mesh(new THREE.SphereGeometry(4.4,16,12), matB(B.lengan_kanan)); h.position.y = -38; h.scale.set(1,1.1,.9); h.userData.part = 'lengan_kanan'; meshes.push(h); lnG.add(h);
-    const f = new THREE.Mesh(cyl(1.2,1.4,8,10), matB(B.lengan_kanan)); f.position.set(0,-44,.4); f.userData.part = 'lengan_kanan'; meshes.push(f); lnG.add(f);
-    const ft = new THREE.Mesh(new THREE.SphereGeometry(1.2,10,8), matB(B.lengan_kanan)); ft.position.set(0,-48,.4); ft.userData.part = 'lengan_kanan'; meshes.push(ft); lnG.add(ft);
-    const jp = new THREE.Mesh(cyl(1.3,1.4,4,8), matB(B.lengan_kanan)); jp.position.set(-3.2,-38.5,1.5); jp.rotation.z = .6; jp.userData.part = 'lengan_kanan'; meshes.push(jp); lnG.add(jp); }
-
   // label nama patung
-  const lbl = label('🗿 PATUNG RAKSASA PRESIDEN', {h:7, size:44, bg:'rgba(31,58,95,.95)', fg:'#fff'}); lbl.material.fog = false; lbl.position.set(POS.x, 132, POS.z); BIG_LABELS.push(lbl);
+  const lbl = label('🗿 PATUNG RAKSASA PRESIDEN', {h:7, size:44, bg:'rgba(31,58,95,.95)', fg:'#fff'}); lbl.material.fog = false; lbl.position.set(POS.x, 146, POS.z); BIG_LABELS.push(lbl);
   G.userData = {type:'patung'}; pickables.push(G);
   // plaza & jalan menuju patung
-  const plaza = new THREE.Mesh(new THREE.CircleGeometry(52, 48), new THREE.MeshStandardMaterial({color:0xd9d2c3, roughness:.95}));
+  const plaza = new THREE.Mesh(new THREE.CircleGeometry(66, 48), new THREE.MeshStandardMaterial({color:0xd9d2c3, roughness:.95}));
   plaza.rotation.x = -Math.PI/2; plaza.position.set(POS.x, .09, POS.z); plaza.receiveShadow = true; scene.add(plaza);
   const jln = new THREE.Mesh(new THREE.PlaneGeometry(14, 48), new THREE.MeshStandardMaterial({color:0x4a4d52, roughness:.95}));
-  jln.rotation.x = -Math.PI/2; jln.position.set(POS.x, .1, POS.z + 72); scene.add(jln);
+  jln.rotation.x = -Math.PI/2; jln.position.set(POS.x, .1, POS.z + 86); scene.add(jln);
 
   // ---- posisi 3D sebuah titik (untuk penanda "nama kamu di sini") ----
   const tmpV = new THREE.Vector3();
   function posTitik(k, idx){
     const b = B[k]; const ms = meshes.filter(m=>m.userData.part === k); if (!ms.length) return G.position.clone();
     const u = (idx % b.cols + .5) / b.cols, v = (Math.floor(idx / b.cols) + .5) / b.rows;
-    let m = ms[0], uu = u;
-    if (k === 'sepatu'){ m = ms[u < .5 ? 0 : 1]; uu = (u % .5) * 2; }
-    const geo = m.geometry, p = geo.parameters || {};
-    if (geo.type === 'SphereGeometry'){ const phi = uu*Math.PI*2, th = (1 - v)*Math.PI, r = p.radius;
-      tmpV.set(-r*Math.cos(phi)*Math.sin(th), r*Math.cos(th), r*Math.sin(phi)*Math.sin(th)); }
-    else { const th = uu*Math.PI*2, r = p.radiusBottom + (p.radiusTop - p.radiusBottom)*v; tmpV.set(r*Math.sin(th), (v - .5)*p.height, r*Math.cos(th)); }
-    G.updateMatrixWorld(true); return m.localToWorld(tmpV.clone());
+    let best = null, bd = 1e9; G.updateMatrixWorld(true);
+    ms.forEach(m=>{ const uv = m.geometry.attributes.uv, ps = m.geometry.attributes.position; for (let i=0;i<uv.count;i++){ const du = uv.getX(i) - u, dv = uv.getY(i) - v, d = du*du + dv*dv; if (d < bd){ bd = d; best = m.localToWorld(new THREE.Vector3(ps.getX(i), ps.getY(i), ps.getZ(i))); } } });
+    return best || G.position.clone();
   }
   const mark = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({color:0xffe14d, transparent:true, opacity:.9, depthTest:false, fog:false}));
   mark.renderOrder = 20; mark.visible = false; scene.add(mark);
@@ -7875,7 +7896,7 @@ const PATUNG = (()=>{
     const dir = new THREE.Vector3(p.x - POS.x, 0, p.z - POS.z); if (dir.lengthSq() < 1) dir.set(0,0,1); dir.normalize();
     flyTo(p.clone(), p.clone().add(dir.multiplyScalar(42)).add(new THREE.Vector3(0, 10, 0)).add(new THREE.Vector3(0,0,18)));
   }
-  function lihat(){ flyTo(new THREE.Vector3(POS.x, 62, POS.z), new THREE.Vector3(POS.x + 40, 95, POS.z + 175)); }
+  function lihat(){ flyTo(new THREE.Vector3(POS.x, 70, POS.z), new THREE.Vector3(POS.x + 30, 90, POS.z + 190)); }
 
   // ---- data ----
   let sinkron = false;
@@ -7927,7 +7948,7 @@ const PATUNG = (()=>{
   async function terbaru(){ try { S.terbaru = await SB.rpc('patung_terbaru', {p_bagian:null, p_jumlah:15}); } catch(_){ S.terbaru = []; } if (sheetFn && sheetFn.patung) sheetBody.innerHTML = sheetFn(); }
   function buka(part){ if (part && B[part]) S.bag = part; S.cari = null; openSheet(html); lihat(); terbaru(); }
   const cariBagian = t => { t = String(t||'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim(); if (!t) return '';
-    const m = {kepala:'kepala', rambut:'kepala', badan:'badan', jas:'badan', dasi:'dasi', lencana:'dasi', 'lengan kanan':'lengan_kanan', 'tangan kanan':'lengan_kanan', 'lengan kiri':'lengan_kiri', 'tangan kiri':'lengan_kiri', 'kaki kanan':'kaki_kanan', 'kaki kiri':'kaki_kiri', sepatu:'sepatu'};
+    const m = {kepala:'kepala', wajah:'wajah', muka:'wajah', rambut:'rambut', kacamata:'kacamata', telinga:'telinga', badan:'badan', jas:'badan', lambang:'lambang', 'lambang dada':'lambang', garuda:'lambang', 'tangan kanan':'tangan_kanan', 'lengan kanan':'tangan_kanan', 'tangan kiri':'tangan_kiri', 'lengan kiri':'tangan_kiri', jubah:'jubah', 'kaki kanan':'kaki_kanan', 'kaki kiri':'kaki_kiri', sepatu:'kaki_kanan'};
     return m[t] || (B[t.replace(' ','_')] ? t.replace(' ','_') : ''); };
   const cariWarna = t => { t = String(t||'').toLowerCase().trim(); const i = PALN.findIndex(n=>n.toLowerCase() === t); return i >= 0 ? i : ''; };
   sheetBody.addEventListener('click', async e=>{
@@ -8535,6 +8556,6 @@ loop();
 })();
 
 </script>
-<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:5;font:600 10px system-ui,sans-serif;color:#fff;background:#0007;border-radius:6px;padding:2px 6px;pointer-events:none">versi 7 Des 15:30 · uji patung</div>
+<div id="verTag" style="position:fixed;left:6px;bottom:4px;z-index:5;font:600 10px system-ui,sans-serif;color:#fff;background:#0007;border-radius:6px;padding:2px 6px;pointer-events:none">versi 7 Des 16:45 · uji patung v2</div>
 </body>
 </html>
