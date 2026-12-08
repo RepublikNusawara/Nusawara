@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-08T06:21:34+11:00",
-  "penduduk": 707,
+  "updatedAt": "2026-12-08T12:19:04+11:00",
+  "penduduk": 709,
   "warga": {
     "muhammaddwiafrizal": {
       "username": "Muhammaddwiafrizal",
@@ -4964,6 +4964,20 @@
       "terdaftar": "8 Des 2026",
       "houseId": null,
       "follow": null
+    },
+    "cahyajuliansyah": {
+      "username": "cahyajuliansyah",
+      "niwn": "NUS-000709",
+      "terdaftar": "8 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "alunaanadaa": {
+      "username": "alunaanadaa",
+      "niwn": "NUS-000710",
+      "terdaftar": "8 Des 2026",
+      "houseId": null,
+      "follow": null
     }
   },
   "billboards": {
@@ -6567,6 +6581,8 @@
     "watiaulya": "976b80934dd394ab4dd01a0c2ebf5486e8fe6505d163697960afb5560cb584b7",
     "whhyyyuu": "0cc0f26122a1e69c1e3a46dfcbb4e27b740db27b031b3580bb091127106bc21e",
     "wsput": "6974b5f6e1d1eab0a8027acf6096f9fc3472b34711566d7d6628e572a56457be",
-    "yainiiky._": "338d292c2c1ec96a606b42b6cb61a8305e13c2d34a52148b052fed202a9fd7dd"
+    "yainiiky._": "338d292c2c1ec96a606b42b6cb61a8305e13c2d34a52148b052fed202a9fd7dd",
+    "alunaanadaa": "ad3251cb21d50f53762503f5df65f48b0ad00386c0142bede06509eca51d4bfb",
+    "cahyajuliansyah": "2baab4df93b99e5213a55869efabde4716dcba3a1faab57224189a599617df13"
   }
 }
