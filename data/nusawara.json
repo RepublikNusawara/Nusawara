@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-11T06:20:21+11:00",
-  "penduduk": 772,
+  "updatedAt": "2026-12-11T12:26:28+11:00",
+  "penduduk": 775,
   "warga": {
     "._yeeyy": {
       "username": "._yeeyy",
@@ -5419,6 +5419,27 @@
       "terdaftar": "14 Nov 2026",
       "houseId": null,
       "follow": true
+    },
+    "tokeh_kecil_02": {
+      "username": "tokeh_kecil_02",
+      "niwn": "NUS-000773",
+      "terdaftar": "11 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "vinzzplenger": {
+      "username": "vinzzplenger",
+      "niwn": "NUS-000774",
+      "terdaftar": "11 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "bro_ayot": {
+      "username": "bro_ayot",
+      "niwn": "NUS-000775",
+      "terdaftar": "11 Des 2026",
+      "houseId": null,
+      "follow": null
     }
   },
   "billboards": {
@@ -7125,6 +7146,9 @@
     "zuhana836": "d3ecf7316ca1ad1b5157f54d17f097a3fa79ecfac73807fa94cda7a66647a833",
     "zylaa_3": "00cc6bc17661cda41bd721e869206db217dd77c2f4ce8f8324e18fda7171c68b",
     "zylaa_azmiaa": "2b1b8ca1841463be4e54bd3dd8cd4f6b3a855d8df3e1ba88abc61dcfbaa10baa",
-    "zzam": "aa25b44f6ae55d177e149d4a8dc2cc4c2e99c118222eeac60ce74bdcc55bc7fc"
+    "zzam": "aa25b44f6ae55d177e149d4a8dc2cc4c2e99c118222eeac60ce74bdcc55bc7fc",
+    "vinzzplenger": "96bc421de4b6169ced6c61dc44fde71bba1ae19acdcb772f65ff968ca1f73d1f",
+    "bro_ayot": "663e543c275bfcdb5ff92524b7fa4ea1497d7addc760db15b2ce646335835a6e",
+    "tokeh_kecil_02": "ab80cfc323569ce23788e531f406d0467343be77874a07f32e1c4ea071d43c34"
   }
 }
