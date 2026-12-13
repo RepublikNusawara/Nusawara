@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-13T12:24:53+11:00",
-  "penduduk": 806,
+  "updatedAt": "2026-12-13T18:20:00+11:00",
+  "penduduk": 811,
   "warga": {
     "._yeeyy": {
       "username": "._yeeyy",
@@ -5657,6 +5657,41 @@
       "terdaftar": "14 Nov 2026",
       "houseId": null,
       "follow": true
+    },
+    "helmiyahyalanipa07gmail.com": {
+      "username": "helmiyahyalanipa07gmail.com",
+      "niwn": "NUS-000812",
+      "terdaftar": "13 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "ayubi76776": {
+      "username": "ayubi76776",
+      "niwn": "NUS-000811",
+      "terdaftar": "13 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "karen_pardede": {
+      "username": "karen_pardede",
+      "niwn": "NUS-000810",
+      "terdaftar": "13 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "arifjy_": {
+      "username": "arifjy_",
+      "niwn": "NUS-000809",
+      "terdaftar": "13 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "va.no7997": {
+      "username": "va.no7997",
+      "niwn": "NUS-000813",
+      "terdaftar": "13 Des 2026",
+      "houseId": null,
+      "follow": null
     }
   },
   "billboards": {
@@ -7395,6 +7430,13 @@
     "zuhana836": "d3ecf7316ca1ad1b5157f54d17f097a3fa79ecfac73807fa94cda7a66647a833",
     "zylaa_3": "00cc6bc17661cda41bd721e869206db217dd77c2f4ce8f8324e18fda7171c68b",
     "zylaa_azmiaa": "2b1b8ca1841463be4e54bd3dd8cd4f6b3a855d8df3e1ba88abc61dcfbaa10baa",
-    "zzam": "aa25b44f6ae55d177e149d4a8dc2cc4c2e99c118222eeac60ce74bdcc55bc7fc"
+    "zzam": "aa25b44f6ae55d177e149d4a8dc2cc4c2e99c118222eeac60ce74bdcc55bc7fc",
+    "arifjy_": "2f618a6e78bff84d5461ac22b26f88debe292cec8c1577e2353efe52862c44fa",
+    "ayubi76776": "081575d334647845a3988acc67f9c171db350835ca371499816e3a6a5aee6fa4",
+    "helmiyahyalanipa07gmail.com": "d3d0b179853957aa30af20f3f4d55e9bf1def0a362472f0d1c14959c2f084d52",
+    "karen_pardede": "0920c94c3bbd109850ec252d525e492ee48017c0204489b4a2e011f01890ff4f",
+    "muhamadilhamsyukur": "4bddd6b1eed38c47d6b5048df3b5226384072cbe582e8cf224b5eec06ae85891",
+    "va.no7997": "d129b2546153f3f0e5740226ae7508cd71109c4fa4a72749c0ffcb772a3e3b82",
+    "warga_c6500b9b": "0bdc01a177af7b914f36f8499329c984b0d55ea715eec500ccf2e2563cfcdd51"
   }
 }
