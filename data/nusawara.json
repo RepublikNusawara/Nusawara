@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-15T00:25:44+11:00",
-  "penduduk": 821,
+  "updatedAt": "2026-12-15T06:25:00+11:00",
+  "penduduk": 823,
   "warga": {
     "muhammaddwiafrizal": {
       "username": "muhammaddwiafrizal",
@@ -5762,6 +5762,20 @@
       "terdaftar": "15 Des 2026",
       "houseId": null,
       "follow": null
+    },
+    "muji_official": {
+      "username": "muji_official",
+      "niwn": "NUS-000822",
+      "terdaftar": "15 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "muji_officialll": {
+      "username": "muji_officialll",
+      "niwn": "NUS-000823",
+      "terdaftar": "15 Des 2026",
+      "houseId": null,
+      "follow": null
     }
   },
   "billboards": {
@@ -7515,6 +7529,8 @@
     "f._.fa._": "510e58eb68592f266474ed707937422f4b596c645e18f148991c996386ca9b4f",
     "eni_yusminah_": "f7c5699282cc55d919337751fcccf24a9c15b755489d43fe84b461523d2207cf",
     "maximiliano_14927": "55e1e237fff6c1007b6912e1720e56fb85810f943a8373af1fcb40299d838109",
-    "zamy110605": "3977a8cbdd8597509fc1d19cfdb6253a681c10487e9687619e78285f45fc45b8"
+    "zamy110605": "3977a8cbdd8597509fc1d19cfdb6253a681c10487e9687619e78285f45fc45b8",
+    "muji_official": "0343df37c2548c3a67379546d7487f61caa4707f31279541fb2ac0ad08dd7868",
+    "muji_officialll": "8a99155460fa31587298e16f264e1ec368bc35015cde17efbfcb742d385754c3"
   }
 }
