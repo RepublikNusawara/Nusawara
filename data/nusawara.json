@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T12:24:22+11:00",
-  "penduduk": 814,
+  "updatedAt": "2026-12-14T18:19:11+11:00",
+  "penduduk": 815,
   "warga": {
     "julianto_jul": {
       "username": "julianto_jul",
@@ -5713,6 +5713,13 @@
       "terdaftar": "14 Des 2026",
       "houseId": null,
       "follow": null
+    },
+    "shayashsu": {
+      "username": "shayashsu",
+      "niwn": "NUS-000817",
+      "terdaftar": "14 Des 2026",
+      "houseId": null,
+      "follow": null
     }
   },
   "billboards": {
@@ -7461,6 +7468,7 @@
     "isti_qomahzaen": "f86517df7cec2cb9adada244d8e27ca8bb6a7732b812d1aab21bc77725e0aa8f",
     "villainlegendbws": "e3836e23543ae5c762b2e27c7ae74b236c141e08138efe6458509a2d79dc5c7a",
     "haura": "6138487e5fa0c224500b5305c82071558c80aaff7c5b88b83231637cdceef11f",
-    "keisya_adira_azzahra": "1b0a1e65cf37c92682352ce431de28bf2f5494164cb95714d75321112d53b5a2"
+    "keisya_adira_azzahra": "1b0a1e65cf37c92682352ce431de28bf2f5494164cb95714d75321112d53b5a2",
+    "shayashsu": "594e21b22db1b5dd2dfc3c77f983f5ab5c8213a8a96fac0045177b7904b71d0e"
   }
 }
