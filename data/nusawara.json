@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-15T18:23:50+11:00",
-  "penduduk": 830,
+  "updatedAt": "2026-12-16T06:25:28+11:00",
+  "penduduk": 834,
   "warga": {
     "muhammaddwiafrizal": {
       "username": "muhammaddwiafrizal",
@@ -5825,22 +5825,50 @@
       "terdaftar": "15 Nov 2026",
       "houseId": null,
       "follow": true
+    },
+    "aku": {
+      "username": "aku",
+      "niwn": "NUS-000832",
+      "terdaftar": "15 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "alex": {
+      "username": "alex",
+      "niwn": "NUS-000831",
+      "terdaftar": "15 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "maeylayn": {
+      "username": "maeylayn",
+      "niwn": "NUS-000834",
+      "terdaftar": "16 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "nyongkei": {
+      "username": "nyongkei",
+      "niwn": "NUS-000833",
+      "terdaftar": "16 Des 2026",
+      "houseId": null,
+      "follow": null
     }
   },
   "billboards": {
-    "bhr-mawar-001": {
-      "kind": "text",
-      "title": "AdamJohnAaro",
-      "sub": "The Phantom Thieves of Hearts",
-      "bg": "#1f3a5f",
-      "fg": "#ff0000"
-    },
     "backdrop": {
       "kind": "text",
       "title": "Republik Nusawara",
       "sub": "",
       "bg": "#1f3a5f",
       "fg": "#ffffff"
+    },
+    "bhr-mawar-001": {
+      "kind": "text",
+      "title": "AdamJohnAaro",
+      "sub": "The Phantom Thieves of Hearts",
+      "bg": "#1f3a5f",
+      "fg": "#ff0000"
     }
   },
   "rumah": {
@@ -7586,6 +7614,9 @@
     "zuhana836": "d3ecf7316ca1ad1b5157f54d17f097a3fa79ecfac73807fa94cda7a66647a833",
     "zylaa_3": "00cc6bc17661cda41bd721e869206db217dd77c2f4ce8f8324e18fda7171c68b",
     "zylaa_azmiaa": "2b1b8ca1841463be4e54bd3dd8cd4f6b3a855d8df3e1ba88abc61dcfbaa10baa",
-    "zzam": "aa25b44f6ae55d177e149d4a8dc2cc4c2e99c118222eeac60ce74bdcc55bc7fc"
+    "zzam": "aa25b44f6ae55d177e149d4a8dc2cc4c2e99c118222eeac60ce74bdcc55bc7fc",
+    "aku": "240ea396bee4f5fbfe17dc9fc67e134c5f27bac213141f5d189acf8766b6d77f",
+    "maeylayn": "4b51a38a5fbb4f9b0d9a3d254895f003dc6e6184f8994fa5b7ae3b5f32d440b7",
+    "nyongkei": "009c3af7787cd96e7b4b1b1cb3f95b78f41c356b944cd1ba081e8cf678f99a35"
   }
 }
