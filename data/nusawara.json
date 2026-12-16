@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-16T06:25:28+11:00",
-  "penduduk": 834,
+  "updatedAt": "2026-12-17T06:20:00+11:00",
+  "penduduk": 837,
   "warga": {
     "muhammaddwiafrizal": {
       "username": "muhammaddwiafrizal",
@@ -5853,6 +5853,27 @@
       "terdaftar": "16 Des 2026",
       "houseId": null,
       "follow": null
+    },
+    "mois.dema": {
+      "username": "mois.dema",
+      "niwn": "NUS-000835",
+      "terdaftar": "16 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "nkhumaerahgmail.com": {
+      "username": "nkhumaerahgmail.com",
+      "niwn": "NUS-000836",
+      "terdaftar": "16 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "raffa_malik": {
+      "username": "raffa_malik",
+      "niwn": "NUS-000837",
+      "terdaftar": "16 Des 2026",
+      "houseId": null,
+      "follow": null
     }
   },
   "billboards": {
@@ -7617,6 +7638,9 @@
     "zzam": "aa25b44f6ae55d177e149d4a8dc2cc4c2e99c118222eeac60ce74bdcc55bc7fc",
     "aku": "240ea396bee4f5fbfe17dc9fc67e134c5f27bac213141f5d189acf8766b6d77f",
     "maeylayn": "4b51a38a5fbb4f9b0d9a3d254895f003dc6e6184f8994fa5b7ae3b5f32d440b7",
-    "nyongkei": "009c3af7787cd96e7b4b1b1cb3f95b78f41c356b944cd1ba081e8cf678f99a35"
+    "nyongkei": "009c3af7787cd96e7b4b1b1cb3f95b78f41c356b944cd1ba081e8cf678f99a35",
+    "mois.dema": "edef581cd81c7abcd92c29d512d19ed1ea524daf820dcf9ca6c8131a3cba84e9",
+    "nkhumaerahgmail.com": "610ed8ed4466d3df1e60c5ed072771d2c2124c4d3cc3f0c96d8ea4696895906d",
+    "raffa_malik": "65fede7bbe1eedba6478136cc8c2b183eab33cd5b622527eafc55bd87738a29a"
   }
 }
