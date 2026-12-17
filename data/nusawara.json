@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T06:20:00+11:00",
-  "penduduk": 837,
+  "updatedAt": "2026-12-17T18:24:52+11:00",
+  "penduduk": 838,
   "warga": {
     "muhammaddwiafrizal": {
       "username": "muhammaddwiafrizal",
@@ -5874,6 +5874,13 @@
       "terdaftar": "16 Des 2026",
       "houseId": null,
       "follow": null
+    },
+    "zikriallin932": {
+      "username": "zikriallin932",
+      "niwn": "NUS-000838",
+      "terdaftar": "17 Des 2026",
+      "houseId": null,
+      "follow": null
     }
   },
   "billboards": {
@@ -7641,6 +7648,7 @@
     "nyongkei": "009c3af7787cd96e7b4b1b1cb3f95b78f41c356b944cd1ba081e8cf678f99a35",
     "mois.dema": "edef581cd81c7abcd92c29d512d19ed1ea524daf820dcf9ca6c8131a3cba84e9",
     "nkhumaerahgmail.com": "610ed8ed4466d3df1e60c5ed072771d2c2124c4d3cc3f0c96d8ea4696895906d",
-    "raffa_malik": "65fede7bbe1eedba6478136cc8c2b183eab33cd5b622527eafc55bd87738a29a"
+    "raffa_malik": "65fede7bbe1eedba6478136cc8c2b183eab33cd5b622527eafc55bd87738a29a",
+    "zikriallin932": "a1d2b774e9e6a2a91ebce5b7ae9e475ab7a1d3c3b5b34206cace9aa9e258eebf"
   }
 }
