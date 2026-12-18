@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T18:24:52+11:00",
-  "penduduk": 838,
+  "updatedAt": "2026-12-18T18:25:14+11:00",
+  "penduduk": 842,
   "warga": {
     "muhammaddwiafrizal": {
       "username": "muhammaddwiafrizal",
@@ -5881,6 +5881,34 @@
       "terdaftar": "17 Des 2026",
       "houseId": null,
       "follow": null
+    },
+    "arsyla": {
+      "username": "arsyla",
+      "niwn": "NUS-000840",
+      "terdaftar": "18 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "kata.uchil_": {
+      "username": "kata.uchil_",
+      "niwn": "NUS-000839",
+      "terdaftar": "18 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "keisyaadiraazzahra": {
+      "username": "keisyaadiraazzahra",
+      "niwn": "NUS-000841",
+      "terdaftar": "14 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "khairinniswanasution": {
+      "username": "khairinniswanasution",
+      "niwn": "NUS-000842",
+      "terdaftar": "15 Des 2026",
+      "houseId": null,
+      "follow": null
     }
   },
   "billboards": {
@@ -7649,6 +7677,10 @@
     "mois.dema": "edef581cd81c7abcd92c29d512d19ed1ea524daf820dcf9ca6c8131a3cba84e9",
     "nkhumaerahgmail.com": "610ed8ed4466d3df1e60c5ed072771d2c2124c4d3cc3f0c96d8ea4696895906d",
     "raffa_malik": "65fede7bbe1eedba6478136cc8c2b183eab33cd5b622527eafc55bd87738a29a",
-    "zikriallin932": "a1d2b774e9e6a2a91ebce5b7ae9e475ab7a1d3c3b5b34206cace9aa9e258eebf"
+    "zikriallin932": "a1d2b774e9e6a2a91ebce5b7ae9e475ab7a1d3c3b5b34206cace9aa9e258eebf",
+    "arsyla": "c77d02eac831ecfff31c315155aec1ed40def249bce21f04919c95f405accaae",
+    "kata.uchil_": "77bbc966e5e67c4be88e21a7d85332143a70b9ccc6e0e6956e1c3ee33216b4b3",
+    "keisyaadiraazzahra": "2f2039bbf20b5a4b3b7379c226e89f8498804e40a030aa0aace4edab99ae24b0",
+    "khairinniswanasution": "c23528a1441efda2c1e020c4204b9999925947b491f1475926e5e3c95d5bf441"
   }
 }
