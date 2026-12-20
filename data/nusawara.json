@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-19T12:26:59+11:00",
-  "penduduk": 844,
+  "updatedAt": "2026-12-21T00:26:48+11:00",
+  "penduduk": 847,
   "warga": {
     "muhammaddwiafrizal": {
       "username": "muhammaddwiafrizal",
@@ -5923,6 +5923,27 @@
       "terdaftar": "16 Des 2026",
       "houseId": null,
       "follow": null
+    },
+    "zodiak.creatorinsight": {
+      "username": "zodiak.creatorinsight",
+      "niwn": "NUS-000845",
+      "terdaftar": "20 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "hannah9418734": {
+      "username": "hannah9418734",
+      "niwn": "NUS-000846",
+      "terdaftar": "20 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "ikyyyplenger": {
+      "username": "ikyyyplenger",
+      "niwn": "NUS-000847",
+      "terdaftar": "20 Des 2026",
+      "houseId": null,
+      "follow": null
     }
   },
   "billboards": {
@@ -7697,6 +7718,9 @@
     "keisyaadiraazzahra": "2f2039bbf20b5a4b3b7379c226e89f8498804e40a030aa0aace4edab99ae24b0",
     "khairinniswanasution": "c23528a1441efda2c1e020c4204b9999925947b491f1475926e5e3c95d5bf441",
     "dirham": "2f436d42227ad1234d222703d97aa34ac5ec3cb06e6010440a64b13d30211581",
-    "raffamalik": "6ca97908085d1463bf954cd806d3a96be599af8062731cb8746eaade1cc8b977"
+    "raffamalik": "6ca97908085d1463bf954cd806d3a96be599af8062731cb8746eaade1cc8b977",
+    "hannah9418734": "cb8c25bcdba23fe4d44970762228d559450ebf9576517b8a3bb65670e535e2e3",
+    "zodiak.creatorinsight": "2e545ec9c96011cc1fb90b656757eef582dfbbd2c37d8bed19a3e7c633aff3e5",
+    "ikyyyplenger": "cc71ea39af3cf3756a7e65192197ad4fe4d7fb741c44a049adcbfb032238073f"
   }
 }
