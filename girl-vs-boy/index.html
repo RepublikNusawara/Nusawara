@@ -29,7 +29,7 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v15';
+const VERSI='v16';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
@@ -83,7 +83,7 @@ function comment(u,text){const s=text.trim().toLowerCase();
 function tes(name,coin){onGift(document.getElementById('cu').value,name,1,coin)}
 
 function win(t){if(S.over)return;S.winner=t;if(t==='g')S.menangG++;else S.menangB++;
- S.over=performance.now()+WINMS;if(WS===1)for(let i=0;i<160;i++)confetti();if(AU.on){WIN.currentTime=0;WIN.play().catch(()=>{})}}
+ S.over=performance.now()+WINMS;if(WS===1)for(let i=0;i<160;i++)confetti();play('win')}
 function newRound(){S.pct=50;S.over=0;S.winner=null;S.stamp=0;line=W/2;parts=parts.filter(p=>p.s)}   // langsung ke tengah, confetti dibersihkan
 function resetAll(){parts=[];throws=[];S.menangG=0;S.menangB=0;newRound()}
 
@@ -94,17 +94,20 @@ function confetti(){const cs=['#ffd23f','#ff5fa2','#4fa3ff','#ffffff','#7dff9a']
  parts.push({x:Math.random()*W,y:-40-Math.random()*600,vx:(Math.random()-.5)*4,vy:4+Math.random()*5,life:7,c:cs[Math.random()*5|0],r:10,s:0,rot:Math.random()*6})}
 
 // ===== SUARA (dibuat sendiri, Web Audio) =====
-const AU={on:false,ctx:null};const WIN=new Audio('win.mp3?'+VERSI);   // ?versi supaya file baru tidak tertahan cacheWIN.preload='auto';   // sfx menang
-// benturan: "blup" lalu suara tim (ElevenLabs: Girls = Aurelia, Boys = Jett)
-const BLUPS=[0,1,2,3].map(()=>new Audio('blup.mp3'));let bi=0;   // beberapa pemutar blup (bukan clone) supaya bisa dibuka saat tombol suara ditekan
-const VOICE={g:new Audio('voice_girls.mp3'),b:new Audio('voice_boys.mp3')};   // ElevenLabs: Girls = Aurelia, Boys = Jett
-VOICE.g.preload=VOICE.b.preload='auto';
+const AU={on:false,ctx:null};
+// Semua suara diputar lewat Web Audio: dibuka sekali saat tombol suara ditekan, lalu bisa bunyi kapan saja (juga di iPhone)
+const SFILES={win:'win.mp3',blup:'blup.mp3',g:'voice_girls.mp3',b:'voice_boys.mp3'};   // g/b = ElevenLabs: Girls = Aurelia, Boys = Jett
+const SND={};
+function loadSounds(){for(const k in SFILES)fetch(SFILES[k]+'?'+VERSI).then(r=>r.arrayBuffer()).then(ab=>new Promise((ok,no)=>AU.ctx.decodeAudioData(ab,ok,no))).then(buf=>SND[k]=buf).catch(()=>{})}
+function play(k,vol=1){if(!AU.on||!AU.ctx||!SND[k])return;if(AU.ctx.state!=='running')AU.ctx.resume();const s=AU.ctx.createBufferSource(),g=AU.ctx.createGain();s.buffer=SND[k];g.gain.value=vol;s.connect(g).connect(AU.ctx.destination);s.start()}
 let voiceBusy=0;
-function hitSnd(t){if(!AU.on)return;const a=BLUPS[bi++%BLUPS.length];a.volume=.9;a.currentTime=0;a.play().catch(()=>{});
+function hitSnd(t){if(!AU.on)return;play('blup',.9);
  const now=performance.now();if(now<voiceBusy)return;voiceBusy=now+650;   // suara tim tidak menumpuk saat gift beruntun
- setTimeout(()=>{const v=VOICE[t];v.currentTime=0;v.play().catch(()=>{})},120)}
-function unlockAudio(){[...BLUPS,WIN,VOICE.g,VOICE.b].forEach(a=>{const v=a.volume;a.muted=true;const p=a.play();if(p)p.then(()=>{a.pause();a.currentTime=0;a.muted=false;a.volume=v}).catch(()=>{a.muted=false})})}
-function toggleSound(){AU.on=!AU.on;if(AU.on)unlockAudio();if(AU.on&&!AU.ctx)AU.ctx=new (window.AudioContext||window.webkitAudioContext)();document.getElementById('snd').textContent=AU.on?'🔊 Suara':'🔇 Suara'}
+ setTimeout(()=>play(t),120)}
+function toggleSound(){AU.on=!AU.on;
+ if(AU.on){if(!AU.ctx){AU.ctx=new (window.AudioContext||window.webkitAudioContext)();loadSounds()}AU.ctx.resume();
+  const s=AU.ctx.createBufferSource();s.buffer=AU.ctx.createBuffer(1,1,22050);s.connect(AU.ctx.destination);s.start()}   // buka audio iPhone
+ document.getElementById('snd').textContent=AU.on?'🔊 Suara':'🔇 Suara'}
 function sfx(big){if(!AU.on)return;const C2=AU.ctx,t=C2.currentTime,o=C2.createOscillator(),g=C2.createGain();
  o.type=big?'sawtooth':'triangle';o.frequency.setValueAtTime(big?180:420,t);o.frequency.exponentialRampToValueAtTime(big?60:160,t+(big?.35:.15));
  g.gain.setValueAtTime(big?.35:.22,t);g.gain.exponentialRampToValueAtTime(.001,t+(big?.4:.18));o.connect(g).connect(C2.destination);o.start(t);o.stop(t+.45)}
