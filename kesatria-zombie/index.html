@@ -172,11 +172,16 @@ function updOne(U,dt){const k=U.k,m=U.m;U.e+=dt;if(U.e<0){U.fr=null;return}U.sc=
  else if(U.st==='tunggu'){U.fr=m+'t';if(U.rep<U.reps&&U.e>0.15){U.st='ledak';U.e=0}else if(U.rep>=U.reps&&U.e>1.4){U.st='naik';U.e=0;U.sx=U.x;U.sy=U.y}}       // jeda sebentar
  else if(U.st==='naik'){const p=Math.min(U.e/0.9,1);U.x=U.sx+(k.x-U.sx)*p;U.y=U.sy+(k.y-U.sy)*p-Math.sin(p*Math.PI)*170;U.sc=1;U.fr=m+(p<0.85?'l'+(p<0.4?1:2):'s');if(p>=0.85)U.sc=KS;if(p>=1){k.away=false;U.done=true}}}
 // ===== PAPAN GIFT =====
+function goldCoin(cx,cy,r){g.save();const gr=g.createRadialGradient(cx-r*.35,cy-r*.4,r*.1,cx,cy,r);gr.addColorStop(0,'#fff6b0');gr.addColorStop(.45,'#ffd23a');gr.addColorStop(1,'#b8790a');
+ g.fillStyle=gr;g.beginPath();g.arc(cx,cy,r,0,7);g.fill();g.lineWidth=r*.16;g.strokeStyle='#8a5400';g.stroke();
+ g.beginPath();g.arc(cx,cy,r*.68,0,7);g.strokeStyle='rgba(140,84,0,.7)';g.lineWidth=r*.1;g.stroke();
+ g.fillStyle='#a86a00';g.font='900 '+(r*1.1|0)+'px Poppins,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('$',cx,cy+r*.06);
+ g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.ellipse(cx-r*.38,cy-r*.42,r*.22,r*.12,-.6,0,7);g.fill();g.restore()}
 function panel(x,title,col,list,pw=522){const y0=582,rh=40;g.fillStyle='rgba(8,8,26,.78)';g.beginPath();g.roundRect(x,y0,pw,44+list.length*rh,18);g.fill();
  g.strokeStyle=col;g.lineWidth=3;g.stroke();g.font='900 24px Poppins,Arial';g.textAlign='center';g.fillStyle=col;g.fillText(title,x+pw/2,y0+30);
  list.forEach((G,i)=>{const y=y0+44+i*rh;g.font='26px serif';g.textAlign='left';g.fillText(G.e,x+10,y+27);
   g.font='800 19px Poppins,Arial';g.fillStyle='#fff';g.fillText(G.n,x+46,y+25);const nw=g.measureText(G.n).width;
-  g.textAlign='right';g.fillStyle='#ffd34d';g.fillText(G.c+'🪙',x+pw-10,y+25);
+  g.textAlign='right';g.fillStyle='#ffd34d';g.fillText(G.c,x+pw-42,y+25);goldCoin(x+pw-24,y+18,12);
   g.textAlign='left';g.font='600 15px Poppins,Arial';g.fillStyle='#d8d8ee';g.fillText(G.d,x+56+nw,y+25,pw-56-nw-80)})}
 
 function loop(ts){try{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';frame(ts)}catch(err){lastErr=String(err&&err.message||err);try{g.setTransform(1,0,0,1,0,0)}catch(e){}}
