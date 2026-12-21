@@ -43,7 +43,7 @@ M.forEach((m,mi)=>{L(m+'s','k/'+m+'_s.webp');L(m+'t','k/'+m+'_t.webp');L(m+'p','
 // ===== KESEIMBANGAN =====
 // darah zombie, kecepatan, dan kerusakan ke benteng (per detik)
 const ZT={anak:{hp:3,sp:44,f:3,dmg:.3},prajurit:{hp:6,sp:36,f:3,dmg:.5},brute:{hp:12,sp:28,f:3,dmg:1},
- boss:{hp:60,sp:22,f:4,dmg:2,nm:'BOSS'},besar:{hp:120,sp:18,f:4,dmg:3,nm:'BOSS BESAR'},panglima:{hp:200,sp:18,f:4,dmg:4,nm:'PANGLIMA'},raja:{hp:450,sp:13,f:4,dmg:6,nm:'RAJA ZOMBIE'},kaisar:{hp:900,sp:11,f:4,dmg:8,nm:'KAISAR ZOMBIE'},emperor:{hp:1500,sp:10,f:4,dmg:10,nm:'ZOMBIE EMPEROR'}};
+ boss:{hp:60,sp:22,f:4,dmg:2,nm:'BOSS'},besar:{hp:120,sp:18,f:4,dmg:3,nm:'BOSS BESAR'},panglima:{hp:200,sp:18,f:4,dmg:4,nm:'PANGLIMA'},raja:{hp:450,sp:13,f:4,dmg:6,nm:'RAJA ZOMBIE'},kaisar:{hp:900,sp:11,f:4,dmg:8,nm:'KAISAR ZOMBIE'},emperor:{hp:1500,sp:10,f:4,dmg:10,nm:'ZOMBIE EMPEROR',sc:2}};
 // kekuatan kesatria
 // poin untuk bulan yang membunuh zombie
 const ZP={anak:1,prajurit:2,brute:5,boss:25,besar:50,panglima:100,raja:300,kaisar:600,emperor:1000};
@@ -111,7 +111,7 @@ const BT=[{k:'anak',n:'',p:0.2,t:0.2},{k:'prajurit',n:'',p:0.5,t:0.5},{k:'brute'
 let spC=0;const IDLE_RATE=0.1,IDLE_DMG=2;let Z=[],P=[],FX=[],hp=100,over=0,last=0,spawnT=0,rr=0,shotT=0,rapid=0,q=[],flash=0,banner=null,pend=[];
 
 function spawn(t,sender){const y=1490+Math.random()*270;Z.push({t,x:1330+Math.random()*80,y,hp:ZT[t].hp,max:ZT[t].hp,sp:ZT[t].sp*(0.9+Math.random()*0.2),f:Math.random()*3,dead:0,hit:0,sender})}
-function zs(z){return (0.8+(z.y-1490)/270*0.3)*ZM}
+function zs(z){return (0.8+(z.y-1490)/270*0.3)*ZM*(ZT[z.t].sc||1)}
 function monthOf(u){if(userMonth[u]==null)userMonth[u]=Math.random()*12|0;return userMonth[u]}
 // komentar: "JANUARI"/"JAN" dst → penonton masuk tim bulan itu
 const userChose={};
