@@ -36,7 +36,7 @@ const HGIFT=[
 
 const I={};let toLoad=0,started=false;
 function L(k,src){toLoad++;const im=new Image();im.onload=im.onerror=()=>{if(--toLoad===0&&!started){started=true;requestAnimationFrame(loop)}};im.src=src;I[k]=im}
-L('sky','sky.webp');L('scene','scene.webp');L('banner','banner.webp');
+L('sky','sky.webp');M.forEach(m=>L('hero_'+m,'k/'+m+'_hero.webp'));L('scene','scene.webp');L('banner','banner.webp');
 const SK=0.8,STY=830-982*SK; // skala & posisi area pertempuran
 M.forEach((m,mi)=>{L(m+'s','k/'+m+'_s.webp');L(m+'t','k/'+m+'_t.webp');L(m+'p','k/'+m+'_p.webp');L(m+'pb','m/'+m+'_pb.webp');L(m+'jt','m/'+m+'_jt.webp');
  L(m+'u6','m/'+m+'_u6.webp');for(let i=1;i<=4;i++)L(m+'l'+i,'m/'+m+'_l'+i+'.webp');L(m+'jtb','m/'+m+'_jtb.webp');});
@@ -117,13 +117,13 @@ function monthOf(u){if(userMonth[u]==null)userMonth[u]=Math.random()*12|0;return
 const userChose={};
 const cmCd={};function comment(u,text){const t=text.toUpperCase();for(let i=0;i<12;i++)if(t.includes(FULL[i])||new RegExp('\\b'+M[i]+'\\b').test(t)){const baru=userMonth[u]!==i;userMonth[u]=i;userChose[u]=true;K[i].blink=1.6;if(baru)showBanner(u+' memilih kesatria '+FULL[i]+'!','#ffe27a');const now=performance.now();if(!(cmCd[u]>now)&&!K[i].away){cmCd[u]=now+2500;flyShot(K[i],0,u,frontSet(6),[i])}return}}
 function like(){rapid=Math.max(rapid,2)}
-function giftZ(k,u){const G=ZGIFT[k];let first=true,delay=0;G.z.forEach(([t,n])=>{for(let i=0;i<n;i++){pend.push({t:delay,type:t,u});first=false;delay+=ZT[t].f===4?0.5:0.12}});
+function giftZ(k,u){heroShow(u,ZGIFT[k].n);const G=ZGIFT[k];let first=true,delay=0;G.z.forEach(([t,n])=>{for(let i=0;i<n;i++){pend.push({t:delay,type:t,u});first=false;delay+=ZT[t].f===4?0.5:0.12}});
  showBanner(u+' '+G.e+' mengirim '+G.d+'!','#ff6b6b');SFX.growl(k>=2)}
 function pick(mi,n){const others=[...Array(12).keys()].filter(i=>i!==mi&&!K[i].away).sort(()=>Math.random()-.5);const r=[];if(!K[mi].away)r.push(mi);return r.concat(others).slice(0,n)}
 function frontSet(n){return new Set(Z.filter(q=>!q.dead&&q.x<1300).sort((a,b)=>a.x-b.x).slice(0,n))}
 function flyShot(k,delay,u,vol,share){setTimeout(()=>{if(k.away)return;k.pose={t:0,dur:0.5};setTimeout(()=>{if(k.away)return;SFX.whoosh();const vs=vol?[...vol].filter(z=>!z.dead):[];const al=vs.length?vs:Z.filter(z=>!z.dead&&z.x<1240);const z=al.length?al[Math.random()*al.length|0]:null;const sx=k.x+30,sy=k.y-60;
    const tx=z?z.x-z.sp*0.5:900,ty=z?z.y-60*zs(z):1650,d=Math.hypot(tx-sx,ty-sy);P.push({k,x:sx,y:sy,vx:(tx-sx)/d,vy:(ty-sy)/d,img:I[k.m+'jt'],fly:true,hitset:new Set(),u:u||k.sender,vol:vol||frontSet(6),share:share||k.share})},500)},delay)}
-function giftH(k,u){const G=HGIFT[k],mi=monthOf(u);
+function giftH(k,u){heroShow(u,HGIFT[k].n);const G=HGIFT[k],mi=monthOf(u);
  if(userChose[u]){const kn=K[mi],N={terbang6:6,terbang8:8,hujan:12,turun6:6,turun12:12}[G.a];
    if(G.a.startsWith('turun'))q.push({u,mi,list:[mi],reps:N});
    else{const v=frontSet(6);for(let j=0;j<N;j++)flyShot(kn,j*(G.a==='hujan'?420:330),u,v)}
@@ -134,6 +134,20 @@ function giftH(k,u){const G=HGIFT[k],mi=monthOf(u);
  else if(G.a==='turun6'){const l=pick(mi,6);q.push({u,mi,list:l,share:[0,1,2,3,4,5,6,7,8,9,10,11]});[...Array(12).keys()].filter(i=>!l.includes(i)).forEach(i=>{K[i].barrage=5.5;K[i].bt=1.2+Math.random()*0.5;K[i].sender=u;K[i].share=null})}
  else if(G.a==='turun12')q.push({u,mi,list:[...Array(12).keys()],share:[0,1,2,3,4,5,6,7,8,9,10,11]});
  showBanner(u+' '+G.e+' bantu '+FULL[mi]+'!','#7fd4ff');SFX.chime()}
+
+let HQ=[],HC=null;
+function heroShow(u,gname){if(!userChose[u])return;const mi=userMonth[u];if(HC&&HC.u===u&&HC.mi===mi){HC.e=Math.min(HC.e,0.6);return}
+ if(HQ.some(h=>h.u===u&&h.mi===mi))return;HQ.push({u,mi,gname,e:0});if(HQ.length>4)HQ.shift()}
+function heroDraw(dt){if(!HC&&HQ.length){HC=HQ.shift();SFX.whoosh&&SFX.whoosh()}if(!HC)return;HC.e+=dt;const e=HC.e,D=3.2;if(e>D){HC=null;return}
+ const a=e<0.25?e/0.25:e>D-0.4?(D-e)/0.4:1,pop=e<0.35?0.5+0.5*(1-Math.pow(1-e/0.35,3))*1.1:1+0.02*Math.sin(e*6);
+ const im=I['hero_'+M[HC.mi]];const cx=W/2,cy=1130;g.save();g.globalAlpha=Math.max(0,a);
+ const rg=g.createRadialGradient(cx,cy,40,cx,cy,520);rg.addColorStop(0,'rgba(255,230,120,0.55)');rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,cy-520,W,1040);
+ g.save();g.translate(cx,cy);g.rotate(e*0.6);g.fillStyle='rgba(255,240,170,0.18)';for(let i=0;i<12;i++){g.rotate(Math.PI/6);g.beginPath();g.moveTo(0,0);g.lineTo(-50,-520);g.lineTo(50,-520);g.fill()}g.restore();
+ if(im&&im.width){const h=520*pop,w=h*im.width/im.height;g.drawImage(im,cx-w/2,cy-h/2-20,w,h)}
+ txt('KESATRIA '+FULL[HC.mi]+'!',cx,cy-262,58,'#ffe27a','#2a0a00');
+ txt(HC.u,cx,cy+290,62,'#ffffff','#1a0030');
+ if(HC.gname)txt('mengirim '+HC.gname,cx,cy+350,38,'#7fe8ff','#001a2a');
+ g.restore()}
 function showBanner(t,col){banner={t,col,e:0}}
 function target(){let best=null;for(const z of Z){if(z.dead||z.x>1220)continue;if(!best||z.x<best.x)best=z}return best}
 function fire(k,z,img='p',dmg=1,splash=false){k.shoot=0.35;SFX.shot();P.push({k,x:k.x+32,y:k.y-68,z,img:I[k.m+img],dmg,splash,big:img==='pb',share:[0,1,2,3,4,5,6,7,8,9,10,11]})}
@@ -250,7 +264,8 @@ function frame(ts){const dt=Math.min((ts-(last||ts))/1000,0.05);last=ts;
    g.fillStyle=top?['#c9962b','#8e9aa8','#9a6a3c'][r]:'rgba(255,255,255,.08)';g.beginPath();g.roundRect(cx-cw/2+3,y0+2,cw-6,60,10);g.fill();
    g.font='800 18px Poppins,Arial';g.fillStyle='#fff';g.fillText((top?['🥇','🥈','🥉'][r]:'')+M[i],cx,y0+24);
    g.font='900 22px Poppins,Arial';g.fillStyle=top?'#fff':'#ffe27a';g.fillText(Math.floor(POIN[i]),cx,y0+52)}}
- if(banner){banner.e+=dt;const a=banner.e<2.2?1:Math.max(0,1-(banner.e-2.2)*2);g.globalAlpha=a;txt(banner.t,W/2,880,34,banner.col,'#000');g.globalAlpha=1;if(banner.e>2.8)banner=null}
+ heroDraw(dt);
+ if(banner&&!HC){banner.e+=dt;const a=banner.e<2.2?1:Math.max(0,1-(banner.e-2.2)*2);g.globalAlpha=a;txt(banner.t,W/2,880,34,banner.col,'#000');g.globalAlpha=1;if(banner.e>2.8)banner=null}
  if(over>0){txt('BENTENG JEBOL!',W/2,1000,90,'#ff3b3b','#000');txt('Kirim gift untuk bantu kesatria!',W/2,1070,40,'#fff','#000')}
  if(LIVE&&liveStat){g.font='700 18px Poppins,Arial';g.textAlign='left';g.fillStyle=liveStat[0]==='●'?'#6f6':'#fa6';g.fillText(liveStat,250,228)}
  }
