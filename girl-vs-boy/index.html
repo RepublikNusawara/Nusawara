@@ -29,7 +29,7 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v4';
+const VERSI='v5';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
@@ -55,13 +55,27 @@ function addPts(t,n,u,label){if(S.over)return;S.pct=Math.max(0,Math.min(100,S.pc
  banners.unshift({t,txt:u+'  '+label+'  →  '+(t==='g'?'GIRL':'BOY')+' +'+(STEP*n)+'%',life:3.2});if(banners.length>3)banners.pop();
  if(S.pct>=100)win('g');else if(S.pct<=0)win('b')}
 function anim(t,big){const o=t==='g'?'b':'g';C[t].act=1;C[t].t=0.7;C[o].hit=0.7;flash[t]=1;
- shake=Math.max(shake,big?26:14);burst(t,big);sfx(big)}
+ shake=Math.max(shake,big?26:14);burst(t,big);hitSnd(t)}
 
-function onGift(u,name,n,coin){name=(name||'').toLowerCase().trim();n=Math.max(1,n||1);
+function onGift(u,name,n,coin,pic){name=(name||'').toLowerCase().trim();n=Math.max(1,n||1);
  const t=TEAMGIFT[name]||team[u];
  if(!t){banners.unshift({t:'n',txt:u+' komen G atau B dulu untuk pilih tim!',life:3});return}
  const lab=name==='rose'?'🌹 Rose':name==='tiktok'?'🎵 TikTok':'🎁 '+name;
- addPts(t,n,u,lab+' x'+n);for(let i=1;i<Math.min(n,6);i++)setTimeout(()=>{if(!S.over)anim(t,false)},i*750)}
+ if(S.over)return;for(let i=0;i<Math.min(n,6);i++)setTimeout(()=>throwAva(t,u,pic,i===0?n:0,lab+' x'+n),i*450)}
+// ===== LEMPAR PROFIL PENONTON ke garis penghalang =====
+const AV={};let throws=[];
+function avatar(pic){if(!pic)return null;if(!AV[pic]){const im=new Image();im.referrerPolicy='no-referrer';im.src=pic;AV[pic]=im}return AV[pic]}
+function throwAva(t,u,pic,pts,label){if(S.over)return;const fromL=t==='g';
+ throws.push({t,u,pts,label,img:avatar(pic),x0:fromL?-90:W+90,y0:880+Math.random()*120,y1:1080+Math.random()*120,t0:performance.now(),dur:750,rot:0})}
+function drawThrows(now){throws=throws.filter(o=>{const p=Math.min(1,(now-o.t0)/o.dur),x1=line;
+ const x=o.x0+(x1-o.x0)*p,y=o.y0+(o.y1-o.y0)*p-Math.sin(p*Math.PI)*260,r=58;o.rot+=(o.t==='g'?.25:-.25);
+ ctx.save();ctx.translate(x,y);ctx.rotate(o.rot);ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fillStyle=o.t==='g'?'#ff4f9a':'#3d8bff';ctx.fill();
+ ctx.save();ctx.beginPath();ctx.arc(0,0,r-7,0,7);ctx.clip();
+ if(o.img&&o.img.complete&&o.img.naturalWidth)ctx.drawImage(o.img,-r+7,-r+7,2*r-14,2*r-14);
+ else{ctx.fillStyle='#fff';ctx.fillRect(-r,-r,2*r,2*r);ctx.fillStyle=o.t==='g'?'#ff4f9a':'#3d8bff';ctx.font='900 56px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText((o.u.replace('@','')[0]||'?').toUpperCase(),0,4)}
+ ctx.restore();ctx.restore();
+ if(p>=1){if(o.pts>0)addPts(o.t,o.pts,o.u,o.label);else anim(o.t,false);impact(o.t,y);return false}return true})}
+function impact(t,y){for(let i=0;i<22;i++){const a=Math.random()*Math.PI*2,v=6+Math.random()*9;parts.push({x:line,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.6,c:i%2?'#fff':(t==='g'?'#ff7fbf':'#7fc0ff'),r:9,s:1})}}
 function comment(u,text){const s=text.trim().toLowerCase();
  if(ADMIN.includes(u.toLowerCase())&&s==='!reset'){resetAll();return}
  if(/^(g|girl|cewek)$/.test(s))team[u]='g';else if(/^(b|boy|cowok)$/.test(s))team[u]='b'}
@@ -70,7 +84,7 @@ function tes(name,coin){onGift(document.getElementById('cu').value,name,1,coin)}
 function win(t){if(S.over)return;S.winner=t;if(t==='g')S.menangG++;else S.menangB++;
  S.over=performance.now()+7000;if(WS===1)for(let i=0;i<160;i++)confetti();if(AU.on){WIN.currentTime=0;WIN.play().catch(()=>{})}}
 function newRound(){S.pct=50;S.over=0;S.winner=null;S.stamp=0}
-function resetAll(){parts=[];S.menangG=0;S.menangB=0;newRound()}
+function resetAll(){parts=[];throws=[];S.menangG=0;S.menangB=0;newRound()}
 
 // ===== EFEK =====
 function burst(t,big){const x=line,y=1180;for(let i=0;i<(big?40:14);i++){const a=Math.random()*Math.PI*2,v=(big?14:8)*(0.4+Math.random());
@@ -79,7 +93,8 @@ function confetti(){const cs=['#ffd23f','#ff5fa2','#4fa3ff','#ffffff','#7dff9a']
  parts.push({x:Math.random()*W,y:-40-Math.random()*600,vx:(Math.random()-.5)*4,vy:4+Math.random()*5,life:7,c:cs[Math.random()*5|0],r:10,s:0,rot:Math.random()*6})}
 
 // ===== SUARA (dibuat sendiri, Web Audio) =====
-const AU={on:false,ctx:null};const WIN=new Audio('win.mp3');WIN.preload='auto';   // sfx menang (dibuat sendiri)
+const AU={on:false,ctx:null};const HIT={g:new Audio('hit_girl.mp3'),b:new Audio('hit_boy.mp3')};
+function hitSnd(t){if(!AU.on)return;const a=HIT[t].cloneNode();a.volume=.9;a.play().catch(()=>{})}const WIN=new Audio('win.mp3');WIN.preload='auto';   // sfx menang (dibuat sendiri)
 function toggleSound(){AU.on=!AU.on;if(AU.on&&!AU.ctx)AU.ctx=new (window.AudioContext||window.webkitAudioContext)();document.getElementById('snd').textContent=AU.on?'🔊 Suara':'🔇 Suara'}
 function sfx(big){if(!AU.on)return;const C2=AU.ctx,t=C2.currentTime,o=C2.createOscillator(),g=C2.createGain();
  o.type=big?'sawtooth':'triangle';o.frequency.setValueAtTime(big?180:420,t);o.frequency.exponentialRampToValueAtTime(big?60:160,t+(big?.35:.15));
@@ -119,7 +134,7 @@ function drawChar(t,now){const c=C[t],p=pose(t),dir=t==='g'?1:-1;
  if(c.hit>0)x-=dir*Math.sin(c.hit*30)*10+dir*c.hit*50;
  if(S.over&&S.winner===t){bob=Math.abs(Math.sin(now/180))*30}else if(!c.act&&c.hit<=0)bob=Math.sin(now/300+(t==='g'?0:1.5))*5;
  const im=IMG[t][p];if(!im.complete)return;
- ctx.save();ctx.translate(x,y-bob);if(t==='b')ctx.scale(-1,1);
+ ctx.save();ctx.translate(x,y-bob);if((t==='b')!==(p===1))ctx.scale(-1,1);   // sprite tendang menghadap kiri, jadi dibalik
  ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,bob-4,130,24,0,0,7);ctx.fill();
  ctx.drawImage(im,-SW/2,-SH,SW,SH);ctx.restore()}
 
@@ -191,7 +206,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(S.over&&S.winner&&WS===4){const k=1+.3*Math.min(1,winE(now)*2.5),wx=winX();ctx.translate(wx,1250);ctx.scale(k,k);ctx.translate(-wx,-1250)}
  ctx.drawImage(BG,0,0);drawStage();winBack(now);
  // urutan: yang menyerang digambar di atas
- const order=C.g.act||S.winner==='g'?['b','g']:['g','b'];order.forEach(t=>drawChar(t,now));
+ const order=C.g.act||S.winner==='g'?['b','g']:['g','b'];order.forEach(t=>drawChar(t,now));drawThrows(now);
  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.fw?.12:p.s?.5:.05;p.life-=dt;ctx.globalAlpha=Math.max(0,Math.min(1,p.life*2));ctx.fillStyle=p.c;
   if(p.s){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}else{ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot+=.1);ctx.fillRect(-9,-5,18,10);ctx.restore()}});
  ctx.globalAlpha=1;parts=parts.filter(p=>p.life>0&&p.y<H+50);ctx.restore();winFront(now);
@@ -203,7 +218,7 @@ requestAnimationFrame(loop);
 // index.html?live=1&src=tiktools&user=USERNAME&key=API_KEY
 let liveStat='';
 function handle(ev,d){if(!d)return;const u='@'+(d.user&&d.user.uniqueId||d.uniqueId||'penonton');
- if(ev==='gift'){if(d.giftType===1&&!d.repeatEnd)return;onGift(u,d.giftName||(d.extendedGiftInfo&&d.extendedGiftInfo.name),d.repeatCount,d.diamondCount)}
+ if(ev==='gift'){if(d.giftType===1&&!d.repeatEnd)return;onGift(u,d.giftName||(d.extendedGiftInfo&&d.extendedGiftInfo.name),d.repeatCount,d.diamondCount,d.profilePictureUrl||(d.user&&(d.user.profilePictureUrl||d.user.profilePicture&&d.user.profilePicture.url&&d.user.profilePicture.url[0])))}
  else if(ev==='chat'||ev==='comment')comment(u,d.comment||d.text||'')}
 function connectLive(){const src=QS.get('src')||'tikfinity';let url;
  if(src==='tiktools')url='wss://api.tik.tools?uniqueId='+encodeURIComponent(QS.get('user')||'')+'&apiKey='+encodeURIComponent(QS.get('key')||'');
