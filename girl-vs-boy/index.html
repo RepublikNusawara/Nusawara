@@ -5,7 +5,7 @@
 <style>
 html,body{margin:0;height:100%;background:#0b0f1e;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 body{display:flex;flex-direction:column;align-items:center;overflow:hidden}
-#wrap{position:relative;height:calc(100vh - 150px);aspect-ratio:9/16;max-width:100vw}
+#wrap{position:relative;height:calc(100vh - 195px);aspect-ratio:9/16;max-width:100vw}
 canvas{width:100%;height:100%;display:block}
 #btns{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:6px;width:min(100vw,460px);box-sizing:border-box}
 #btns button,#btns input{border:0;border-radius:12px;padding:8px 4px;font-weight:700;font-size:13px}
@@ -25,11 +25,14 @@ body.live #wrap{height:100vh}
  <button class="n" onclick="tes('perfume')">🧴 Gift lain</button>
  <button class="n" onclick="toggleSound()" id="snd">🔇 Suara</button>
  <button class="n" onclick="resetAll()">↺ Reset</button>
+ <select id="ws" onchange="WS=+this.value" style="border-radius:12px;padding:8px;font-weight:700"><option value=1>Menang 1 Confetti</option><option value=2>Menang 2 Mahkota</option><option value=3>Menang 3 Kembang api</option><option value=4>Menang 4 Zoom + cap</option></select>
+ <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v3';
+const VERSI='v4';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
+let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
 const STEP=2.5;   // tiap 1 gift = 2,5% (mulai 50% : 50%, menang di 100%)
 const ADMIN=['@anty_verse','@nusawara.republik'];       // boleh ketik !reset
 // Gift tim: Rose = GIRL, TikTok = BOY. Gift lain = untuk tim pilihan penonton (komen G / B). Tiap gift = 2,5%.
@@ -65,9 +68,9 @@ function comment(u,text){const s=text.trim().toLowerCase();
 function tes(name,coin){onGift(document.getElementById('cu').value,name,1,coin)}
 
 function win(t){if(S.over)return;S.winner=t;if(t==='g')S.menangG++;else S.menangB++;
- S.over=performance.now()+7000;for(let i=0;i<160;i++)confetti();if(AU.on){WIN.currentTime=0;WIN.play().catch(()=>{})}}
-function newRound(){S.pct=50;S.over=0;S.winner=null}
-function resetAll(){S.menangG=0;S.menangB=0;newRound()}
+ S.over=performance.now()+7000;if(WS===1)for(let i=0;i<160;i++)confetti();if(AU.on){WIN.currentTime=0;WIN.play().catch(()=>{})}}
+function newRound(){S.pct=50;S.over=0;S.winner=null;S.stamp=0}
+function resetAll(){parts=[];S.menangG=0;S.menangB=0;newRound()}
 
 // ===== EFEK =====
 function burst(t,big){const x=line,y=1180;for(let i=0;i<(big?40:14);i++){const a=Math.random()*Math.PI*2,v=(big?14:8)*(0.4+Math.random());
@@ -111,7 +114,7 @@ function pose(t){const c=C[t];
  if(c.hit>0)return 2;        // ditendang = kaget
  return 0}                   // tanpa gift = mendorong
 function drawChar(t,now){const c=C[t],p=pose(t),dir=t==='g'?1:-1;
- let x=Math.max(210,Math.min(W-210,line-dir*205)),y=1400,bob=0;
+ let x=Math.max(190,Math.min(W-190,line-dir*205)),y=1400,bob=0;
  if(c.act){const k=Math.sin(Math.min(1,1-c.t/.7)*Math.PI);x+=dir*k*60}
  if(c.hit>0)x-=dir*Math.sin(c.hit*30)*10+dir*c.hit*50;
  if(S.over&&S.winner===t){bob=Math.abs(Math.sin(now/180))*30}else if(!c.act&&c.hit<=0)bob=Math.sin(now/300+(t==='g'?0:1.5))*5;
@@ -143,28 +146,55 @@ function drawUI(now){
  if(!S.over)banners.forEach((b,i)=>{ctx.save();ctx.globalAlpha=Math.min(1,b.life*2);ctx.font='800 32px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
   const w=Math.min(1000,ctx.measureText(b.txt).width+60);rr(540-w/2,1480+i*58,w,50,25);ctx.fillStyle=b.t==='g'?'#ff4f9acc':b.t==='b'?'#3d8bffcc':'#5a5a8acc';ctx.fill();
   ctx.fillStyle='#fff';ctx.fillText(b.txt,540,1506+i*58);ctx.restore()});
- // pemenang
- if(S.over){ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';const k=1+Math.sin(now/150)*.04;ctx.translate(540,1560);ctx.scale(k,k);
-  ctx.font='900 92px system-ui';ctx.lineWidth=14;ctx.strokeStyle='#120a2e';const tx=S.winner?(S.winner==='g'?'GIRL MENANG!':'BOY MENANG!'):'SERI!';
-  ctx.strokeText(tx,0,0);ctx.fillStyle=S.winner==='g'?'#ff7fbf':S.winner==='b'?'#8fc2ff':'#ffd23f';ctx.fillText(tx,0,0);ctx.restore()}
  if(!LIVE){ctx.font='600 24px system-ui';ctx.fillStyle='#ffffff88';ctx.textAlign='right';ctx.fillText(VERSI+(liveStat?'  '+liveStat:''),1050,1890)}
  else if(liveStat&&!liveStat.startsWith('●')){ctx.font='600 24px system-ui';ctx.fillStyle='#ffffff88';ctx.textAlign='right';ctx.fillText(liveStat,1050,1890)}}
+
+// ===== ANIMASI MENANG (4 gaya) =====
+function winX(){const t=S.winner,dir=t==='g'?1:-1;return Math.max(190,Math.min(W-190,line-dir*205))}
+function winE(now){return (now-(S.over-7000))/1000}
+function firework(t){const x=150+Math.random()*780,y=850+Math.random()*350,cs=t==='g'?['#ff5fa2','#ffc0dc','#ffd23f']:['#4fa3ff','#bfe0ff','#ffd23f'];
+ for(let i=0;i<46;i++){const a=i/46*Math.PI*2,v=7+Math.random()*3;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1.1,c:cs[i%3],r:6,s:1,fw:1})}}
+function winBack(now){if(!S.over||!S.winner)return;const e=winE(now),wx=winX();
+ if(WS===2){ctx.save();ctx.fillStyle='rgba(5,3,15,'+Math.min(.7,e*1.5)+')';ctx.fillRect(0,0,W,H);
+  ctx.translate(wx,1150);ctx.rotate(e*.6);for(let i=0;i<14;i++){ctx.rotate(Math.PI/7);ctx.fillStyle=i%2?'rgba(255,210,63,.28)':'rgba(255,255,255,.12)';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-90,-1000);ctx.lineTo(90,-1000);ctx.fill()}
+  ctx.restore();const g=ctx.createRadialGradient(wx,1150,20,wx,1150,420);g.addColorStop(0,'rgba(255,240,180,.55)');g.addColorStop(1,'rgba(255,240,180,0)');ctx.fillStyle=g;ctx.fillRect(0,600,W,1000)}
+ if(WS===3&&Math.random()<.06)firework(S.winner);
+ if(WS===4){const k=Math.min(1,e*2.5),c=S.winner==='g'?'255,79,154':'61,139,255';ctx.save();ctx.translate(wx,1150);
+  for(let i=0;i<3;i++){const r=((e*500+i*260)%780);ctx.strokeStyle='rgba('+c+','+(1-r/780)*.8*k+')';ctx.lineWidth=26;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.stroke()}ctx.restore()}}
+function winFront(now){if(!S.over)return;const e=winE(now),t=S.winner,col=t==='g'?'#ff7fbf':t==='b'?'#8fc2ff':'#ffd23f',nm=t==='g'?'GIRL':'BOY';
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+ if(!t||WS===1){const k=1+Math.sin(now/150)*.04;ctx.translate(540,1560);ctx.scale(k,k);ctx.font='900 92px system-ui';ctx.lineWidth=14;ctx.strokeStyle='#120a2e';
+  const tx=t?nm+' MENANG!':'SERI!';ctx.strokeText(tx,0,0);ctx.fillStyle=col;ctx.fillText(tx,0,0)}
+ else if(WS===2){const wx=winX(),cy=Math.min(1,e/0.8),yy=-200+(760-(-200))*(1-Math.pow(1-cy,3))+(cy>=1?Math.sin(now/250)*6:0);
+  ctx.font='170px serif';ctx.fillText('👑',wx,yy);
+  if(e>.8){const k=Math.min(1,(e-.8)*3);ctx.globalAlpha=k;ctx.translate(540,1560);ctx.scale(.6+.4*k,.6+.4*k);ctx.font='900 110px system-ui';ctx.lineWidth=16;ctx.strokeStyle='#3a2600';
+   ctx.strokeText(nm+' JUARA!',0,0);const g=ctx.createLinearGradient(0,-50,0,50);g.addColorStop(0,'#fff6b0');g.addColorStop(1,'#ffb300');ctx.fillStyle=g;ctx.fillText(nm+' JUARA!',0,0)}}
+ else if(WS===3){const k=Math.min(1,e*2),w=860*k;ctx.translate(540,1560);ctx.fillStyle=t==='g'?'#e0287a':'#1f63d6';
+  ctx.beginPath();ctx.moveTo(-w/2-70,-60);ctx.lineTo(-w/2,-60);ctx.lineTo(-w/2,60);ctx.lineTo(-w/2-70,60);ctx.lineTo(-w/2-40,0);ctx.fill();
+  ctx.beginPath();ctx.moveTo(w/2+70,-60);ctx.lineTo(w/2,-60);ctx.lineTo(w/2,60);ctx.lineTo(w/2+70,60);ctx.lineTo(w/2+40,0);ctx.fill();
+  rr(-w/2,-75,w,150,18);ctx.fillStyle=col;ctx.fill();ctx.lineWidth=8;ctx.strokeStyle='#fff';ctx.stroke();
+  if(k>=1){ctx.font='900 96px system-ui';ctx.fillStyle='#fff';ctx.lineWidth=12;ctx.strokeStyle='#120a2e';ctx.strokeText('🏆 '+nm+' MENANG',0,4);ctx.fillText('🏆 '+nm+' MENANG',0,4)}}
+ else if(WS===4){const st=Math.max(0,e-.35),k=st<=0?0:Math.max(1,3.2-st*12);if(st>0){ctx.globalAlpha=Math.min(1,st*6);ctx.translate(540,1560);ctx.rotate(-.12);ctx.scale(k,k);
+  rr(-400,-85,800,170,24);ctx.lineWidth=14;ctx.strokeStyle=col;ctx.stroke();ctx.font='900 120px system-ui';ctx.fillStyle=col;ctx.fillText(nm+' WIN!',0,6);
+  if(st<.25&&!S.stamp){S.stamp=1;shake=40}}}
+ ctx.restore()}
 
 // ===== LOOP =====
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(S.over&&now>=S.over)newRound();
  for(const t of ['g','b']){const c=C[t];if(c.act){c.t-=dt;if(c.t<=0)c.act=null}if(c.hit>0)c.hit-=dt;flash[t]=Math.max(0,flash[t]-dt*3)}
- const target=150+(W-300)*S.pct/100;line+=(target-line)*Math.min(1,dt*4);
+ const target=330+(W-660)*S.pct/100;line+=(target-line)*Math.min(1,dt*4);
  banners.forEach(b=>b.life-=dt);banners=banners.filter(b=>b.life>0);
  shake*=Math.pow(.02,dt);
  ctx.save();if(shake>.5)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
- ctx.drawImage(BG,0,0);drawStage();
+ if(S.over&&S.winner&&WS===4){const k=1+.3*Math.min(1,winE(now)*2.5),wx=winX();ctx.translate(wx,1250);ctx.scale(k,k);ctx.translate(-wx,-1250)}
+ ctx.drawImage(BG,0,0);drawStage();winBack(now);
  // urutan: yang menyerang digambar di atas
  const order=C.g.act||S.winner==='g'?['b','g']:['g','b'];order.forEach(t=>drawChar(t,now));
- parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.s?.5:.05;p.life-=dt;ctx.globalAlpha=Math.max(0,Math.min(1,p.life*2));ctx.fillStyle=p.c;
+ parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.fw?.12:p.s?.5:.05;p.life-=dt;ctx.globalAlpha=Math.max(0,Math.min(1,p.life*2));ctx.fillStyle=p.c;
   if(p.s){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}else{ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot+=.1);ctx.fillRect(-9,-5,18,10);ctx.restore()}});
- ctx.globalAlpha=1;parts=parts.filter(p=>p.life>0&&p.y<H+50);ctx.restore();
+ ctx.globalAlpha=1;parts=parts.filter(p=>p.life>0&&p.y<H+50);ctx.restore();winFront(now);
  drawUI(now);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 
