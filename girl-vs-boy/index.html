@@ -29,7 +29,7 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v17';
+const VERSI='v19';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
@@ -123,19 +123,27 @@ const BG=document.createElement('canvas');BG.width=W;BG.height=H;
   b.beginPath();b.arc(x+row*9,y,15+row*2,0,7);b.fill();b.fillRect(x+row*9-17-row*2,y+8,34+row*4,46)}
  // papan nama arena
 })();
+const CAM={k:1,x:W/2,y:1250};const FALLHEAD={g:20/640,b:36/640};   // ujung kepala di gambar terjatuh
+function fallX(t){const im=IMG[t][5],sw=SH*FALLK[t]*im.naturalWidth/im.naturalHeight,fr=FALLFEET[t];const sl=Math.abs(lineTop()-line)*.24+25;   // jarak dari garis (garis miring, jadi ditambah)
+ return [t==='g'?line-sl+sw/2-sw*fr:line+sl-sw/2+sw*fr,sw]}
+function camTarget(){if(!S.over||!S.winner||!IMG.g[5].naturalWidth)return [1,W/2];   // kamera mundur & bergeser sedikit supaya yang terjatuh terlihat utuh
+ const L=S.winner==='g'?'b':'g',[fx,sw]=fallX(L),dir=S.winner==='g'?1:-1,wx=Math.max(190,Math.min(W-190,line-dir*205));
+ const fa=L==='g'?fx-sw/2+sw*FALLHEAD.g:fx+sw/2-sw*FALLHEAD.b,lo=Math.min(fa,wx-200,line),hi=Math.max(fa,wx+200,line);
+ if(lo>=10&&hi<=W-10)return [1,W/2];const k=Math.min(1,(W-20)/(hi-lo));return [k,(lo+hi)/2]}
 function lineTop(){return 50+980*(line-330)/(W-660)}   // titik garis di bar % (ikut posisi garis)
 function drawStage(){
  // lampu sorot pink kiri & biru kanan
- for(const [x,c] of [[60,'255,80,170'],[W-60,'70,150,255']]){const g=ctx.createRadialGradient(x,640,10,x,1150,760);g.addColorStop(0,'rgba('+c+',.45)');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;ctx.fillRect(0,600,W,900)}
+ for(const [x,c] of [[60,'255,80,170'],[W-60,'70,150,255']]){const g=ctx.createRadialGradient(x,640,10,x,1150,760);g.addColorStop(0,'rgba('+c+',.45)');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;ctx.fillRect(-W,500,3*W,1100)}
  // lantai panggung, terbagi di garis dorong
  const top=1020,bot=1430;ctx.save();ctx.beginPath();ctx.moveTo(90,top);ctx.lineTo(W-90,top);ctx.lineTo(W,bot);ctx.lineTo(0,bot);ctx.closePath();ctx.clip();
- const xAt=y=>line+(lineTop()-line)*(bot-y)/(bot-669);ctx.fillStyle='#3d8bff';ctx.fillRect(0,top,W,bot-top);
+ const yT=CAM.y+(669-CAM.y)/CAM.k,xT=lineTop();   // ujung atas ikut kamera supaya kemiringan garis tidak berubah   // ujung atas tetap menempel bar walau kamera zoom out
+ const xAt=y=>line+(xT-line)*(bot-y)/(bot-yT);ctx.fillStyle='#3d8bff';ctx.fillRect(0,top,W,bot-top);
  ctx.fillStyle='#ff4f9a';ctx.beginPath();ctx.moveTo(0,top);ctx.lineTo(xAt(top),top);ctx.lineTo(line,bot);ctx.lineTo(0,bot);ctx.fill();
  const sh=ctx.createLinearGradient(0,top,0,bot);sh.addColorStop(0,'rgba(0,0,0,.35)');sh.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=sh;ctx.fillRect(0,top,W,bot-top);
  ctx.restore();
  // garis pembatas: dari lantai sampai menyentuh bar %
- ctx.save();ctx.strokeStyle='rgba(255,255,255,.95)';ctx.shadowColor='#fff';ctx.shadowBlur=30;ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(line,bot);ctx.lineTo(lineTop(),669);ctx.stroke();ctx.restore();
- ctx.fillStyle='#120c2a';ctx.fillRect(0,1430,W,40)}
+ ctx.save();ctx.strokeStyle='rgba(255,255,255,.95)';ctx.shadowColor='#fff';ctx.shadowBlur=30;ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(line,bot);ctx.lineTo(xT,yT);ctx.stroke();ctx.restore();
+ ctx.fillStyle='#120c2a';ctx.fillRect(-W,1430,3*W,40)}
 
 // ===== KARAKTER =====
 const SW=284*1.32,SH=472*1.32;
@@ -144,18 +152,21 @@ function pose(t){const c=C[t];
  if(c.act)return 1;          // ada gift = menendang
  if(c.hit>0)return 2;        // ditendang = kaget
  return 0}                   // tanpa gift = mendorong
+const FALLK={g:0.84,b:0.855};   // frame terjatuh digambar lebih besar di sumbernya, dikecilkan supaya sama dengan saat berdiri
+const FALLFEET={g:620/640,b:604/640};   // posisi ujung kaki di gambar terjatuh
 const FACE=[1,-1,-1,1,1,1];   // + terjatuh (kepala kiri, kaki kanan)
 //   // arah hadap asli tiap pose di gambar: dorong, tendang, kaget, menang1, menang2 (1=kanan)
 function drawChar(t,now){const c=C[t],p=pose(t),dir=t==='g'?1:-1;
  let x=Math.max(190,Math.min(W-190,line-dir*205)),y=1400,bob=0;
- if(S.over&&S.winner)x=S.winner===t?(t==='g'?300:W-300):(t==='g'?338:W-338);   // saat menang: yang jatuh tetap utuh di layar
  if(c.act){const k=Math.sin(Math.min(1,1-c.t/.7)*Math.PI);x+=dir*k*60}
  if(c.hit>0)x-=dir*Math.sin(c.hit*30)*10+dir*c.hit*50;
  if(S.over&&S.winner===t){bob=Math.abs(Math.sin(now/180))*30}else if(!c.act&&c.hit<=0)bob=Math.sin(now/300+(t==='g'?0:1.5))*5;
  const im=IMG[t][p];if(!im.complete)return;
+ if(p===5&&im.naturalWidth){const sw=SH*FALLK[t]*im.naturalWidth/im.naturalHeight,fr=FALLFEET[t];   // terjatuh: kaki tepat di belakang garis
+  x=fallX(t)[0];bob=0}
  ctx.save();ctx.translate(x,y-bob);if(FACE[p]!==(t==='g'?1:-1))ctx.scale(-1,1);   // selalu berhadapan: Girl menghadap kanan, Boy menghadap kiri
  ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,bob-4,130,24,0,0,7);ctx.fill();
- const sw=SH*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,-sw/2,-SH,sw,SH);ctx.restore()}
+ const sh=p===5?SH*FALLK[t]:SH,sw=sh*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,-sw/2,-sh,sw,sh);ctx.restore()}
 
 // ===== UI =====
 function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
@@ -224,7 +235,11 @@ function loop(now){requestAnimationFrame(loop);   // dijadwalkan dulu supaya gam
  shake*=Math.pow(.02,dt);
  ctx.save();if(shake>.5)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
  if(S.over&&S.winner&&WS===4){const k=1+.3*Math.min(1,winE(now)*2.5),wx=winX();ctx.translate(wx,1250);ctx.scale(k,k);ctx.translate(-wx,-1250)}
- ctx.drawImage(BG,0,0);drawStage();winBack(now);
+ ctx.drawImage(BG,0,0);
+ // kamera zoom out sedikit saat ada yang terjatuh, supaya karakter terlihat utuh
+ {const [tk,tx]=camTarget(),e=Math.min(1,dt*10);CAM.k+=(tk-CAM.k)*e;CAM.x+=(tx-CAM.x)*e;
+  if(CAM.k<.999||Math.abs(CAM.x-W/2)>1){ctx.translate(W/2,CAM.y);ctx.scale(CAM.k,CAM.k);ctx.translate(-CAM.x,-CAM.y)}}
+ drawStage();winBack(now);
  // urutan: yang menyerang digambar di atas
  const order=C.g.act||S.winner==='g'?['b','g']:['g','b'];order.forEach(t=>drawChar(t,now));drawThrows(now);
  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.fw?.12:p.s?.5:.05;p.life-=dt;ctx.globalAlpha=Math.max(0,Math.min(1,p.life*2));ctx.fillStyle=p.c;
