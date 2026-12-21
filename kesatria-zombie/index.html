@@ -107,8 +107,8 @@ const ROWS=[[3,[0,1,2,3],270],[2,[4,5,6],222],[1,[7,8,9],215],[0,[10,11],210]];
 const K=[];ROWS.forEach(([li,idx,cx])=>{const y=LEDGE[li][0],n=idx.length;idx.forEach((mi,c)=>{K[mi]={m:M[mi],i:mi,x:cx+(c-(n-1)/2)*SP,y,shoot:0,pose:null,away:false}})});
 const KD=[...K].sort((a,b)=>a.y-b.y);
 const kills=new Array(12).fill(0),killT={anak:0,prajurit:0,brute:0,boss:0,besar:0,panglima:0,raja:0},userMonth={};
-const BT=[{k:'besar',n:'BOSS BESAR ZOMBIE',p:180,t:180},{k:'panglima',n:'PANGLIMA ZOMBIE',p:480,t:480},{k:'raja',n:'RAJA ZOMBIE',p:1200,t:1200}];
-let Z=[],P=[],FX=[],hp=100,over=0,last=0,spawnT=0,rr=0,shotT=0,rapid=0,q=[],flash=0,banner=null,pend=[];
+const BT=[{k:'anak',n:'',p:0.2,t:0.2},{k:'prajurit',n:'',p:0.5,t:0.5},{k:'brute',n:'',p:15,t:15},{k:'boss',n:'BOSS ZOMBIE',p:60,t:60},{k:'besar',n:'BOSS BESAR ZOMBIE',p:60,t:62},{k:'panglima',n:'PANGLIMA ZOMBIE',p:90,t:90},{k:'raja',n:'RAJA ZOMBIE',p:120,t:120}];
+let spC=0;const IDLE_RATE=0.1,IDLE_DMG=2;let Z=[],P=[],FX=[],hp=100,over=0,last=0,spawnT=0,rr=0,shotT=0,rapid=0,q=[],flash=0,banner=null,pend=[];
 
 function spawn(t,sender){const y=1490+Math.random()*270;Z.push({t,x:1330+Math.random()*80,y,hp:ZT[t].hp,max:ZT[t].hp,sp:ZT[t].sp*(0.9+Math.random()*0.2),f:Math.random()*3,dead:0,hit:0,sender})}
 function zs(z){return (0.8+(z.y-1490)/270*0.3)*ZM}
@@ -185,11 +185,11 @@ function frame(ts){const dt=Math.min((ts-(last||ts))/1000,0.05);last=ts;
  if(!grp&&q.length)startGrp(q.shift());
  if(over>0){over-=dt;if(over<=0){hp=100;Z=[];pend=[]}}
  for(const p of pend)p.t-=dt;pend.filter(p=>p.t<=0).forEach(p=>spawn(p.type,p.u));pend=pend.filter(p=>p.t>0);
- spawnT-=dt;if(over<=0)for(const B of BT){B.t-=dt;if(B.t<=0){B.t=B.p;spawn(B.k);showBanner(B.n+' DATANG!','#ff5a5a')}}if(spawnT<=0&&over<=0){spawnT=1;const n=1+(Math.random()<0.35);for(let i=0;i<n;i++)spawn(Math.random()<0.8?'anak':'prajurit')}
+ spawnT-=dt;if(over<=0)for(const B of BT){B.t-=dt;if(B.t<=0){B.t+=B.p;if(!B.n&&B.k!=='brute'&&Z.length>260)continue;spawn(B.k);if(B.n)showBanner(B.n+' DATANG!','#ff5a5a')}}if(spawnT<=0&&over<=0){spawnT=0.25;spawn((spC++)%4===3?'prajurit':'anak')}
  if(rapid>0)rapid-=dt;shotT-=dt;
  for(const k of K){if(k.barrage<=0&&k.share)k.share=null;if(k.barrage>0&&!k.away){k.barrage-=dt;k.bt-=dt;if(k.bt<=0&&!k.pose){k.bt=1.15;flyShot(k,0)}}}
  for(const k of K){if(k.rapid>0&&!k.away&&!k.pose){k.rapid-=dt;k.rt=(k.rt||0)-dt;if(k.rt<=0){k.rt=0.3;const z=target();if(z)fire(k,z)}}}
- if(shotT<=0){shotT=rapid>0?0.12:0.25;const z=target();if(z){for(let n=0;n<12;n++){const k=K[rr%12];rr++;if(!k.away&&!k.pose){fire(k,z);break}}}}
+ if(shotT<=0){shotT=rapid>0?0.05:IDLE_RATE;const z=target();if(z){for(let n=0;n<12;n++){const k=K[rr%12];rr++;if(!k.away&&!k.pose){fire(k,z,'p',IDLE_DMG);break}}}}
  // zombie
  Z.sort((a,b)=>a.y-b.y);
  for(const z of Z){if(z.dead){z.dead+=dt;continue}const T=ZT[z.t];
