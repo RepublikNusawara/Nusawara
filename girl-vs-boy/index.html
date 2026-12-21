@@ -29,7 +29,7 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v10';
+const VERSI='v11';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
@@ -121,14 +121,18 @@ const BG=document.createElement('canvas');BG.width=W;BG.height=H;
   b.beginPath();b.arc(x+row*9,y,15+row*2,0,7);b.fill();b.fillRect(x+row*9-17-row*2,y+8,34+row*4,46)}
  // papan nama arena
 })();
+function lineTop(){return 50+980*(line-330)/(W-660)}   // titik garis di bar % (ikut posisi garis)
 function drawStage(){
  // lampu sorot pink kiri & biru kanan
  for(const [x,c] of [[60,'255,80,170'],[W-60,'70,150,255']]){const g=ctx.createRadialGradient(x,640,10,x,1150,760);g.addColorStop(0,'rgba('+c+',.45)');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;ctx.fillRect(0,600,W,900)}
  // lantai panggung, terbagi di garis dorong
  const top=1020,bot=1430;ctx.save();ctx.beginPath();ctx.moveTo(90,top);ctx.lineTo(W-90,top);ctx.lineTo(W,bot);ctx.lineTo(0,bot);ctx.closePath();ctx.clip();
- ctx.fillStyle='#ff4f9a';ctx.fillRect(0,top,line,bot-top);ctx.fillStyle='#3d8bff';ctx.fillRect(line,top,W,bot-top);
+ const xAt=y=>line+(lineTop()-line)*(bot-y)/(bot-669);ctx.fillStyle='#3d8bff';ctx.fillRect(0,top,W,bot-top);
+ ctx.fillStyle='#ff4f9a';ctx.beginPath();ctx.moveTo(0,top);ctx.lineTo(xAt(top),top);ctx.lineTo(line,bot);ctx.lineTo(0,bot);ctx.fill();
  const sh=ctx.createLinearGradient(0,top,0,bot);sh.addColorStop(0,'rgba(0,0,0,.35)');sh.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=sh;ctx.fillRect(0,top,W,bot-top);
- ctx.fillStyle='rgba(255,255,255,.95)';ctx.shadowColor='#fff';ctx.shadowBlur=30;ctx.fillRect(line-5,top,10,bot-top);ctx.restore();
+ ctx.restore();
+ // garis pembatas: dari lantai sampai menyentuh bar %
+ ctx.save();ctx.strokeStyle='rgba(255,255,255,.95)';ctx.shadowColor='#fff';ctx.shadowBlur=30;ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(line,bot);ctx.lineTo(lineTop(),669);ctx.stroke();ctx.restore();
  ctx.fillStyle='#120c2a';ctx.fillRect(0,1430,W,40)}
 
 // ===== KARAKTER =====
