@@ -117,13 +117,13 @@ function monthOf(u){if(userMonth[u]==null)userMonth[u]=Math.random()*12|0;return
 const userChose={};
 const cmCd={};function comment(u,text){const t=text.toUpperCase();for(let i=0;i<12;i++)if(t.includes(FULL[i])||new RegExp('\\b'+M[i]+'\\b').test(t)){const baru=userMonth[u]!==i;userMonth[u]=i;userChose[u]=true;K[i].blink=1.6;if(baru)showBanner(u+' memilih kesatria '+FULL[i]+'!','#ffe27a');const now=performance.now();if(!(cmCd[u]>now)&&!K[i].away){cmCd[u]=now+2500;flyShot(K[i],0,u,frontSet(6),[i])}return}}
 function like(){rapid=Math.max(rapid,2)}
-function giftZ(k,u){heroShow(u,ZGIFT[k].n);const G=ZGIFT[k];let first=true,delay=0;G.z.forEach(([t,n])=>{for(let i=0;i<n;i++){pend.push({t:delay,type:t,u});first=false;delay+=ZT[t].f===4?0.5:0.12}});
+function giftZ(k,u){heroShow(u,ZGIFT[k].n);thanks(u);const G=ZGIFT[k];let first=true,delay=0;G.z.forEach(([t,n])=>{for(let i=0;i<n;i++){pend.push({t:delay,type:t,u});first=false;delay+=ZT[t].f===4?0.5:0.12}});
  showBanner(u+' '+G.e+' mengirim '+G.d+'!','#ff6b6b');SFX.growl(k>=2)}
 function pick(mi,n){const others=[...Array(12).keys()].filter(i=>i!==mi&&!K[i].away).sort(()=>Math.random()-.5);const r=[];if(!K[mi].away)r.push(mi);return r.concat(others).slice(0,n)}
 function frontSet(n){return new Set(Z.filter(q=>!q.dead&&q.x<1300).sort((a,b)=>a.x-b.x).slice(0,n))}
 function flyShot(k,delay,u,vol,share){setTimeout(()=>{if(k.away)return;k.pose={t:0,dur:0.5};setTimeout(()=>{if(k.away)return;SFX.whoosh();const vs=vol?[...vol].filter(z=>!z.dead):[];const al=vs.length?vs:Z.filter(z=>!z.dead&&z.x<1240);const z=al.length?al[Math.random()*al.length|0]:null;const sx=k.x+30,sy=k.y-60;
    const tx=z?z.x-z.sp*0.5:900,ty=z?z.y-60*zs(z):1650,d=Math.hypot(tx-sx,ty-sy);P.push({k,x:sx,y:sy,vx:(tx-sx)/d,vy:(ty-sy)/d,img:I[k.m+'jt'],fly:true,hitset:new Set(),u:u||k.sender,vol:vol||frontSet(6),share:share||k.share})},500)},delay)}
-function giftH(k,u){heroShow(u,HGIFT[k].n);const G=HGIFT[k],mi=monthOf(u);
+function giftH(k,u){heroShow(u,HGIFT[k].n);thanks(u);const G=HGIFT[k],mi=monthOf(u);
  if(userChose[u]){const kn=K[mi],N={terbang6:6,terbang8:8,hujan:12,turun6:6,turun12:12}[G.a];
    if(G.a.startsWith('turun'))q.push({u,mi,list:[mi],reps:N});
    else{const v=frontSet(6);for(let j=0;j<N;j++)flyShot(kn,j*(G.a==='hujan'?420:330),u,v)}
@@ -284,6 +284,12 @@ function handle(ev,d){if(!d)return;const u='@'+(d.user&&d.user.uniqueId||d.uniqu
  if(ev==='gift'){if(d.giftType===1&&!d.repeatEnd)return;onGift(u,d.giftName||(d.extendedGiftInfo&&d.extendedGiftInfo.name),d.repeatCount)}
  else if(ev==='chat'||ev==='comment')comment(u,d.comment||d.text||'');
  else if(ev==='like')like()}
+
+// Suara terima kasih Presiden tiap gift (thx/0-11 = bulan, 12-15 = umum)
+const THX=[...Array(16)].map((_,i)=>{const a=new Audio('thx/'+i+'.mp3');a.preload='auto';return a});let thxQ=[],thxCur=null,thxG=0;
+function thanks(u){if(!AU.on)return;if(thxCur&&thxCur.u===u||thxQ.some(q=>q.u===u))return;const i=userChose[u]?userMonth[u]:12+(thxG++%4);thxQ.push({u,i});if(thxQ.length>3)thxQ.shift();if(!thxCur)thxNext()}
+function thxNext(){const q=thxQ.shift();if(!q){thxCur=null;if(AU.mg&&VO.paused)AU.mg.gain.setTargetAtTime(0.35,AU.ctx.currentTime,0.8);return}thxCur=q;const a=THX[q.i];
+ if(AU.mg)AU.mg.gain.setTargetAtTime(0.1,AU.ctx.currentTime,0.2);a.currentTime=0;a.onended=thxNext;a.play().catch(()=>thxNext())}
 // Suara ajakan Presiden: diputar tiap ?vo=MENIT (default 5, 0 = mati), musik dikecilkan saat bicara
 const VO=new Audio('ajakan.mp3');VO.preload='auto';
 function playVO(){if(!AU.on||!AU.mg)return;const C=AU.ctx,t=C.currentTime;AU.mg.gain.cancelScheduledValues(t);AU.mg.gain.setTargetAtTime(0.08,t,0.3);
