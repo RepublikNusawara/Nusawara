@@ -268,6 +268,12 @@ function handle(ev,d){if(!d)return;const u='@'+(d.user&&d.user.uniqueId||d.uniqu
  if(ev==='gift'){if(d.giftType===1&&!d.repeatEnd)return;onGift(u,d.giftName||(d.extendedGiftInfo&&d.extendedGiftInfo.name),d.repeatCount)}
  else if(ev==='chat'||ev==='comment')comment(u,d.comment||d.text||'');
  else if(ev==='like')like()}
+// Suara ajakan Presiden: diputar tiap ?vo=MENIT (default 5, 0 = mati), musik dikecilkan saat bicara
+const VO=new Audio('ajakan.mp3');VO.preload='auto';
+function playVO(){if(!AU.on||!AU.mg)return;const C=AU.ctx,t=C.currentTime;AU.mg.gain.cancelScheduledValues(t);AU.mg.gain.setTargetAtTime(0.08,t,0.3);
+ VO.currentTime=0;VO.play().catch(()=>{});VO.onended=()=>{const t2=AU.ctx.currentTime;AU.mg.gain.setTargetAtTime(0.35,t2,0.8)}}
+const VOM=parseFloat(QS.get('vo')??'5');
+if(LIVE&&VOM>0){setTimeout(()=>{playVO();setInterval(playVO,VOM*60000)},60000)}
 function connectLive(){const src=QS.get('src')||'tikfinity';let url;
  if(src==='tiktools')url='wss://api.tik.tools?uniqueId='+encodeURIComponent(QS.get('user')||'')+'&apiKey='+encodeURIComponent(QS.get('key')||'');
  else url=QS.get('ws')||'ws://localhost:21213/';
