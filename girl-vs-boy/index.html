@@ -29,7 +29,7 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v16';
+const VERSI='v17';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
@@ -43,7 +43,7 @@ if(LIVE)document.body.classList.add('live');
 
 // ===== GAMBAR =====
 const IMG={g:[],b:[]};let loaded=0;
-for(const t of ['g','b'])for(let i=1;i<=5;i++){const im=new Image();im.src='img/'+(t==='g'?'girl':'boy')+i+'.webp';im.onload=()=>loaded++;IMG[t].push(im)}
+for(const t of ['g','b'])for(let i=1;i<=6;i++){const im=new Image();im.src='img/'+(t==='g'?'girl':'boy')+i+'.webp';im.onload=()=>loaded++;IMG[t].push(im)}
 const PAN={g:new Image(),b:new Image()};PAN.g.src='img/panel_g.webp';PAN.b.src='img/panel_b.webp';
 
 // ===== STATE =====
@@ -140,13 +140,15 @@ function drawStage(){
 // ===== KARAKTER =====
 const SW=284*1.32,SH=472*1.32;
 function pose(t){const c=C[t];
- if(S.over)return S.winner===t?(Math.floor(performance.now()/700)%2?4:3):2;   // menang 1/2 bergantian, kalah = kaget
+ if(S.over)return S.winner===t?(Math.floor(performance.now()/700)%2?4:3):5;   // menang 1/2 bergantian, yang 0% = terjatuh
  if(c.act)return 1;          // ada gift = menendang
  if(c.hit>0)return 2;        // ditendang = kaget
  return 0}                   // tanpa gift = mendorong
-const FACE=[1,-1,-1,1,1];   // arah hadap asli tiap pose di gambar: dorong, tendang, kaget, menang1, menang2 (1=kanan)
+const FACE=[1,-1,-1,1,1,1];   // + terjatuh (kepala kiri, kaki kanan)
+//   // arah hadap asli tiap pose di gambar: dorong, tendang, kaget, menang1, menang2 (1=kanan)
 function drawChar(t,now){const c=C[t],p=pose(t),dir=t==='g'?1:-1;
  let x=Math.max(190,Math.min(W-190,line-dir*205)),y=1400,bob=0;
+ if(S.over&&S.winner)x=S.winner===t?(t==='g'?300:W-300):(t==='g'?338:W-338);   // saat menang: yang jatuh tetap utuh di layar
  if(c.act){const k=Math.sin(Math.min(1,1-c.t/.7)*Math.PI);x+=dir*k*60}
  if(c.hit>0)x-=dir*Math.sin(c.hit*30)*10+dir*c.hit*50;
  if(S.over&&S.winner===t){bob=Math.abs(Math.sin(now/180))*30}else if(!c.act&&c.hit<=0)bob=Math.sin(now/300+(t==='g'?0:1.5))*5;
