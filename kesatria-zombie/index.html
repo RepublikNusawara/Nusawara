@@ -275,7 +275,7 @@ function connectLive(){const src=QS.get('src')||'tikfinity';let url;
  ws.onopen=()=>liveStat='● LIVE tersambung';ws.onclose=()=>{liveStat='○ menyambung ulang...';setTimeout(connectLive,4000)};
  ws.onmessage=m=>{try{const j=JSON.parse(m.data);handle(j.event||j.type,j.data||j)}catch(e){}}}
 if(LIVE){document.getElementById('btns').style.display='none';document.body.style.background='transparent';
- const w=document.getElementById('wrap');w.style.width='100vw';w.style.height='100vh';w.style.aspectRatio='auto';connectLive()}
+ const w=document.getElementById('wrap');w.style.width='min(100vw,calc(100vh*0.5625))';w.style.height='auto';w.style.aspectRatio='9/16';document.body.style.justifyContent='center';document.body.style.height='100vh';document.body.style.overflow='hidden';connectLive()}
 
 // tombol tes
 const B=document.getElementById('btns');const rnd=()=>names[Math.random()*names.length|0];
