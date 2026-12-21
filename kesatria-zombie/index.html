@@ -116,7 +116,7 @@ function monthOf(u){if(userMonth[u]==null)userMonth[u]=Math.random()*12|0;return
 // komentar: "JANUARI"/"JAN" dst → penonton masuk tim bulan itu
 const userChose={};
 const ADMIN=['@anty_verse','@nusawara.republik'],CMD={kecil:'anak',zombie:'anak',prajurit:'prajurit',brute:'brute',boss:'boss',besar:'besar',panglima:'panglima',raja:'raja',kaisar:'kaisar',emperor:'emperor'};
-function adminCmd(u,text){if(!ADMIN.includes(u.toLowerCase()))return false;const m=text.trim().toLowerCase().match(/^!\s*([a-z]+)\s*(\d+)?/);if(!m||!CMD[m[1]])return false;
+function adminCmd(u,text){if(!ADMIN.includes(u.toLowerCase()))return false;const jm=text.trim().match(/^!\s*(\d+)\s*$/);if(jm){const k={1:0,5:1,20:2,100:3,500:4}[jm[1]];if(k==null)return false;giftH(k,u);return true}const m=text.trim().toLowerCase().match(/^!\s*([a-z]+)\s*(\d+)?/);if(!m||!CMD[m[1]])return false;
  const t=CMD[m[1]],n=Math.max(1,Math.min(parseInt(m[2]||'1'),100));for(let i=0;i<n;i++)pend.push({t:i*0.15,type:t});if(ZT[t].nm)showBanner(ZT[t].nm+(n>1?' x'+n:'')+' DATANG!','#ff5a5a');return true}
 const cmCd={};function comment(u,text){if(adminCmd(u,text))return;const t=text.toUpperCase();for(let i=0;i<12;i++)if(t.includes(FULL[i])||new RegExp('\\b'+M[i]+'\\b').test(t)){const baru=userMonth[u]!==i;userMonth[u]=i;userChose[u]=true;K[i].blink=1.6;if(baru)showBanner(u+' memilih kesatria '+FULL[i]+'!','#ffe27a');const now=performance.now();if(!(cmCd[u]>now)&&!K[i].away){cmCd[u]=now+2500;flyShot(K[i],0,u,frontSet(6),[i])}return}}
 function like(){rapid=Math.max(rapid,2)}
