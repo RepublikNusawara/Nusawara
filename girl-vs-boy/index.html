@@ -29,10 +29,11 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v9';
+const VERSI='v10';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
+const WINMS=1500;   // lama gaya menang (ms), lalu langsung kembali 50:50
 const STEP=2.5;   // tiap 1 gift = 2,5% (mulai 50% : 50%, menang di 100%)
 const ADMIN=['@anty_verse','@nusawara.republik'];       // boleh ketik !reset
 // Gift tim: Rose = GIRL, TikTok = BOY. Gift lain = untuk tim pilihan penonton (komen G / B). Tiap gift = 2,5%.
@@ -82,8 +83,8 @@ function comment(u,text){const s=text.trim().toLowerCase();
 function tes(name,coin){onGift(document.getElementById('cu').value,name,1,coin)}
 
 function win(t){if(S.over)return;S.winner=t;if(t==='g')S.menangG++;else S.menangB++;
- S.over=performance.now()+7000;if(WS===1)for(let i=0;i<160;i++)confetti();if(AU.on){WIN.currentTime=0;WIN.play().catch(()=>{})}}
-function newRound(){S.pct=50;S.over=0;S.winner=null;S.stamp=0}
+ S.over=performance.now()+WINMS;if(WS===1)for(let i=0;i<160;i++)confetti();if(AU.on){WIN.currentTime=0;WIN.play().catch(()=>{})}}
+function newRound(){S.pct=50;S.over=0;S.winner=null;S.stamp=0;line=W/2;parts=parts.filter(p=>p.s)}   // langsung ke tengah, confetti dibersihkan
 function resetAll(){parts=[];throws=[];S.menangG=0;S.menangB=0;newRound()}
 
 // ===== EFEK =====
@@ -176,7 +177,7 @@ function drawUI(now){
 
 // ===== ANIMASI MENANG (4 gaya) =====
 function winX(){const t=S.winner,dir=t==='g'?1:-1;return Math.max(190,Math.min(W-190,line-dir*205))}
-function winE(now){return (now-(S.over-7000))/1000}
+function winE(now){return (now-(S.over-WINMS))/1000}
 function firework(t){const x=150+Math.random()*780,y=850+Math.random()*350,cs=t==='g'?['#ff5fa2','#ffc0dc','#ffd23f']:['#4fa3ff','#bfe0ff','#ffd23f'];
  for(let i=0;i<46;i++){const a=i/46*Math.PI*2,v=7+Math.random()*3;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1.1,c:cs[i%3],r:6,s:1,fw:1})}}
 function winBack(now){if(!S.over||!S.winner)return;const e=winE(now),wx=winX();
