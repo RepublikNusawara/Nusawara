@@ -114,7 +114,7 @@ function zs(z){return (0.8+(z.y-1490)/270*0.3)*ZM}
 function monthOf(u){if(userMonth[u]==null)userMonth[u]=Math.random()*12|0;return userMonth[u]}
 // komentar: "JANUARI"/"JAN" dst → penonton masuk tim bulan itu
 const userChose={};
-function comment(u,text){const t=text.toUpperCase();for(let i=0;i<12;i++)if(t.includes(FULL[i])||new RegExp('\\b'+M[i]+'\\b').test(t)){userMonth[u]=i;userChose[u]=true;K[i].blink=1.6;showBanner(u+' memilih kesatria '+FULL[i]+'!','#ffe27a');return}}
+const cmCd={};function comment(u,text){const t=text.toUpperCase();for(let i=0;i<12;i++)if(t.includes(FULL[i])||new RegExp('\\b'+M[i]+'\\b').test(t)){const baru=userMonth[u]!==i;userMonth[u]=i;userChose[u]=true;K[i].blink=1.6;if(baru)showBanner(u+' memilih kesatria '+FULL[i]+'!','#ffe27a');const now=performance.now();if(!(cmCd[u]>now)&&!K[i].away){cmCd[u]=now+2500;flyShot(K[i],0,u,frontSet(6),[i])}return}}
 function like(){rapid=Math.max(rapid,2)}
 function giftZ(k,u){const G=ZGIFT[k];let first=true,delay=0;G.z.forEach(([t,n])=>{for(let i=0;i<n;i++){pend.push({t:delay,type:t,u});first=false;delay+=ZT[t].f===4?0.5:0.12}});
  showBanner(u+' '+G.e+' mengirim '+G.d+'!','#ff6b6b');SFX.growl(k>=2)}
