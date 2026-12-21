@@ -29,11 +29,11 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v19';
+const VERSI='v20';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
-const WINMS=1500;   // lama gaya menang (ms), lalu langsung kembali 50:50
+const WINMS=750;   // lama gaya menang (ms), lalu langsung kembali 50:50
 const STEP=2.5;   // tiap 1 gift = 2,5% (mulai 50% : 50%, menang di 100%)
 const ADMIN=['@anty_verse','@nusawara.republik'];       // boleh ketik !reset
 // Gift tim: Rose = GIRL, TikTok = BOY. Gift lain = untuk tim pilihan penonton (komen G / B). Tiap gift = 2,5%.
