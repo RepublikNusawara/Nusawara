@@ -29,7 +29,7 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v14';
+const VERSI='v15';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
@@ -94,7 +94,7 @@ function confetti(){const cs=['#ffd23f','#ff5fa2','#4fa3ff','#ffffff','#7dff9a']
  parts.push({x:Math.random()*W,y:-40-Math.random()*600,vx:(Math.random()-.5)*4,vy:4+Math.random()*5,life:7,c:cs[Math.random()*5|0],r:10,s:0,rot:Math.random()*6})}
 
 // ===== SUARA (dibuat sendiri, Web Audio) =====
-const AU={on:false,ctx:null};const WIN=new Audio('win.mp3');WIN.preload='auto';   // sfx menang
+const AU={on:false,ctx:null};const WIN=new Audio('win.mp3?'+VERSI);   // ?versi supaya file baru tidak tertahan cacheWIN.preload='auto';   // sfx menang
 // benturan: "blup" lalu suara tim (ElevenLabs: Girls = Aurelia, Boys = Jett)
 const BLUPS=[0,1,2,3].map(()=>new Audio('blup.mp3'));let bi=0;   // beberapa pemutar blup (bukan clone) supaya bisa dibuka saat tombol suara ditekan
 const VOICE={g:new Audio('voice_girls.mp3'),b:new Audio('voice_boys.mp3')};   // ElevenLabs: Girls = Aurelia, Boys = Jett
