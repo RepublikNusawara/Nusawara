@@ -27,7 +27,7 @@ body.live #wrap{height:100vh}
  <button class="n" onclick="resetAll()">↺ Reset</button>
 </div>
 <script>
-const VERSI='v2';
+const VERSI='v3';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 const STEP=2.5;   // tiap 1 gift = 2,5% (mulai 50% : 50%, menang di 100%)
@@ -65,7 +65,7 @@ function comment(u,text){const s=text.trim().toLowerCase();
 function tes(name,coin){onGift(document.getElementById('cu').value,name,1,coin)}
 
 function win(t){if(S.over)return;S.winner=t;if(t==='g')S.menangG++;else S.menangB++;
- S.over=performance.now()+7000;for(let i=0;i<160;i++)confetti();sfx(true)}
+ S.over=performance.now()+7000;for(let i=0;i<160;i++)confetti();if(AU.on){WIN.currentTime=0;WIN.play().catch(()=>{})}}
 function newRound(){S.pct=50;S.over=0;S.winner=null}
 function resetAll(){S.menangG=0;S.menangB=0;newRound()}
 
@@ -76,7 +76,7 @@ function confetti(){const cs=['#ffd23f','#ff5fa2','#4fa3ff','#ffffff','#7dff9a']
  parts.push({x:Math.random()*W,y:-40-Math.random()*600,vx:(Math.random()-.5)*4,vy:4+Math.random()*5,life:7,c:cs[Math.random()*5|0],r:10,s:0,rot:Math.random()*6})}
 
 // ===== SUARA (dibuat sendiri, Web Audio) =====
-const AU={on:false,ctx:null};
+const AU={on:false,ctx:null};const WIN=new Audio('win.mp3');WIN.preload='auto';   // sfx menang (dibuat sendiri)
 function toggleSound(){AU.on=!AU.on;if(AU.on&&!AU.ctx)AU.ctx=new (window.AudioContext||window.webkitAudioContext)();document.getElementById('snd').textContent=AU.on?'🔊 Suara':'🔇 Suara'}
 function sfx(big){if(!AU.on)return;const C2=AU.ctx,t=C2.currentTime,o=C2.createOscillator(),g=C2.createGain();
  o.type=big?'sawtooth':'triangle';o.frequency.setValueAtTime(big?180:420,t);o.frequency.exponentialRampToValueAtTime(big?60:160,t+(big?.35:.15));
