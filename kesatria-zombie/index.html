@@ -274,7 +274,7 @@ function connectLive(){const src=QS.get('src')||'tikfinity';let url;
  let ws;try{ws=new WebSocket(url)}catch(e){liveStat='✕ gagal sambung';setTimeout(connectLive,5000);return}
  ws.onopen=()=>liveStat='● LIVE tersambung';ws.onclose=()=>{liveStat='○ menyambung ulang...';setTimeout(connectLive,4000)};
  ws.onmessage=m=>{try{const j=JSON.parse(m.data);handle(j.event||j.type,j.data||j)}catch(e){}}}
-if(LIVE){document.getElementById('btns').style.display='none';document.body.style.background='transparent';
+if(LIVE){document.getElementById('btns').style.display='none';document.body.style.background='#0b0f1e';
  const w=document.getElementById('wrap');w.style.width='min(100vw,calc(100vh*0.5625))';w.style.height='auto';w.style.aspectRatio='9/16';document.body.style.justifyContent='center';document.body.style.height='100vh';document.body.style.overflow='hidden';connectLive()}
 
 // tombol tes
