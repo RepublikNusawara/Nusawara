@@ -29,7 +29,7 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v7';
+const VERSI='v8';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
@@ -93,7 +93,8 @@ function confetti(){const cs=['#ffd23f','#ff5fa2','#4fa3ff','#ffffff','#7dff9a']
  parts.push({x:Math.random()*W,y:-40-Math.random()*600,vx:(Math.random()-.5)*4,vy:4+Math.random()*5,life:7,c:cs[Math.random()*5|0],r:10,s:0,rot:Math.random()*6})}
 
 // ===== SUARA (dibuat sendiri, Web Audio) =====
-const AU={on:false,ctx:null};// benturan: "blup" lalu suara tim (ElevenLabs: Girls = Aurelia, Boys = Jett)
+const AU={on:false,ctx:null};const WIN=new Audio('win.mp3');WIN.preload='auto';   // sfx menang
+// benturan: "blup" lalu suara tim (ElevenLabs: Girls = Aurelia, Boys = Jett)
 const BLUP=new Audio('blup.mp3');
 const VURL={g:'https://elevenlabsusercontent.com/database/workspace/4ee4162183f742c7886151fbe9d03a47/content_generation/pQcUNjAZTW1J7ipHOUK5/rPyaI071sTpTDR436qGZ/content.mp3?Expires=1798045200&KeyName=assets-cdn-key-1&Signature=hxmZRHORb3kgBLPniw5Dla03xu0=',
  b:'https://elevenlabsusercontent.com/database/workspace/4ee4162183f742c7886151fbe9d03a47/content_generation/5TS59cl2dxv1hq31wOHV/X1bMElGk8uKHJkhQfZiO/content.mp3?Expires=1798045200&KeyName=assets-cdn-key-1&Signature=NNhmnVMsmTH9pqtLdQHJje9x74Y='};
@@ -144,7 +145,7 @@ function drawChar(t,now){const c=C[t],p=pose(t),dir=t==='g'?1:-1;
  const im=IMG[t][p];if(!im.complete)return;
  ctx.save();ctx.translate(x,y-bob);if((t==='b')!==(p===1))ctx.scale(-1,1);   // sprite tendang menghadap kiri, jadi dibalik
  ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,bob-4,130,24,0,0,7);ctx.fill();
- ctx.drawImage(im,-SW/2,-SH,SW,SH);ctx.restore()}
+ const sw=SH*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,-sw/2,-SH,sw,SH);ctx.restore()}
 
 // ===== UI =====
 function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
@@ -204,7 +205,8 @@ function winFront(now){if(!S.over)return;const e=winE(now),t=S.winner,col=t==='g
 
 // ===== LOOP =====
 let last=performance.now();
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+function loop(now){requestAnimationFrame(loop);   // dijadwalkan dulu supaya game tidak beku walau ada error
+ const dt=Math.min(.05,(now-last)/1000);last=now;
  if(S.over&&now>=S.over)newRound();
  for(const t of ['g','b']){const c=C[t];if(c.act){c.t-=dt;if(c.t<=0)c.act=null}if(c.hit>0)c.hit-=dt;flash[t]=Math.max(0,flash[t]-dt*3)}
  const target=330+(W-660)*S.pct/100;line+=(target-line)*Math.min(1,dt*4);
@@ -218,7 +220,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.fw?.12:p.s?.5:.05;p.life-=dt;ctx.globalAlpha=Math.max(0,Math.min(1,p.life*2));ctx.fillStyle=p.c;
   if(p.s){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}else{ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot+=.1);ctx.fillRect(-9,-5,18,10);ctx.restore()}});
  ctx.globalAlpha=1;parts=parts.filter(p=>p.life>0&&p.y<H+50);ctx.restore();winFront(now);
- drawUI(now);requestAnimationFrame(loop)}
+ drawUI(now)}
 requestAnimationFrame(loop);
 
 // ===== MODE LIVE: sambungan ke TikTok (sama seperti kesatria-zombie) =====
