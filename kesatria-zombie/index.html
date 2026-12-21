@@ -296,7 +296,7 @@ const VO=new Audio('ajakan.mp3');VO.preload='auto';
 function playVO(){if(!AU.on||!AU.mg)return;const C=AU.ctx,t=C.currentTime;AU.mg.gain.cancelScheduledValues(t);AU.mg.gain.setTargetAtTime(0.08,t,0.3);
  VO.currentTime=0;VO.play().catch(()=>{});VO.onended=()=>{const t2=AU.ctx.currentTime;AU.mg.gain.setTargetAtTime(0.35,t2,0.8)}}
 const VOM=parseFloat(QS.get('vo')??'5');
-if(LIVE&&VOM>0){setTimeout(()=>{playVO();setInterval(playVO,VOM*60000)},60000)}
+// ajakan otomatis dimatikan atas permintaan
 function connectLive(){const src=QS.get('src')||'tikfinity';let url;
  if(src==='tiktools')url='wss://api.tik.tools?uniqueId='+encodeURIComponent(QS.get('user')||'')+'&apiKey='+encodeURIComponent(QS.get('key')||'');
  else url=QS.get('ws')||'ws://localhost:21213/';
