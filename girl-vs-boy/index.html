@@ -18,21 +18,21 @@ body.live #wrap{height:100vh}
 <div id="btns">
  <button class="g" onclick="tes('rose')">🌹 Rose</button>
  <button class="b" onclick="tes('tiktok')">🎵 TikTok</button>
- <button class="n" onclick="tes('finger heart',5)">🫰 Finger Heart</button>
+ <button class="n" onclick="for(let i=0;i<8;i++)tes('rose')">🌹 Rose x8</button>
  <input id="cu" value="@nadya" style="grid-column:1/2">
  <button class="g" onclick="comment(cu.value,'G')">Komen G</button>
  <button class="b" onclick="comment(cu.value,'B')">Komen B</button>
- <button class="n" onclick="tes('perfume',20)">🧴 Perfume</button>
+ <button class="n" onclick="tes('perfume')">🧴 Gift lain</button>
  <button class="n" onclick="toggleSound()" id="snd">🔇 Suara</button>
- <button class="n" onclick="endRound()">⏱ Akhiri ronde</button>
+ <button class="n" onclick="resetAll()">↺ Reset</button>
 </div>
 <script>
-const VERSI='v1';
+const VERSI='v2';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
-const MENIT=parseFloat(QS.get('menit')||'3');          // lama 1 ronde
-const ADMIN=['@anty_verse','@nusawara.republik'];       // boleh ketik !reset / !akhiri
-// Gift tim: Rose = GIRL, TikTok = BOY (+1 per gift). Gift lain = poin sesuai koin untuk tim pilihan penonton (komen G / B).
+const STEP=2.5;   // tiap 1 gift = 2,5% (mulai 50% : 50%, menang di 100%)
+const ADMIN=['@anty_verse','@nusawara.republik'];       // boleh ketik !reset
+// Gift tim: Rose = GIRL, TikTok = BOY. Gift lain = untuk tim pilihan penonton (komen G / B). Tiap gift = 2,5%.
 const TEAMGIFT={'rose':'g','tiktok':'b'};
 const W=1080,H=1920,cv=document.getElementById('c'),ctx=cv.getContext('2d');
 if(LIVE)document.body.classList.add('live');
@@ -40,32 +40,34 @@ if(LIVE)document.body.classList.add('live');
 // ===== GAMBAR =====
 const IMG={g:[],b:[]};let loaded=0;
 for(const t of ['g','b'])for(let i=1;i<=5;i++){const im=new Image();im.src='img/'+(t==='g'?'girl':'boy')+i+'.webp';im.onload=()=>loaded++;IMG[t].push(im)}
+const PAN={g:new Image(),b:new Image()};PAN.g.src='img/panel_g.webp';PAN.b.src='img/panel_b.webp';
 
 // ===== STATE =====
-const S={g:0,b:0,ronde:1,menangG:0,menangB:0,end:performance.now()+MENIT*60000,over:0,winner:null};
+const S={pct:50,menangG:0,menangB:0,over:0,winner:null};   // pct = bagian GIRL (%)
 let line=W/2,shake=0,parts=[],banners=[],flash={g:0,b:0};
 const C={g:{act:null,t:0,hit:0,x:0},b:{act:null,t:0,hit:0,x:0}};
 const team={};   // pilihan tim penonton
 
-function addPts(t,n,u,label,big){if(S.over)return;S[t]+=n;anim(t,big);
- banners.unshift({t,txt:u+'  '+label+'  →  '+(t==='g'?'GIRL':'BOY')+' +'+n,life:3.2});if(banners.length>3)banners.pop()}
-function anim(t,big){if(S.over)return;const o=t==='g'?'b':'g';C[t].act=big?2:1;C[t].t=big?0.9:0.55;C[o].hit=big?0.9:0.5;flash[t]=1;
- shake=Math.max(shake,big?26:8);burst(t,big);sfx(big)}
+function addPts(t,n,u,label){if(S.over)return;S.pct=Math.max(0,Math.min(100,S.pct+(t==='g'?1:-1)*STEP*n));anim(t);
+ banners.unshift({t,txt:u+'  '+label+'  →  '+(t==='g'?'GIRL':'BOY')+' +'+(STEP*n)+'%',life:3.2});if(banners.length>3)banners.pop();
+ if(S.pct>=100)win('g');else if(S.pct<=0)win('b')}
+function anim(t,big){const o=t==='g'?'b':'g';C[t].act=1;C[t].t=0.7;C[o].hit=0.7;flash[t]=1;
+ shake=Math.max(shake,big?26:14);burst(t,big);sfx(big)}
 
 function onGift(u,name,n,coin){name=(name||'').toLowerCase().trim();n=Math.max(1,n||1);
- const t=TEAMGIFT[name];
- if(t){addPts(t,n,u,name==='rose'?'🌹 Rose x'+n:'🎵 TikTok x'+n,n>=10);for(let i=1;i<Math.min(n,6);i++)setTimeout(()=>anim(t,false),i*600);return}
- const tt=team[u];if(!tt){banners.unshift({t:'n',txt:u+' komen G atau B dulu untuk pilih tim!',life:3});return}
- const pts=Math.max(1,(coin||1)*n);addPts(tt,pts,u,'🎁 '+name+' x'+n,pts>=5)}
+ const t=TEAMGIFT[name]||team[u];
+ if(!t){banners.unshift({t:'n',txt:u+' komen G atau B dulu untuk pilih tim!',life:3});return}
+ const lab=name==='rose'?'🌹 Rose':name==='tiktok'?'🎵 TikTok':'🎁 '+name;
+ addPts(t,n,u,lab+' x'+n);for(let i=1;i<Math.min(n,6);i++)setTimeout(()=>{if(!S.over)anim(t,false)},i*750)}
 function comment(u,text){const s=text.trim().toLowerCase();
- if(ADMIN.includes(u.toLowerCase())){if(s==='!reset'){resetAll();return}if(s==='!akhiri'){endRound();return}}
+ if(ADMIN.includes(u.toLowerCase())&&s==='!reset'){resetAll();return}
  if(/^(g|girl|cewek)$/.test(s))team[u]='g';else if(/^(b|boy|cowok)$/.test(s))team[u]='b'}
 function tes(name,coin){onGift(document.getElementById('cu').value,name,1,coin)}
 
-function endRound(){if(S.over)return;S.winner=S.g===S.b?null:(S.g>S.b?'g':'b');if(S.winner==='g')S.menangG++;if(S.winner==='b')S.menangB++;
+function win(t){if(S.over)return;S.winner=t;if(t==='g')S.menangG++;else S.menangB++;
  S.over=performance.now()+7000;for(let i=0;i<160;i++)confetti();sfx(true)}
-function newRound(){S.g=0;S.b=0;S.ronde++;S.over=0;S.winner=null;S.end=performance.now()+MENIT*60000}
-function resetAll(){S.menangG=0;S.menangB=0;S.ronde=0;newRound()}
+function newRound(){S.pct=50;S.over=0;S.winner=null}
+function resetAll(){S.menangG=0;S.menangB=0;newRound()}
 
 // ===== EFEK =====
 function burst(t,big){const x=line,y=1180;for(let i=0;i<(big?40:14);i++){const a=Math.random()*Math.PI*2,v=(big?14:8)*(0.4+Math.random());
@@ -90,8 +92,6 @@ const BG=document.createElement('canvas');BG.width=W;BG.height=H;
  for(let row=0;row<4;row++)for(let x=-20;x<W+40;x+=34+row*4){const y=820+row*46+Math.sin(x*.13+row)*6;b.fillStyle=['#1a1036','#221446','#2a1956','#331e66'][row];
   b.beginPath();b.arc(x+row*9,y,15+row*2,0,7);b.fill();b.fillRect(x+row*9-17-row*2,y+8,34+row*4,46)}
  // papan nama arena
- b.fillStyle='#0d0a24';b.fillRect(250,700,580,92);b.strokeStyle='#ffd23f';b.lineWidth=5;b.strokeRect(250,700,580,92);
- b.fillStyle='#ffd23f';b.font='900 54px system-ui';b.textAlign='center';b.fillText('ARENA NUSAWARA',540,766);
 })();
 function drawStage(){
  // lampu sorot pink kiri & biru kanan
@@ -105,13 +105,14 @@ function drawStage(){
 
 // ===== KARAKTER =====
 const SW=284*1.32,SH=472*1.32;
-function pose(t){const c=C[t],o=t==='g'?'b':'g';
- if(S.over){if(!S.winner)return 3;return S.winner===t?4:2}
- if(c.act)return c.act-1;if(c.hit>0)return 2;
- if(S[t]===S[o])return 0;return S[t]>S[o]?3:2}
+function pose(t){const c=C[t];
+ if(S.over)return S.winner===t?(Math.floor(performance.now()/700)%2?4:3):2;   // menang 1/2 bergantian, kalah = kaget
+ if(c.act)return 1;          // ada gift = menendang
+ if(c.hit>0)return 2;        // ditendang = kaget
+ return 0}                   // tanpa gift = mendorong
 function drawChar(t,now){const c=C[t],p=pose(t),dir=t==='g'?1:-1;
- let x=line-dir*205,y=1400,bob=0;
- if(c.act){const k=Math.sin(Math.min(1,1-c.t/(c.act===2?.9:.55))*Math.PI);x+=dir*k*60}
+ let x=Math.max(210,Math.min(W-210,line-dir*205)),y=1400,bob=0;
+ if(c.act){const k=Math.sin(Math.min(1,1-c.t/.7)*Math.PI);x+=dir*k*60}
  if(c.hit>0)x-=dir*Math.sin(c.hit*30)*10+dir*c.hit*50;
  if(S.over&&S.winner===t){bob=Math.abs(Math.sin(now/180))*30}else if(!c.act&&c.hit<=0)bob=Math.sin(now/300+(t==='g'?0:1.5))*5;
  const im=IMG[t][p];if(!im.complete)return;
@@ -122,23 +123,24 @@ function drawChar(t,now){const c=C[t],p=pose(t),dir=t==='g'?1:-1;
 // ===== UI =====
 function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
 function drawUI(now){
- // papan skor (di bawah zona atas TikTok)
- const y=300;ctx.save();ctx.font='900 46px system-ui';ctx.textBaseline='middle';
- rr(40,y,1000,116,30);ctx.fillStyle='rgba(10,6,30,.8)';ctx.fill();
- const tot=S.g+S.b,sh=tot?S.g/tot:.5,bx=60,bw=960,by=y+70,bh=30;
- rr(bx,by,bw,bh,15);ctx.fillStyle='#3d8bff';ctx.fill();ctx.save();rr(bx,by,bw,bh,15);ctx.clip();ctx.fillStyle='#ff4f9a';ctx.fillRect(bx,by,bw*sh,bh);ctx.restore();
- ctx.fillStyle='#ff7fbf';ctx.textAlign='left';ctx.fillText('GIRL '+S.g,70,y+34);
- ctx.fillStyle='#8fc2ff';ctx.textAlign='right';ctx.fillText(S.b+' BOY',1010,y+34);
- const left=Math.max(0,S.end-now),m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
- ctx.fillStyle='#ffd23f';ctx.textAlign='center';ctx.font='900 40px system-ui';ctx.fillText(S.over?'SELESAI':m+':'+String(s).padStart(2,'0'),540,y+34);
- ctx.font='700 28px system-ui';ctx.fillStyle='#cfc8ff';ctx.fillText('Ronde '+S.ronde+'   •   Menang  G '+S.menangG+' – '+S.menangB+' B',540,y+146);
+ // papan skor: panel GIRL & BOY, angka = jumlah menang
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+ const PW=500;[['g',25,PAN.g,0.722],['b',555,PAN.b,0.664]].forEach(([t,x,im,cx])=>{if(!im.complete||!im.naturalWidth)return;const ph=PW*im.naturalHeight/im.naturalWidth,y=280;
+  const pop=flash[t]>0&&S.over&&S.winner===t?1.08:1;ctx.save();ctx.translate(x+PW/2,y+ph/2);ctx.scale(pop,pop);ctx.drawImage(im,-PW/2,-ph/2,PW,ph);ctx.restore();
+  ctx.font='900 92px system-ui';ctx.lineWidth=10;ctx.strokeStyle=t==='g'?'#e0287a':'#1f63d6';const n=String(t==='g'?S.menangG:S.menangB),nx=x+PW*cx,ny=y+ph*0.655;
+  ctx.strokeText(n,nx,ny);ctx.fillStyle='#fff';ctx.fillText(n,nx,ny)});
+ // bar persen (mulai 50% : 50%)
+ const bx=50,bw=980,by=615,bh=54,sh=S.pct/100;
+ rr(bx,by,bw,bh,27);ctx.fillStyle='#3d8bff';ctx.fill();ctx.save();rr(bx,by,bw,bh,27);ctx.clip();ctx.fillStyle='#ff4f9a';ctx.fillRect(bx,by,bw*sh,bh);
+ ctx.fillStyle='#fff';ctx.fillRect(bx+bw*sh-3,by,6,bh);ctx.restore();ctx.lineWidth=4;ctx.strokeStyle='#ffffffcc';rr(bx,by,bw,bh,27);ctx.stroke();
+ ctx.font='900 36px system-ui';ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText('GIRL '+(+S.pct.toFixed(1))+'%',bx+24,by+bh/2+2);
+ ctx.textAlign='right';ctx.fillText((+(100-S.pct).toFixed(1))+'% BOY',bx+bw-24,by+bh/2+2);
  // cara main
- rr(150,y+180,780,150,26);ctx.fillStyle='rgba(10,6,30,.72)';ctx.fill();
- ctx.font='800 34px system-ui';ctx.fillStyle='#ff9fcf';ctx.fillText('🌹 Rose = GIRL +1',360,y+222);ctx.fillStyle='#9fd0ff';ctx.fillText('🎵 TikTok = BOY +1',720,y+222);
- ctx.font='600 27px system-ui';ctx.fillStyle='#fff';ctx.fillText('Gift lain = poin sesuai koin → komen G atau B dulu',540,y+284);
+ ctx.textAlign='center';ctx.font='800 31px system-ui';ctx.fillStyle='#ff9fcf';ctx.fillText('🌹 Rose = GIRL',330,712);ctx.fillStyle='#9fd0ff';ctx.fillText('🎵 TikTok = BOY',750,712);
+ ctx.font='600 25px system-ui';ctx.fillStyle='#ffffffdd';ctx.fillText('Gift lain: komen G atau B dulu  •  1 gift = 2,5%  •  100% = MENANG',540,756);
  ctx.restore();
  // notifikasi gift
- banners.forEach((b,i)=>{ctx.save();ctx.globalAlpha=Math.min(1,b.life*2);ctx.font='800 32px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+ if(!S.over)banners.forEach((b,i)=>{ctx.save();ctx.globalAlpha=Math.min(1,b.life*2);ctx.font='800 32px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
   const w=Math.min(1000,ctx.measureText(b.txt).width+60);rr(540-w/2,1480+i*58,w,50,25);ctx.fillStyle=b.t==='g'?'#ff4f9acc':b.t==='b'?'#3d8bffcc':'#5a5a8acc';ctx.fill();
   ctx.fillStyle='#fff';ctx.fillText(b.txt,540,1506+i*58);ctx.restore()});
  // pemenang
@@ -151,15 +153,15 @@ function drawUI(now){
 // ===== LOOP =====
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
- if(!S.over&&now>=S.end)endRound();if(S.over&&now>=S.over)newRound();
+ if(S.over&&now>=S.over)newRound();
  for(const t of ['g','b']){const c=C[t];if(c.act){c.t-=dt;if(c.t<=0)c.act=null}if(c.hit>0)c.hit-=dt;flash[t]=Math.max(0,flash[t]-dt*3)}
- const tot=S.g+S.b,target=W/2+Math.max(-1,Math.min(1,(S.g-S.b)/(tot+15)))*230;line+=(target-line)*Math.min(1,dt*4);
+ const target=150+(W-300)*S.pct/100;line+=(target-line)*Math.min(1,dt*4);
  banners.forEach(b=>b.life-=dt);banners=banners.filter(b=>b.life>0);
  shake*=Math.pow(.02,dt);
  ctx.save();if(shake>.5)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
  ctx.drawImage(BG,0,0);drawStage();
  // urutan: yang menyerang digambar di atas
- const order=C.g.act?['b','g']:['g','b'];order.forEach(t=>drawChar(t,now));
+ const order=C.g.act||S.winner==='g'?['b','g']:['g','b'];order.forEach(t=>drawChar(t,now));
  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.s?.5:.05;p.life-=dt;ctx.globalAlpha=Math.max(0,Math.min(1,p.life*2));ctx.fillStyle=p.c;
   if(p.s){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}else{ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot+=.1);ctx.fillRect(-9,-5,18,10);ctx.restore()}});
  ctx.globalAlpha=1;parts=parts.filter(p=>p.life>0&&p.y<H+50);ctx.restore();
