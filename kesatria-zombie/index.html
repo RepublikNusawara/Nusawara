@@ -43,13 +43,13 @@ M.forEach((m,mi)=>{L(m+'s','k/'+m+'_s.webp');L(m+'t','k/'+m+'_t.webp');L(m+'p','
 // ===== KESEIMBANGAN =====
 // darah zombie, kecepatan, dan kerusakan ke benteng (per detik)
 const ZT={anak:{hp:3,sp:44,f:3,dmg:.3},prajurit:{hp:6,sp:36,f:3,dmg:.5},brute:{hp:12,sp:28,f:3,dmg:1},
- boss:{hp:60,sp:22,f:4,dmg:2,nm:'BOSS'},besar:{hp:120,sp:18,f:4,dmg:3,nm:'BOSS BESAR'},panglima:{hp:200,sp:18,f:4,dmg:4,nm:'PANGLIMA'},raja:{hp:450,sp:13,f:4,dmg:6,nm:'RAJA ZOMBIE'}};
+ boss:{hp:60,sp:22,f:4,dmg:2,nm:'BOSS'},besar:{hp:120,sp:18,f:4,dmg:3,nm:'BOSS BESAR'},panglima:{hp:200,sp:18,f:4,dmg:4,nm:'PANGLIMA'},raja:{hp:450,sp:13,f:4,dmg:6,nm:'RAJA ZOMBIE'},kaisar:{hp:900,sp:11,f:4,dmg:8,nm:'KAISAR ZOMBIE'},emperor:{hp:1500,sp:10,f:4,dmg:10,nm:'ZOMBIE EMPEROR'}};
 // kekuatan kesatria
 // poin untuk bulan yang membunuh zombie
-const ZP={anak:1,prajurit:2,brute:5,boss:25,besar:50,panglima:100,raja:300};
+const ZP={anak:1,prajurit:2,brute:5,boss:25,besar:50,panglima:100,raja:300,kaisar:600,emperor:1000};
 const POIN=new Array(12).fill(0);let FT=[];
 const POW={tembak:1,terbang:8,gelombang:15,phoenix:25}; // jurus dari menara: hanya 2 barisan terdepan (6 zombie paling depan) kena 8, di belakangnya hanya 1
-Object.keys(ZT).forEach(t=>{for(let i=1;i<=ZT[t].f;i++)L(t+i,'z/'+t+i+'.webp')});
+Object.keys(ZT).forEach(t=>{for(let i=1;i<=ZT[t].f;i++)L(t+i,'z/'+t+i+'.webp')});L('kaisara','z/kaisara.webp');L('emperora','z/emperora.webp');
 
 
 // ===== MUSIK & SFX (dibuat sendiri dengan Web Audio, bebas lisensi) =====
@@ -106,8 +106,8 @@ const LEDGE=[[1303,113,304],[1428,102,327],[1557,96,355],[1687,180,394]];
 const ROWS=[[3,[0,1,2,3],270],[2,[4,5,6],222],[1,[7,8,9],215],[0,[10,11],210]];
 const K=[];ROWS.forEach(([li,idx,cx])=>{const y=LEDGE[li][0],n=idx.length;idx.forEach((mi,c)=>{K[mi]={m:M[mi],i:mi,x:cx+(c-(n-1)/2)*SP,y,shoot:0,pose:null,away:false}})});
 const KD=[...K].sort((a,b)=>a.y-b.y);
-const kills=new Array(12).fill(0),killT={anak:0,prajurit:0,brute:0,boss:0,besar:0,panglima:0,raja:0},userMonth={};
-const BT=[{k:'anak',n:'',p:0.2,t:0.2},{k:'prajurit',n:'',p:0.5,t:0.5},{k:'brute',n:'',p:15,t:15},{k:'boss',n:'BOSS ZOMBIE',p:60,t:60},{k:'besar',n:'BOSS BESAR ZOMBIE',p:60,t:62},{k:'panglima',n:'PANGLIMA ZOMBIE',p:90,t:90},{k:'raja',n:'RAJA ZOMBIE',p:120,t:120}];
+const kills=new Array(12).fill(0),killT={anak:0,prajurit:0,brute:0,boss:0,besar:0,panglima:0,raja:0,kaisar:0,emperor:0},userMonth={};
+const BT=[{k:'anak',n:'',p:0.2,t:0.2},{k:'prajurit',n:'',p:0.5,t:0.5},{k:'brute',n:'',p:15,t:15},{k:'boss',n:'BOSS ZOMBIE',p:60,t:60},{k:'besar',n:'BOSS BESAR ZOMBIE',p:60,t:62},{k:'panglima',n:'PANGLIMA ZOMBIE',p:90,t:90},{k:'raja',n:'RAJA ZOMBIE',p:120,t:120},{k:'kaisar',n:'KAISAR ZOMBIE',p:300,t:300},{k:'emperor',n:'ZOMBIE EMPEROR',p:600,t:600}];
 let spC=0;const IDLE_RATE=0.1,IDLE_DMG=2;let Z=[],P=[],FX=[],hp=100,over=0,last=0,spawnT=0,rr=0,shotT=0,rapid=0,q=[],flash=0,banner=null,pend=[];
 
 function spawn(t,sender){const y=1490+Math.random()*270;Z.push({t,x:1330+Math.random()*80,y,hp:ZT[t].hp,max:ZT[t].hp,sp:ZT[t].sp*(0.9+Math.random()*0.2),f:Math.random()*3,dead:0,hit:0,sender})}
@@ -194,10 +194,10 @@ function frame(ts){const dt=Math.min((ts-(last||ts))/1000,0.05);last=ts;
  Z.sort((a,b)=>a.y-b.y);
  for(const z of Z){if(z.dead){z.dead+=dt;continue}const T=ZT[z.t];
    const stopX=400+(z.y-1490)*0.08+(T.f===4?40:0);
-   if(z.x>stopX){z.x-=z.sp*dt;z.f+=dt*6}else{z.f+=dt*3;if(over<=0){hp-=dt*T.dmg;SFX.wall();if(hp<=0){hp=0;over=3;SFX.jebol()}}}
+   if(z.x>stopX){z.wall=0;z.x-=z.sp*dt;z.f+=dt*6}else{z.wall=1;z.f+=dt*3;if(over<=0){hp-=dt*T.dmg;SFX.wall();if(hp<=0){hp=0;over=3;SFX.jebol()}}}
    if(z.hit>0)z.hit-=dt}
  Z=Z.filter(z=>z.dead<0.6);
- for(const z of Z){const T=ZT[z.t],s=zs(z),im=I[z.t+(1+Math.floor(z.f)%T.f)];const a=z.dead?1-z.dead/0.6:1,h=im.height*s;
+ for(const z of Z){const T=ZT[z.t],s=zs(z),im=(z.wall&&I[z.t+'a']&&Math.floor(z.f)%2)?I[z.t+'a']:I[z.t+(1+Math.floor(z.f)%T.f)];const a=z.dead?1-z.dead/0.6:1,h=im.height*s;
    g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(z.x,z.y,im.width*s*0.3,12*s*(T.f===4?2:1),0,0,7);g.fill();
    drawImg(im,z.x,z.y,s,a);if(z.dead||z.hit>0){g.save();g.globalCompositeOperation='lighter';drawImg(im,z.x,z.y,s,a*0.6);g.restore()}
    if(!z.dead&&z.max>=12){const bw=T.f===4?110:70;g.fillStyle='#300';g.fillRect(z.x-bw/2,z.y-h-14,bw,9);g.fillStyle='#e33';g.fillRect(z.x-bw/2,z.y-h-14,bw*z.hp/z.max,9)}
@@ -250,10 +250,10 @@ function frame(ts){const dt=Math.min((ts-(last||ts))/1000,0.05);last=ts;
  g.fillStyle='#401010';g.fillRect(270,276,540,16);g.fillStyle=hp>30?'#3ad06a':'#e33';g.fillRect(270,276,540*hp/100,16);
  g.font='800 25px Poppins,Arial';g.textAlign='center';g.fillStyle='#fff';g.fillText('🏰 BENTENG NUSAWARA  '+Math.ceil(hp)+'%',W/2,266);
  // papan jumlah zombie dibasmi per jenis
- const ZL=[['anak','KECIL'],['prajurit','PRAJURIT'],['brute','BRUTE'],['boss','BOSS'],['besar','BOSS BESAR'],['panglima','PANGLIMA'],['raja','RAJA']];
+ const ZL=[['anak','KECIL'],['prajurit','PRAJURIT'],['brute','BRUTE'],['boss','BOSS'],['besar','BOSS BESAR'],['panglima','PANGLIMA'],['raja','RAJA'],['kaisar','KAISAR'],['emperor','EMPEROR']];
  g.fillStyle='rgba(10,10,30,.75)';g.beginPath();g.roundRect(40,308,1000,152,18);g.fill();
  g.font='800 22px Poppins,Arial';g.textAlign='center';g.fillStyle='#ffd34d';g.fillText('🧟 ZOMBIE DIBASMI',W/2,333);
- ZL.forEach(([tp,nm],j)=>{const cx=40+1000/7*(j+0.5),im=I[tp+'1'];if(im&&im.width){const s=56/im.height;g.drawImage(im,cx-im.width*s/2,342,im.width*s,56)}
+ ZL.forEach(([tp,nm],j)=>{const cx=40+1000/ZL.length*(j+0.5),im=I[tp+'1'];if(im&&im.width){const s=56/im.height;g.drawImage(im,cx-im.width*s/2,342,im.width*s,56)}
    g.font='900 26px Poppins,Arial';g.fillStyle='#fff';g.fillText(killT[tp],cx,428);g.font='700 14px Poppins,Arial';g.fillStyle='#cfcfe6';g.fillText(nm,cx,448)});
  panel(12,'⚔️ BANTU KESATRIA','#7fd4ff',HGIFT);panel(546,'🧟 KIRIM ZOMBIE','#ff6b6b',ZGIFT);
  // papan poin 12 bulan
