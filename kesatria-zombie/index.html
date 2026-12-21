@@ -137,15 +137,16 @@ function giftH(k,u){heroShow(u,HGIFT[k].n);thanks(u);const G=HGIFT[k],mi=monthOf
  showBanner(u+' '+G.e+' bantu '+FULL[mi]+'!','#7fd4ff');SFX.chime()}
 
 let HQ=[],HC=null;
-function heroShow(u,gname){if(!userChose[u])return;const mi=userMonth[u];if(HC&&HC.u===u&&HC.mi===mi){HC.e=Math.min(HC.e,0.6);return}
+function heroShow(u,gname){const mi=userChose[u]?userMonth[u]:-1;if(HC&&HC.u===u&&HC.mi===mi){HC.e=Math.min(HC.e,0.6);return}
  if(HQ.some(h=>h.u===u&&h.mi===mi))return;HQ.push({u,mi,gname,e:0});if(HQ.length>4)HQ.shift()}
 function heroDraw(dt){if(!HC&&HQ.length){HC=HQ.shift();SFX.whoosh&&SFX.whoosh()}if(!HC)return;HC.e+=dt;const e=HC.e,D=3.2;if(e>D){HC=null;return}
  const a=e<0.25?e/0.25:e>D-0.4?(D-e)/0.4:1,pop=e<0.35?0.5+0.5*(1-Math.pow(1-e/0.35,3))*1.1:1+0.02*Math.sin(e*6);
- const im=I['hero_'+M[HC.mi]];const cx=W/2,cy=1130;g.save();g.globalAlpha=Math.max(0,a);
+ const im=HC.mi>=0?I['hero_'+M[HC.mi]]:null;const cx=W/2,cy=1130;g.save();g.globalAlpha=Math.max(0,a);
  const rg=g.createRadialGradient(cx,cy,40,cx,cy,520);rg.addColorStop(0,'rgba(255,230,120,0.55)');rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,cy-520,W,1040);
  g.save();g.translate(cx,cy);g.rotate(e*0.6);g.fillStyle='rgba(255,240,170,0.18)';for(let i=0;i<12;i++){g.rotate(Math.PI/6);g.beginPath();g.moveTo(0,0);g.lineTo(-50,-520);g.lineTo(50,-520);g.fill()}g.restore();
  if(im&&im.width){const h=520*pop,w=h*im.width/im.height;g.drawImage(im,cx-w/2,cy-h/2-20,w,h)}
- txt('KESATRIA '+FULL[HC.mi]+'!',cx,cy-262,58,'#ffe27a','#2a0a00');
+ else if(HC.mi<0){for(let i=0;i<12;i++){const hi=I['hero_'+M[i]];if(!hi||!hi.width)continue;const col=i%6,row=i/6|0,d=Math.max(0,Math.min(1,(e-i*0.04)/0.3)),sc=d<1?0.4+0.6*(1-Math.pow(1-d,3))*1.08:1,h=190*sc,w=h*hi.width/hi.height;g.drawImage(hi,95+col*178-w/2,cy-95+row*195-h/2,w,h)}}
+ txt(HC.mi>=0?'KESATRIA '+FULL[HC.mi]+'!':'12 KESATRIA BULAN!',cx,cy-262,58,'#ffe27a','#2a0a00');
  txt(HC.u,cx,cy+290,62,'#ffffff','#1a0030');
  if(HC.gname)txt('mengirim '+HC.gname,cx,cy+350,38,'#7fe8ff','#001a2a');
  g.restore()}
