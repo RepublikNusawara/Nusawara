@@ -29,7 +29,7 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v12';
+const VERSI='v13';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
@@ -97,9 +97,7 @@ function confetti(){const cs=['#ffd23f','#ff5fa2','#4fa3ff','#ffffff','#7dff9a']
 const AU={on:false,ctx:null};const WIN=new Audio('win.mp3');WIN.preload='auto';   // sfx menang
 // benturan: "blup" lalu suara tim (ElevenLabs: Girls = Aurelia, Boys = Jett)
 const BLUPS=[0,1,2,3].map(()=>new Audio('blup.mp3'));let bi=0;   // beberapa pemutar blup (bukan clone) supaya bisa dibuka saat tombol suara ditekan
-const VURL={g:'https://elevenlabsusercontent.com/database/workspace/4ee4162183f742c7886151fbe9d03a47/content_generation/pQcUNjAZTW1J7ipHOUK5/rPyaI071sTpTDR436qGZ/content.mp3?Expires=1798045200&KeyName=assets-cdn-key-1&Signature=hxmZRHORb3kgBLPniw5Dla03xu0=',
- b:'https://elevenlabsusercontent.com/database/workspace/4ee4162183f742c7886151fbe9d03a47/content_generation/5TS59cl2dxv1hq31wOHV/X1bMElGk8uKHJkhQfZiO/content.mp3?Expires=1798045200&KeyName=assets-cdn-key-1&Signature=NNhmnVMsmTH9pqtLdQHJje9x74Y='};
-const VOICE={g:new Audio(VURL.g),b:new Audio(VURL.b)};   // sementara langsung dari ElevenLabs (link kedaluwarsa ±23 Des) sampai file mp3 diunggah
+const VOICE={g:new Audio('voice_girls.mp3'),b:new Audio('voice_boys.mp3')};   // ElevenLabs: Girls = Aurelia, Boys = Jett
 VOICE.g.preload=VOICE.b.preload='auto';
 let voiceBusy=0;
 function hitSnd(t){if(!AU.on)return;const a=BLUPS[bi++%BLUPS.length];a.volume=.9;a.currentTime=0;a.play().catch(()=>{});
