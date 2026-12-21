@@ -43,7 +43,7 @@ M.forEach((m,mi)=>{L(m+'s','k/'+m+'_s.webp');L(m+'t','k/'+m+'_t.webp');L(m+'p','
 // ===== KESEIMBANGAN =====
 // darah zombie, kecepatan, dan kerusakan ke benteng (per detik)
 const ZT={anak:{hp:3,sp:44,f:3,dmg:.3},prajurit:{hp:6,sp:36,f:3,dmg:.5},brute:{hp:12,sp:28,f:3,dmg:1},
- boss:{hp:60,sp:22,f:4,dmg:2,nm:'BOSS'},besar:{hp:120,sp:18,f:4,dmg:3,nm:'BOSS BESAR'},panglima:{hp:200,sp:18,f:4,dmg:4,nm:'PANGLIMA'},raja:{hp:450,sp:13,f:4,dmg:6,nm:'RAJA ZOMBIE'},kaisar:{hp:900,sp:11,f:4,dmg:8,nm:'KAISAR ZOMBIE'},emperor:{hp:1500,sp:10,f:4,dmg:10,nm:'ZOMBIE EMPEROR',sc:2}};
+ boss:{hp:60,sp:22,f:4,dmg:2,nm:'BOSS'},besar:{hp:120,sp:18,f:4,dmg:3,nm:'BOSS BESAR'},panglima:{hp:200,sp:18,f:4,dmg:4,nm:'PANGLIMA'},raja:{hp:450,sp:13,f:4,dmg:6,nm:'RAJA ZOMBIE'},kaisar:{hp:900,sp:11,f:4,dmg:8,nm:'KAISAR ZOMBIE'},emperor:{hp:1500,sp:10,f:4,dmg:10,nm:'ZOMBIE EMPEROR',sc:1.5}};
 // kekuatan kesatria
 // poin untuk bulan yang membunuh zombie
 const ZP={anak:1,prajurit:2,brute:5,boss:25,besar:50,panglima:100,raja:300,kaisar:600,emperor:1000};
@@ -201,7 +201,7 @@ function frame(ts){const dt=Math.min((ts-(last||ts))/1000,0.05);last=ts;
    g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(z.x,z.y,im.width*s*0.3,12*s*(T.f===4?2:1),0,0,7);g.fill();
    drawImg(im,z.x,z.y,s,a);if(z.dead||z.hit>0){g.save();g.globalCompositeOperation='lighter';drawImg(im,z.x,z.y,s,a*0.6);g.restore()}
    if(!z.dead&&z.max>=12){const bw=T.f===4?110:70;g.fillStyle='#300';g.fillRect(z.x-bw/2,z.y-h-14,bw,9);g.fillStyle='#e33';g.fillRect(z.x-bw/2,z.y-h-14,bw*z.hp/z.max,9)}
-   if(!z.dead&&(z.sender||T.nm)){g.textAlign='center';g.lineWidth=4;g.strokeStyle='#000';let ly=z.y-h-(z.max>=12?22:8);
+   if(!z.dead&&(z.sender||T.nm)){g.textAlign='center';g.lineWidth=4;g.strokeStyle='#000';let ly=Math.max(z.y-h-(z.max>=12?22:8),z.sender&&T.nm?1045:1020);
      if(T.nm){g.font='800 24px Poppins,Arial';g.strokeText(T.nm,z.x,ly);g.fillStyle='#ffb347';g.fillText(T.nm,z.x,ly);ly-=24}
      if(z.sender){g.font='700 '+(T.nm?20:16)+'px Poppins,Arial';g.strokeText(z.sender,z.x,ly);g.fillStyle='#ffdddd';g.fillText(z.sender,z.x,ly)}}}
  // kesatria di menara
