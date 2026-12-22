@@ -29,7 +29,7 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v21';
+const VERSI='v22';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
@@ -190,8 +190,16 @@ function drawUI(now){
  ctx.font='900 36px system-ui';ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText('GIRL '+(+S.pct.toFixed(1))+'%',bx+24,by+bh/2+2);
  ctx.textAlign='right';ctx.fillText((+(100-S.pct).toFixed(1))+'% BOY',bx+bw-24,by+bh/2+2);
  // cara main
- ctx.textAlign='center';ctx.font='800 31px system-ui';ctx.fillStyle='#ff9fcf';ctx.fillText('🌹 Rose = GIRL',330,712);ctx.fillStyle='#9fd0ff';ctx.fillText('🎵 TikTok = BOY',750,712);
- ctx.font='600 25px system-ui';ctx.fillStyle='#ffffffdd';ctx.fillText('Gift lain: komen G atau B dulu  •  1 gift = 2,5%  •  100% = MENANG',540,756);
+ // tabel pilihan gift
+ {const tx=130,tw=820,ty=682,rh=34,c0=190,cw=(tw-c0)/2,rows=[['Gift','🌹 Rose','🎵 TikTok'],['Gift lain','komen G dulu','komen B dulu'],['1 gift','+2,5%','+2,5%']];
+  ctx.save();rr(tx,ty,tw,rh*(rows.length+1),14);ctx.fillStyle='rgba(10,6,30,.78)';ctx.fill();ctx.clip();
+  ctx.fillStyle='#ff4f9a';ctx.fillRect(tx+c0,ty,cw,rh);ctx.fillStyle='#3d8bff';ctx.fillRect(tx+c0+cw,ty,cw,rh);
+  ctx.textBaseline='middle';ctx.textAlign='center';ctx.font='900 24px system-ui';ctx.fillStyle='#fff';
+  ctx.fillText('Pilihan',tx+c0/2,ty+rh/2);ctx.fillText('GIRL',tx+c0+cw/2,ty+rh/2);ctx.fillText('BOY',tx+c0+cw*1.5,ty+rh/2);
+  rows.forEach((r,i)=>{const y=ty+rh*(i+1)+rh/2;ctx.font='700 22px system-ui';ctx.fillStyle='#cfc8ff';ctx.fillText(r[0],tx+c0/2,y);
+   ctx.font='800 24px system-ui';ctx.fillStyle='#ffb8da';ctx.fillText(r[1],tx+c0+cw/2,y);ctx.fillStyle='#b8dcff';ctx.fillText(r[2],tx+c0+cw*1.5,y)});
+  ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.beginPath();
+  for(let i=1;i<=rows.length;i++){ctx.moveTo(tx,ty+rh*i);ctx.lineTo(tx+tw,ty+rh*i)}ctx.moveTo(tx+c0,ty);ctx.lineTo(tx+c0,ty+rh*4);ctx.moveTo(tx+c0+cw,ty);ctx.lineTo(tx+c0+cw,ty+rh*4);ctx.stroke();ctx.restore()}
  ctx.restore();
  // notifikasi gift
  if(!S.over)banners.forEach((b,i)=>{ctx.save();ctx.globalAlpha=Math.min(1,b.life*2);ctx.font='800 32px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
