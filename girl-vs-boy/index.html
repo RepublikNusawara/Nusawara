@@ -29,7 +29,7 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v22';
+const VERSI='v23';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
@@ -58,10 +58,12 @@ function addPts(t,n,u,label){if(S.over)return;S.pct=Math.max(0,Math.min(100,S.pc
 function anim(t,big){const o=t==='g'?'b':'g';C[t].act=1;C[t].t=0.7;C[o].hit=0.7;flash[t]=1;
  shake=Math.max(shake,big?26:14);burst(t,big);hitSnd(t)}
 
+const GIFTERS={};   // semua penonton yang kirim gift: jumlah gift, foto, tim
 function onGift(u,name,n,coin,pic){name=(name||'').toLowerCase().trim();n=Math.max(1,n||1);
  const t=TEAMGIFT[name]||team[u];
  if(!t){banners.unshift({t:'n',txt:u+' komen G atau B dulu untuk pilih tim!',life:3});return}
  const lab=name==='rose'?'🌹 Rose':name==='tiktok'?'🎵 TikTok':'🎁 '+name;
+ const G=GIFTERS[u]||(GIFTERS[u]={u,n:0,pic:null,t});G.n+=n;G.t=t;if(pic)G.pic=pic;G.last=performance.now();   // catat untuk billboard top gifter
  if(S.over)return;for(let i=0;i<Math.min(n,6);i++)setTimeout(()=>throwAva(t,u,pic,i===0?n:0,lab+' x'+n),i*450)}
 // ===== LEMPAR PROFIL PENONTON ke garis penghalang =====
 const AV={};let throws=[];
@@ -85,7 +87,7 @@ function tes(name,coin){onGift(document.getElementById('cu').value,name,1,coin)}
 function win(t){if(S.over)return;S.winner=t;if(t==='g')S.menangG++;else S.menangB++;
  S.over=performance.now()+WINMS;if(WS===1)for(let i=0;i<160;i++)confetti();play('win')}
 function newRound(){S.pct=50;S.over=0;S.winner=null;S.stamp=0;line=W/2;parts=parts.filter(p=>p.s)}   // langsung ke tengah, confetti dibersihkan
-function resetAll(){parts=[];throws=[];S.menangG=0;S.menangB=0;newRound()}
+function resetAll(){parts=[];for(const k in GIFTERS)delete GIFTERS[k];throws=[];S.menangG=0;S.menangB=0;newRound()}
 
 // ===== EFEK =====
 function burst(t,big){const x=line,y=1180;for(let i=0;i<(big?40:14);i++){const a=Math.random()*Math.PI*2,v=(big?14:8)*(0.4+Math.random());
@@ -201,10 +203,25 @@ function drawUI(now){
   ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.beginPath();
   for(let i=1;i<=rows.length;i++){ctx.moveTo(tx,ty+rh*i);ctx.lineTo(tx+tw,ty+rh*i)}ctx.moveTo(tx+c0,ty);ctx.lineTo(tx+c0,ty+rh*4);ctx.moveTo(tx+c0+cw,ty);ctx.lineTo(tx+c0+cw,ty+rh*4);ctx.stroke();ctx.restore()}
  ctx.restore();
+ // billboard TOP GIFTER (5 teratas: foto, nama, jumlah gift)
+ {const bx=40,by=1470,bw=1000,bh=200,top=Object.values(GIFTERS).sort((a,b)=>b.n-a.n||a.last-b.last).slice(0,5);
+  ctx.save();rr(bx,by,bw,bh,22);ctx.fillStyle='rgba(12,8,34,.9)';ctx.fill();ctx.lineWidth=6;ctx.strokeStyle='#ffd23f';ctx.stroke();
+  for(let i=0;i<28;i++){const on=(Math.floor(now/250)+i)%2;ctx.fillStyle=on?'#fff3b0':'#a8841c';const p=i/28;
+   ctx.beginPath();ctx.arc(bx+20+p*(bw-40),by+8,4,0,7);ctx.fill();ctx.beginPath();ctx.arc(bx+20+p*(bw-40),by+bh-8,4,0,7);ctx.fill()}   // lampu billboard
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 30px system-ui';ctx.fillStyle='#ffd23f';ctx.fillText('🏆 TOP GIFTER',540,by+34);
+  if(!top.length){ctx.font='700 26px system-ui';ctx.fillStyle='#cfc8ff';ctx.fillText('Kirim gift untuk tampil di sini!',540,by+115)}
+  const sw=bw/5,medal=['🥇','🥈','🥉','4','5'];
+  top.forEach((g,i)=>{const cx=bx+sw*i+sw/2,cy=by+98,r=36,col=g.t==='g'?'#ff4f9a':'#3d8bff',im=avatar(g.pic);
+   ctx.beginPath();ctx.arc(cx,cy,r+5,0,7);ctx.fillStyle=col;ctx.fill();ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.clip();
+   if(im&&im.complete&&im.naturalWidth)ctx.drawImage(im,cx-r,cy-r,2*r,2*r);else{ctx.fillStyle='#fff';ctx.fillRect(cx-r,cy-r,2*r,2*r);ctx.fillStyle=col;ctx.font='900 40px system-ui';ctx.fillText((g.u.replace('@','')[0]||'?').toUpperCase(),cx,cy+2)}
+   ctx.restore();ctx.font=i<3?'30px system-ui':'800 22px system-ui';ctx.fillStyle='#fff';ctx.fillText(medal[i],cx-r-4,cy-r+4);
+   let nm=g.u.replace('@','');ctx.font='800 22px system-ui';while(ctx.measureText(nm).width>sw-16&&nm.length>3)nm=nm.slice(0,-2)+'…';
+   ctx.fillStyle='#fff';ctx.fillText(nm,cx,cy+56);ctx.font='900 22px system-ui';ctx.fillStyle=g.t==='g'?'#ffb8da':'#b8dcff';ctx.fillText(g.n+' gift',cx,cy+82)});
+  ctx.restore()}
  // notifikasi gift
  if(!S.over)banners.forEach((b,i)=>{ctx.save();ctx.globalAlpha=Math.min(1,b.life*2);ctx.font='800 32px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
-  const w=Math.min(1000,ctx.measureText(b.txt).width+60);rr(540-w/2,1480+i*58,w,50,25);ctx.fillStyle=b.t==='g'?'#ff4f9acc':b.t==='b'?'#3d8bffcc':'#5a5a8acc';ctx.fill();
-  ctx.fillStyle='#fff';ctx.fillText(b.txt,540,1506+i*58);ctx.restore()});
+  const w=Math.min(1000,ctx.measureText(b.txt).width+60);rr(540-w/2,1690+i*58,w,50,25);ctx.fillStyle=b.t==='g'?'#ff4f9acc':b.t==='b'?'#3d8bffcc':'#5a5a8acc';ctx.fill();
+  ctx.fillStyle='#fff';ctx.fillText(b.txt,540,1716+i*58);ctx.restore()});
  if(!LIVE){ctx.font='600 24px system-ui';ctx.fillStyle='#ffffff88';ctx.textAlign='right';ctx.fillText(VERSI+(liveStat?'  '+liveStat:''),1050,1890)}
  else if(liveStat&&!liveStat.startsWith('●')){ctx.font='600 24px system-ui';ctx.fillStyle='#ffffff88';ctx.textAlign='right';ctx.fillText(liveStat,1050,1890)}}
 
