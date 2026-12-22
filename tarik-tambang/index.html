@@ -46,7 +46,7 @@ for(const k in A){const d=A[k];if(typeof d==='string'){IM[k]=img(d);continue}d.i
 function img(s){const i=new Image();i.src=s;return i}
 
 // ===== aturan =====
-const STEP=5, GIFT_MS=900, WIN_MS=750, GAP=240, FLOOR_Y=1730, T=30;
+const STEP=5, GIFT_MS=900, WIN_MS=750, GAP=240, FLOOR_Y=1390, T=30;
 let pct=50, shown=50, wins={girl:0,boy:0}, last={team:null,t:-1e9}, win=null, phase=0, shake=0;
 const pulls=[];
 
@@ -168,7 +168,7 @@ function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h
 
 // ===== latar =====
 const stars=[...Array(90)].map(()=>[Math.random()*W,Math.random()*520,Math.random()*2+0.6,Math.random()*6]);
-const crowd=[];for(let row=0;row<5;row++)for(let i=0;i<16;i++)crowd.push([i*72+(row%2)*36-20,1000+row*48,26+row*2]);
+const crowd=[];for(let row=0;row<5;row++)for(let i=0;i<16;i++)crowd.push([i*72+(row%2)*36-20,850+row*44,26+row*2]);
 function bg(lx,t){
   ctx.fillStyle='#160f38';ctx.fillRect(0,0,W,H);
   stars.forEach(s=>{ctx.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s[3]));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s[0],s[1],s[2],0,7);ctx.fill()});ctx.globalAlpha=1;
@@ -178,7 +178,7 @@ function bg(lx,t){
   // penonton
   ctx.fillStyle='rgba(0,0,0,.16)';crowd.forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r*.55,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(x,y+r*1.05,r*.85,r*.6,0,Math.PI,0);ctx.fill()});
   // lantai perspektif
-  const fy=1290,tl=130,tr=W-130;const fx=y=>{const k=(y-fy)/(H-fy);return[tl-(tl+40)*k,tr+(W-tr+40)*k]};
+  const fy=1060,tl=130,tr=W-130;const fx=y=>{const k=(y-fy)/(H-fy);return[tl-(tl+40)*k,tr+(W-tr+40)*k]};
   const [a0,b0]=fx(fy),[a1,b1]=fx(H);
   ctx.save();ctx.beginPath();ctx.moveTo(a0,fy);ctx.lineTo(b0,fy);ctx.lineTo(b1,H);ctx.lineTo(a1,H);ctx.closePath();ctx.clip();
   g=ctx.createLinearGradient(0,fy,0,H);g.addColorStop(0,'#c2457f');g.addColorStop(1,'#e8579a');ctx.fillStyle=g;ctx.fillRect(0,fy,lx,H-fy);
@@ -275,7 +275,7 @@ function loop(now){
     ctx.fillStyle=b.team==='girl'?'#ffd1e6':'#d6e4ff';ctx.beginPath();ctx.arc(b.x,b.y,50*(1+k),0,7);ctx.globalAlpha=.4*(1-k);ctx.fill();ctx.restore()}
   // pemenang
   if(win){const girl=win.team==='girl',k=Math.min(1,(now-win.t)/350);
-    ctx.save();ctx.translate(540,930);ctx.scale(.6+.4*k+Math.sin(now/200)*.03,.6+.4*k+Math.sin(now/200)*.03);
+    ctx.save();ctx.translate(540,1560);ctx.scale(.6+.4*k+Math.sin(now/200)*.03,.6+.4*k+Math.sin(now/200)*.03);
     ctx.font='italic 900 120px system-ui,Arial Black,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.lineWidth=16;ctx.strokeStyle=girl?'#b0155f':'#163fb5';ctx.strokeText(girl?'GIRL MENANG!':'BOY MENANG!',0,0);
     ctx.fillStyle='#fff';ctx.fillText(girl?'GIRL MENANG!':'BOY MENANG!',0,0);ctx.restore()}
