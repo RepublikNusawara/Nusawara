@@ -123,6 +123,9 @@ const music=new Audio('music.mp3');music.loop=true;music.preload='auto';let musi
 function startMusic(){try{if(!AC)return;loadVoices();if(!mGain){const src=AC.createMediaElementSource(music);mGain=AC.createGain();src.connect(mGain).connect(AC.destination)}
   mGain.gain.value=musicOn?mVol:0;if(musicOn&&music.paused)music.play().catch(()=>{})}catch(e){}}
 ['pointerdown','touchend','keydown','click'].forEach(ev=>addEventListener(ev,()=>startMusic(),{capture:false}));
+// nyalakan musik & suara otomatis tanpa klik (berhasil kalau browser mengizinkan suara untuk situs ini); dicoba ulang tiap 1,5 detik
+function autoStart(){unlockAudio();startMusic()}
+autoStart();setInterval(()=>{if(!AC||AC.state!=='running'||(musicOn&&music.paused))autoStart()},1500);
 function sfx(type){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();const t=AC.currentTime;
  if(type==='pull'){const o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(70,t+.18);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.21)}
  else{[523,659,784,1047].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.12);g.gain.exponentialRampToValueAtTime(.2,t+i*.12+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.12+.4);o.connect(g).connect(AC.destination);o.start(t+i*.12);o.stop(t+i*.12+.45)})}}catch(e){}}
