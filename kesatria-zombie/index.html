@@ -196,7 +196,7 @@ function frame(ts){const dt=Math.min((ts-(last||ts))/1000,0.05);last=ts;
  if(!grp&&q.length)startGrp(q.shift());
  if(over>0){over-=dt;if(over<=0){hp=100;Z=[];pend=[]}}
  for(const p of pend)p.t-=dt;pend.filter(p=>p.t<=0).forEach(p=>spawn(p.type,p.u));pend=pend.filter(p=>p.t>0);
- spawnT-=dt;if(over<=0)for(const B of BT){B.t-=dt;if(B.t<=0){B.t+=B.p;if(!B.n&&B.k!=='brute'&&Z.length>260)continue;spawn(B.k);if(B.n)showBanner(B.n+' DATANG!','#ff5a5a')}}if(spawnT<=0&&over<=0){spawnT=0.25;spawn((spC++)%4===3?'prajurit':'anak')}
+ spawnT-=dt;if(over<=0)for(const B of BT){B.t-=dt;if(B.t<=0){B.t+=B.p;if(!B.n&&B.k!=='brute'&&Z.length>260)continue;spawn(B.k);if(B.n)showBanner(B.n+' DATANG!','#ff5a5a')}}
  if(rapid>0)rapid-=dt;shotT-=dt;
  for(const k of K){if(k.barrage<=0&&k.share)k.share=null;if(k.barrage>0&&!k.away){k.barrage-=dt;k.bt-=dt;if(k.bt<=0&&!k.pose){k.bt=1.15;flyShot(k,0)}}}
  for(const k of K){if(k.rapid>0&&!k.away&&!k.pose){k.rapid-=dt;k.rt=(k.rt||0)-dt;if(k.rt<=0){k.rt=0.3;const z=target();if(z)fire(k,z)}}}
