@@ -29,7 +29,7 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v27';
+const VERSI='v28';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
@@ -198,7 +198,7 @@ function drawUI(now){
  ctx.textAlign='right';ctx.fillText((+(100-S.pct).toFixed(1))+'% BOY',bx+bw-24,by+bh/2+2);
  // cara main
  // daftar gift simpel (seperti contoh): ikon + nama tim, super = 10 koin
- {const px=854,py=470,pw=214,rh=46,rows=[['🎵','boys','#b8dcff'],['🌹','girls','#ffb8da'],['glove','super b','#b8dcff',10],['💐','super g','#ffb8da',10]];
+ {const px=854,py=470,pw=214,rh=46,rows=[['🎵','boys','#b8dcff',1],['🌹','girls','#ffb8da',1],['glove','super b','#b8dcff',10],['💐','super g','#ffb8da',10]];
   ctx.save();rr(px,py,pw,rh*rows.length+8,16);ctx.fillStyle='rgba(10,6,30,.72)';ctx.fill();ctx.textBaseline='middle';
   rows.forEach((r,i)=>{const y=py+4+rh*i+rh/2;ctx.textAlign='center';
    if(r[0]==='glove'){if(GLOVE.complete&&GLOVE.naturalWidth)ctx.drawImage(GLOVE,px+16,y-19,38,38)}else{ctx.font='32px system-ui';ctx.fillText(r[0],px+35,y)}
