@@ -127,7 +127,7 @@ function pick(mi,n){const others=[...Array(12).keys()].filter(i=>i!==mi&&!K[i].a
 function frontSet(n){return new Set(Z.filter(q=>!q.dead&&q.x<1300).sort((a,b)=>a.x-b.x).slice(0,n))}
 function flyShot(k,delay,u,vol,share){setTimeout(()=>{if(k.away)return;k.pose={t:0,dur:0.5};setTimeout(()=>{if(k.away)return;SFX.whoosh();const vs=vol?[...vol].filter(z=>!z.dead):[];const al=vs.length?vs:Z.filter(z=>!z.dead&&z.x<1240);const z=al.length?al[Math.random()*al.length|0]:null;const sx=k.x+30,sy=k.y-60;
    const tx=z?z.x-z.sp*0.5:900,ty=z?z.y-60*zs(z):1650,d=Math.hypot(tx-sx,ty-sy);P.push({k,x:sx,y:sy,vx:(tx-sx)/d,vy:(ty-sy)/d,img:I[k.m+'jt'],fly:true,hitset:new Set(),u:u||k.sender,vol:vol||frontSet(6),share:share||k.share})},500)},delay)}
-function giftH(k,u){heroShow(u,HGIFT[k].n);thanks(u);const G=HGIFT[k],mi=monthOf(u);
+function giftH(k,u,gn){heroShow(u,gn||HGIFT[k].n);thanks(u);const G=HGIFT[k],mi=monthOf(u);
  if(userChose[u]){const kn=K[mi],N={terbang6:6,terbang12:12,turun3:3,turun6:6,turun12:12}[G.a];
    if(G.a.startsWith('turun'))q.push({u,mi,list:[mi],reps:N});
    else{const v=frontSet(6);for(let j=0;j<N;j++)flyShot(kn,j*(G.a==='hujan'?420:330),u,v)}
@@ -288,10 +288,10 @@ function frame(ts){const dt=Math.min((ts-(last||ts))/1000,0.05);last=ts;
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 const GMAP={'rose':['h',0],'finger heart':['h',1],'perfume':['h',2],'confetti':['h',3],'money gun':['h',4]};
 let liveStat='';
-function onGift(u,name,n){const g2=GMAP[(name||'').toLowerCase().trim()];if(!g2){heroShow(u,name||'gift');thanks(u);return}n=Math.max(1,Math.min(n||1,5));
- for(let i=0;i<n;i++)setTimeout(()=>{g2[0]==='z'?giftZ(g2[1],u):giftH(g2[1],u)},i*1500)}
+function onGift(u,name,n,coins){let g2=GMAP[(name||'').toLowerCase().trim()],gn=null;if(!g2){const c=coins||1;g2=['h',c>=500?4:c>=100?3:c>=20?2:c>=5?1:0];gn=name||'gift'}n=Math.max(1,Math.min(n||1,5));
+ for(let i=0;i<n;i++)setTimeout(()=>{g2[0]==='z'?giftZ(g2[1],u):giftH(g2[1],u,gn)},i*1500)}
 function handle(ev,d){if(!d)return;const u='@'+(d.user&&d.user.uniqueId||d.uniqueId||'penonton');
- if(ev==='gift'){if(d.giftType===1&&!d.repeatEnd)return;onGift(u,d.giftName||(d.extendedGiftInfo&&d.extendedGiftInfo.name),d.repeatCount)}
+ if(ev==='gift'){if(d.giftType===1&&!d.repeatEnd)return;onGift(u,d.giftName||(d.extendedGiftInfo&&d.extendedGiftInfo.name),d.repeatCount,d.diamondCount||(d.extendedGiftInfo&&d.extendedGiftInfo.diamond_count))}
  else if(ev==='chat'||ev==='comment')comment(u,d.comment||d.text||'');
  else if(ev==='like')like()}
 
