@@ -107,7 +107,7 @@ const ROWS=[[3,[0,1,2,3],270],[2,[4,5,6],222],[1,[7,8,9],215],[0,[10,11],210]];
 const K=[];ROWS.forEach(([li,idx,cx])=>{const y=LEDGE[li][0],n=idx.length;idx.forEach((mi,c)=>{K[mi]={m:M[mi],i:mi,x:cx+(c-(n-1)/2)*SP,y,shoot:0,pose:null,away:false}})});
 const KD=[...K].sort((a,b)=>a.y-b.y);
 const kills=new Array(12).fill(0),killT={anak:0,prajurit:0,brute:0,boss:0,besar:0,panglima:0,raja:0,kaisar:0,emperor:0},userMonth={};
-const BT=[{k:'anak',n:'',p:0.2,t:0.2},{k:'prajurit',n:'',p:0.5,t:0.5},{k:'brute',n:'',p:15,t:15},{k:'boss',n:'BOSS ZOMBIE',p:60,t:60},{k:'besar',n:'BOSS BESAR ZOMBIE',p:60,t:62},{k:'panglima',n:'PANGLIMA ZOMBIE',p:90,t:90},{k:'raja',n:'RAJA ZOMBIE',p:120,t:120},{k:'kaisar',n:'KAISAR ZOMBIE',p:300,t:300},{k:'emperor',n:'ZOMBIE EMPEROR',p:600,t:600}];
+const BT=[{k:'anak',n:'',p:0.5,t:0.5},{k:'prajurit',n:'',p:1,t:1},{k:'brute',n:'',p:15,t:15},{k:'boss',n:'BOSS ZOMBIE',p:60,t:60},{k:'besar',n:'BOSS BESAR ZOMBIE',p:60,t:62},{k:'panglima',n:'PANGLIMA ZOMBIE',p:90,t:90},{k:'raja',n:'RAJA ZOMBIE',p:120,t:120},{k:'kaisar',n:'KAISAR ZOMBIE',p:300,t:300},{k:'emperor',n:'ZOMBIE EMPEROR',p:600,t:600}];
 let spC=0;const IDLE_RATE=0.1,IDLE_DMG=2;let Z=[],P=[],FX=[],hp=100,over=0,last=0,spawnT=0,rr=0,shotT=0,rapid=0,q=[],flash=0,banner=null,pend=[];
 
 function spawn(t,sender){const y=1490+Math.random()*270;Z.push({t,x:1330+Math.random()*80,y,hp:ZT[t].hp,max:ZT[t].hp,sp:ZT[t].sp*(0.9+Math.random()*0.2),f:Math.random()*3,dead:0,hit:0,sender})}
