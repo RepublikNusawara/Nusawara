@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-21T18:24:48+11:00",
-  "penduduk": 849,
+  "updatedAt": "2026-12-23T06:20:30+11:00",
+  "penduduk": 853,
   "warga": {
     "._yeeyy": {
       "username": "._yeeyy",
@@ -797,6 +797,13 @@
       "username": "arfa070514",
       "niwn": "NUS-000584",
       "terdaftar": "2 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "arfan": {
+      "username": "arfan",
+      "niwn": "NUS-000853",
+      "terdaftar": "22 Des 2026",
       "houseId": null,
       "follow": null
     },
@@ -3621,6 +3628,13 @@
       "houseId": null,
       "follow": null
     },
+    "muhammad1004": {
+      "username": "muhammad1004",
+      "niwn": "NUS-000852",
+      "terdaftar": "22 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
     "muhammad_ridho2015": {
       "username": "muhammad_ridho2015",
       "niwn": "NUS-000488",
@@ -4629,6 +4643,13 @@
       "houseId": null,
       "follow": null
     },
+    "rulzz.4562": {
+      "username": "rulzz.4562",
+      "niwn": "NUS-000850",
+      "terdaftar": "21 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
     "ruri_arbyni_07_10": {
       "username": "ruri_arbyni_07_10",
       "niwn": "NUS-000236",
@@ -5634,6 +5655,13 @@
       "username": "watiaulya",
       "niwn": "NUS-000642",
       "terdaftar": "6 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "wawan_hermansyah1": {
+      "username": "wawan_hermansyah1",
+      "niwn": "NUS-000851",
+      "terdaftar": "21 Des 2026",
       "houseId": null,
       "follow": null
     },
@@ -7023,6 +7051,7 @@
     "ardi_mugiwara": "ed9dfbfa2650cdc85cc6bec4eb89199634c4c430423b076df87900bb93415a6c",
     "arebelger": "a53a3cc56e3e9555e85d6be249ac4ea43f358a9e377e51caa61cdfbf00eb9e94",
     "arfa070514": "06b69aaa2138dfcd761de3efdbd2b7edc2e61f34863e56b1099cc146fe336376",
+    "arfan": "c301c66704d3562bda556355a9a8e6b656755aac6f6cf8c0eb4b64936fca09c5",
     "ariel_satriska": "6eee02b368c8eea3e24302e40a7950d41b5d333ee934643f4f5b24d697476efa",
     "arielsatriska": "c0d57cc7afee675192772d3679b5437c023f68cfa960a2cf95e7a7c2705a1221",
     "arifjy_": "2f618a6e78bff84d5461ac22b26f88debe292cec8c1577e2353efe52862c44fa",
@@ -7412,6 +7441,7 @@
     "muhamadilham": "a456616278de2a81ee01333026eb551bc382a77f4aa3a06aed37215b1497ce2d",
     "muhamadilham.syukur": "0b01d1456315fbec52373fdf2a54d42e0c95f8f516712901eef5387e345a89dc",
     "muhamadilhamsyukur": "4bddd6b1eed38c47d6b5048df3b5226384072cbe582e8cf224b5eec06ae85891",
+    "muhammad1004": "1a35872a69f91624f00d13e0c1f72a03a6634dd0c0e71b1997c015dcf62f637f",
     "muhammad_ridho2015": "06e7b4d45a62ddc9ba275b92cf9e6a1fea89c90804383317747693c5de451597",
     "muhammaddwiafrizal": "ff6a605ba0926a15cf036bbc22258786a164fb29cd6b707d1680187fadf52986",
     "muhammadfathanshaleh": "8aa6f7aaca737aa97d08d9aea9d456a136edf643d1eca8e820e191defd291296",
@@ -7693,6 +7723,7 @@
     "warga_f97fe4b0": "a6a59f87ae428d935b4f659281549dcb2d14645fa5e932f08d1d1249e765def2",
     "warga_fe978f02": "25e1eab8a369f879b598d73dde67e67e988df86f47e33bbd331f1b56be756173",
     "watiaulya": "976b80934dd394ab4dd01a0c2ebf5486e8fe6505d163697960afb5560cb584b7",
+    "wawan_hermansyah1": "c3f4112b5b4a39b01f36d6225b37a7c5305827f8961ccb2af3358f80b09b60d9",
     "weslyar_26": "91b5c8484751d00632cc394aec952b9bd329edb0607bac9b448cd5916ad26ee9",
     "wh_blee": "4389bc2a0f1c001a056eea1d325c94f29677818d7b1c14eee784744265fbe4c7",
     "whhyyyuu": "0cc0f26122a1e69c1e3a46dfcbb4e27b740db27b031b3580bb091127106bc21e",
