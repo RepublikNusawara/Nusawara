@@ -29,7 +29,7 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v25';
+const VERSI='v26';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
@@ -138,7 +138,7 @@ function camTarget(){if(!S.over||!S.winner||!IMG.g[5].naturalWidth)return [1,W/2
  const L=S.winner==='g'?'b':'g',[fx,sw]=fallX(L),dir=S.winner==='g'?1:-1,wx=Math.max(190,Math.min(W-190,line-dir*205));
  const fa=L==='g'?fx-sw/2+sw*FALLHEAD.g:fx+sw/2-sw*FALLHEAD.b,lo=Math.min(fa,wx-200,line),hi=Math.max(fa,wx+200,line);
  if(lo>=10&&hi<=W-10)return [1,W/2];const k=Math.min(1,(W-20)/(hi-lo));return [k,(lo+hi)/2]}
-const BARB=745;   // bawah bar % (ujung atas garis)
+const BARB=756;   // bawah bar % (ujung atas garis)
 function lineTop(){return 50+980*(line-330)/(W-660)}   // titik garis di bar % (ikut posisi garis)
 function drawStage(){
  // lampu sorot pink kiri & biru kanan
@@ -182,37 +182,39 @@ function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
 function drawUI(now){
  // papan skor: panel GIRL & BOY, angka = jumlah menang
  ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
- const PW=420;[['g',20,PAN.g,0.722],['b',460,PAN.b,0.664]].forEach(([t,x,im,cx])=>{if(!im.complete||!im.naturalWidth)return;const ph=PW*im.naturalHeight/im.naturalWidth,y=428;
+ const PW=400;[['g',30,PAN.g,0.722],['b',450,PAN.b,0.664]].forEach(([t,x,im,cx])=>{if(!im.complete||!im.naturalWidth)return;const ph=PW*im.naturalHeight/im.naturalWidth,y=458;
   const pop=flash[t]>0&&S.over&&S.winner===t?1.08:1;ctx.save();ctx.translate(x+PW/2,y+ph/2);ctx.scale(pop,pop);ctx.drawImage(im,-PW/2,-ph/2,PW,ph);ctx.restore();
-  ctx.font='900 78px system-ui';ctx.lineWidth=9;ctx.strokeStyle=t==='g'?'#e0287a':'#1f63d6';const n=String(t==='g'?S.menangG:S.menangB),nx=x+PW*cx,ny=y+ph*0.655;
+  ctx.font='900 74px system-ui';ctx.lineWidth=9;ctx.strokeStyle=t==='g'?'#e0287a':'#1f63d6';const n=String(t==='g'?S.menangG:S.menangB),nx=x+PW*cx,ny=y+ph*0.655;
   ctx.strokeText(n,nx,ny);ctx.fillStyle='#fff';ctx.fillText(n,nx,ny)});
  // bar persen (mulai 50% : 50%)
- const bx=50,bw=980,by=695,bh=50,sh=S.pct/100;
+ const bx=50,bw=980,by=712,bh=44,sh=S.pct/100;
  rr(bx,by,bw,bh,27);ctx.fillStyle='#3d8bff';ctx.fill();ctx.save();rr(bx,by,bw,bh,27);ctx.clip();ctx.fillStyle='#ff4f9a';ctx.fillRect(bx,by,bw*sh,bh);
  ctx.fillStyle='#fff';ctx.fillRect(bx+bw*sh-3,by,6,bh);ctx.restore();ctx.lineWidth=4;ctx.strokeStyle='#ffffffcc';rr(bx,by,bw,bh,27);ctx.stroke();
  ctx.font='900 36px system-ui';ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText('GIRL '+(+S.pct.toFixed(1))+'%',bx+24,by+bh/2+2);
  ctx.textAlign='right';ctx.fillText((+(100-S.pct).toFixed(1))+'% BOY',bx+bw-24,by+bh/2+2);
  // cara main
  // daftar gift simpel (seperti contoh): ikon + nama tim
- {const px=890,py=478,pw=170,rh=46,rows=[['🎵','boys','#b8dcff'],['🌹','girls','#ffb8da']];
+ {const px=870,py=505,pw=180,rh=46,rows=[['🎵','boys','#b8dcff'],['🌹','girls','#ffb8da']];
   ctx.save();rr(px,py,pw,rh*rows.length+8,16);ctx.fillStyle='rgba(10,6,30,.72)';ctx.fill();ctx.textBaseline='middle';
   rows.forEach((r,i)=>{const y=py+4+rh*i+rh/2;ctx.textAlign='center';ctx.font='34px system-ui';ctx.fillText(r[0],px+36,y);
    ctx.textAlign='left';ctx.font='800 26px system-ui';ctx.fillStyle=r[2];ctx.fillText(r[1],px+66,y)});ctx.restore()}
  ctx.restore();
- // billboard TOP GIFTER (5 teratas: foto, nama, jumlah gift)
- {const bx=40,by=268,bw=1000,bh=150,top=Object.values(GIFTERS).sort((a,b)=>b.n-a.n||a.last-b.last).slice(0,5);
+ // billboard TOP GIFTER: daftar peringkat 1-10 (foto, nama, jumlah gift), 2 kolom
+ {const bx=40,by=262,bw=1000,bh=186,top=Object.values(GIFTERS).sort((a,b)=>b.n-a.n||a.last-b.last).slice(0,10);
   ctx.save();rr(bx,by,bw,bh,22);ctx.fillStyle='rgba(12,8,34,.9)';ctx.fill();ctx.lineWidth=6;ctx.strokeStyle='#ffd23f';ctx.stroke();
   for(let i=0;i<28;i++){const on=(Math.floor(now/250)+i)%2;ctx.fillStyle=on?'#fff3b0':'#a8841c';const p=i/28;
-   ctx.beginPath();ctx.arc(bx+20+p*(bw-40),by+8,4,0,7);ctx.fill();ctx.beginPath();ctx.arc(bx+20+p*(bw-40),by+bh-8,4,0,7);ctx.fill()}   // lampu billboard
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 26px system-ui';ctx.fillStyle='#ffd23f';ctx.fillText('🏆 TOP GIFTER',540,by+26);
-  if(!top.length){ctx.font='700 26px system-ui';ctx.fillStyle='#cfc8ff';ctx.fillText('Kirim gift untuk tampil di sini!',540,by+90)}
-  const sw=bw/5,medal=['🥇','🥈','🥉','4','5'];
-  top.forEach((g,i)=>{const cx=bx+sw*i+sw/2,cy=by+70,r=27,col=g.t==='g'?'#ff4f9a':'#3d8bff',im=avatar(g.pic);
-   ctx.beginPath();ctx.arc(cx,cy,r+5,0,7);ctx.fillStyle=col;ctx.fill();ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.clip();
-   if(im&&im.complete&&im.naturalWidth)ctx.drawImage(im,cx-r,cy-r,2*r,2*r);else{ctx.fillStyle='#fff';ctx.fillRect(cx-r,cy-r,2*r,2*r);ctx.fillStyle=col;ctx.font='900 30px system-ui';ctx.fillText((g.u.replace('@','')[0]||'?').toUpperCase(),cx,cy+2)}
-   ctx.restore();ctx.font=i<3?'24px system-ui':'800 18px system-ui';ctx.fillStyle='#fff';ctx.fillText(medal[i],cx-r-4,cy-r+4);
-   let nm=g.u.replace('@','');ctx.font='800 19px system-ui';while(ctx.measureText(nm).width>sw-16&&nm.length>3)nm=nm.slice(0,-2)+'…';
-   ctx.fillStyle='#fff';ctx.fillText(nm,cx,cy+44);ctx.font='900 18px system-ui';ctx.fillStyle=g.t==='g'?'#ffb8da':'#b8dcff';ctx.fillText(g.n+' gift',cx,cy+64)});
+   ctx.beginPath();ctx.arc(bx+20+p*(bw-40),by+7,4,0,7);ctx.fill();ctx.beginPath();ctx.arc(bx+20+p*(bw-40),by+bh-7,4,0,7);ctx.fill()}   // lampu billboard
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 25px system-ui';ctx.fillStyle='#ffd23f';ctx.fillText('🏆 TOP GIFTER',540,by+28);
+  const cw=(bw-60)/2,rh=27;
+  for(let i=0;i<10;i++){const g=top[i],col=i<5?0:1,x=bx+20+col*(cw+20),y=by+56+(i%5)*rh;
+   ctx.textAlign='left';ctx.font='900 20px system-ui';ctx.fillStyle=i<3?['#ffd23f','#d9e1ea','#e3a06a'][i]:'#9d93d6';ctx.fillText((i+1)+'.',x,y);
+   if(!g){ctx.fillStyle='#ffffff30';ctx.fillRect(x+36,y-1,cw-50,2);continue}
+   const r=11,ax=x+48,tc=g.t==='g'?'#ff4f9a':'#3d8bff',im=avatar(g.pic);
+   ctx.beginPath();ctx.arc(ax,y,r+3,0,7);ctx.fillStyle=tc;ctx.fill();ctx.save();ctx.beginPath();ctx.arc(ax,y,r,0,7);ctx.clip();
+   if(im&&im.complete&&im.naturalWidth)ctx.drawImage(im,ax-r,y-r,2*r,2*r);else{ctx.fillStyle='#fff';ctx.fillRect(ax-r,y-r,2*r,2*r);ctx.fillStyle=tc;ctx.font='900 14px system-ui';ctx.textAlign='center';ctx.fillText((g.u.replace('@','')[0]||'?').toUpperCase(),ax,y+1)}
+   ctx.restore();ctx.textAlign='right';ctx.font='900 19px system-ui';ctx.fillStyle=g.t==='g'?'#ffb8da':'#b8dcff';const cnt=g.n+' gift';ctx.fillText(cnt,x+cw-6,y);
+   const room=cw-6-ctx.measureText(cnt).width-12-(ax+r+10-x);let nm=g.u.replace('@','');ctx.textAlign='left';ctx.font='800 19px system-ui';
+   while(ctx.measureText(nm).width>room&&nm.length>3)nm=nm.slice(0,-2)+'…';ctx.fillStyle='#fff';ctx.fillText(nm,ax+r+10,y)}
   ctx.restore()}
  if(!LIVE){ctx.font='600 24px system-ui';ctx.fillStyle='#ffffff88';ctx.textAlign='right';ctx.fillText(VERSI+(liveStat?'  '+liveStat:''),1050,1890)}
  else if(liveStat&&!liveStat.startsWith('●')){ctx.font='600 24px system-ui';ctx.fillStyle='#ffffff88';ctx.textAlign='right';ctx.fillText(liveStat,1050,1890)}}
