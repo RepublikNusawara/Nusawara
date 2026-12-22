@@ -179,6 +179,20 @@ function goldCoin(cx,cy,r){g.save();const gr=g.createRadialGradient(cx-r*.35,cy-
  g.beginPath();g.arc(cx,cy,r*.68,0,7);g.strokeStyle='rgba(140,84,0,.7)';g.lineWidth=r*.1;g.stroke();
  g.fillStyle='#a86a00';g.font='900 '+(r*1.1|0)+'px Poppins,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('$',cx,cy+r*.06);
  g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.ellipse(cx-r*.38,cy-r*.42,r*.22,r*.12,-.6,0,7);g.fill();g.restore()}
+const TG={},TGflash={};
+function topBoard(x,y,w,h){const t=performance.now()/1000;g.save();
+ const gr=g.createLinearGradient(x,y,x,y+h);gr.addColorStop(0,'#3a1d00');gr.addColorStop(1,'#150a00');g.fillStyle=gr;g.beginPath();g.roundRect(x,y,w,h,18);g.fill();
+ g.lineWidth=4;g.strokeStyle='#ffcf3a';g.stroke();
+ const per=2*(w+h),nb=34;for(let i=0;i<nb;i++){let d=(i/nb)*per,px,py;if(d<w){px=x+d;py=y}else if(d<w+h){px=x+w;py=y+d-w}else if(d<2*w+h){px=x+w-(d-w-h);py=y+h}else{px=x;py=y+h-(d-2*w-h)}
+  g.fillStyle=((i+Math.floor(t*6))%3===0)?'#fff6b0':'#b8790a';g.beginPath();g.arc(px,py,4,0,7);g.fill()}
+ g.font='900 24px Poppins,Arial';g.textAlign='center';g.fillStyle='#ffe27a';g.fillText('🏆 TOP GIFTER',x+w/2,y+30);
+ const L=Object.entries(TG).sort((a,b)=>b[1]-a[1]).slice(0,5),cr=['#ffd23a','#d9dde6','#e08a4a','#9fb3ff','#9fb3ff'];
+ if(!L.length){g.font='600 17px Poppins,Arial';g.fillStyle='#d8c89a';g.fillText('Belum ada gift',x+w/2,y+h/2+14)}
+ L.forEach(([u,c],i)=>{const yy=y+46+i*23;if(TGflash[u]>0){g.fillStyle='rgba(255,230,120,'+(0.35*Math.min(1,TGflash[u]))+')';g.fillRect(x+10,yy-3,w-20,22)}
+  g.fillStyle=cr[i];g.beginPath();g.arc(x+26,yy+8,9,0,7);g.fill();g.fillStyle='#2a1500';g.font='900 13px Poppins,Arial';g.textAlign='center';g.fillText(i+1,x+26,yy+13);
+  g.textAlign='left';g.font='800 18px Poppins,Arial';g.fillStyle='#fff';let nm=u;while(g.measureText(nm).width>w-150&&nm.length>4)nm=nm.slice(0,-2);if(nm!==u)nm+='…';g.fillText(nm,x+44,yy+15);
+  g.textAlign='right';g.fillStyle='#ffd34d';g.fillText(c,x+w-40,yy+15);goldCoin(x+w-24,yy+9,9)});
+ for(const k in TGflash)TGflash[k]=Math.max(0,TGflash[k]-0.016);g.restore()}
 function panel(x,title,col,list,pw=522){const y0=582,rh=40;g.fillStyle='rgba(8,8,26,.78)';g.beginPath();g.roundRect(x,y0,pw,44+list.length*rh,18);g.fill();
  g.strokeStyle=col;g.lineWidth=3;g.stroke();g.font='900 24px Poppins,Arial';g.textAlign='center';g.fillStyle=col;g.fillText(title,x+pw/2,y0+30);
  list.forEach((G,i)=>{const y=y0+44+i*rh;g.font='26px serif';g.textAlign='left';if(G.e)g.fillText(G.e,x+10,y+27);else goldCoin(x+26,y+18,13);
@@ -264,7 +278,7 @@ function frame(ts){const dt=Math.min((ts-(last||ts))/1000,0.05);last=ts;
  g.font='800 22px Poppins,Arial';g.textAlign='center';g.fillStyle='#ffd34d';g.fillText('🧟 ZOMBIE DIBASMI',W/2,333);
  ZL.forEach(([tp,nm],j)=>{const cx=40+1000/ZL.length*(j+0.5),im=I[tp+'1'];if(im&&im.width){const s=56/im.height;g.drawImage(im,cx-im.width*s/2,342,im.width*s,56)}
    g.font='900 26px Poppins,Arial';g.fillStyle='#fff';g.fillText(killT[tp],cx,428);g.font='700 14px Poppins,Arial';g.fillStyle='#cfcfe6';g.fillText(nm,cx,448)});
- panel(140,'⚔️ BANTU KESATRIA','#7fd4ff',HGIFT,800);
+ panel(16,'⚔️ BANTU KESATRIA','#7fd4ff',HGIFT,560);topBoard(590,582,474,164);
  // papan poin 12 bulan
  {const rank=[...POIN.keys()].sort((a,b)=>POIN[b]-POIN[a]);const y0=500,cw=86,x0=(W-cw*12)/2;
   g.fillStyle='rgba(8,8,26,.78)';g.beginPath();g.roundRect(x0-6,y0-30,cw*12+12,100,16);g.fill();
@@ -288,6 +302,7 @@ const GMAP={'rose':['h',0],'finger heart':['h',1],'perfume':['h',2],'confetti':[
 let liveStat='';
 function onGift(u,name,n,coins){const NM={'rose':1,'finger heart':5,'perfume':20,'confetti':100,'money gun':500,'tiktok':1,'ice cream':1,'galaxy':1000,'doughnut':30,'hand hearts':100};
  const c=coins||NM[(name||'').toLowerCase().trim()]||1,k=c>=10?2:c>=5?1:0,gn=name||(HGIFT[k].n);n=Math.max(1,Math.min(n||1,100));
+ TG[u]=(TG[u]||0)+c*n;TGflash[u]=2;
  for(let i=0;i<n;i++)setTimeout(()=>giftH(k,u,gn),i*1500)}
 function handle(ev,d){if(!d)return;const u='@'+(d.user&&d.user.uniqueId||d.uniqueId||'penonton');
  if(ev==='gift'){if(d.giftType===1&&!d.repeatEnd)return;onGift(u,d.giftName||(d.extendedGiftInfo&&d.extendedGiftInfo.name),d.repeatCount,d.diamondCount||(d.extendedGiftInfo&&d.extendedGiftInfo.diamond_count))}
