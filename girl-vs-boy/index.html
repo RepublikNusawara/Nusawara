@@ -29,7 +29,7 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v20';
+const VERSI='v21';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
@@ -96,10 +96,15 @@ function confetti(){const cs=['#ffd23f','#ff5fa2','#4fa3ff','#ffffff','#7dff9a']
 // ===== SUARA (dibuat sendiri, Web Audio) =====
 const AU={on:false,ctx:null};
 // Semua suara diputar lewat Web Audio: dibuka sekali saat tombol suara ditekan, lalu bisa bunyi kapan saja (juga di iPhone)
-const SFILES={win:'win.mp3',blup:'blup.mp3',g:'voice_girls.mp3',b:'voice_boys.mp3'};   // g/b = ElevenLabs: Girls = Aurelia, Boys = Jett
+const SFILES={music:'music.mp3',win:'win.mp3',blup:'blup.mp3',g:'voice_girls.mp3',b:'voice_boys.mp3'};   // g/b = ElevenLabs: Girls = Aurelia, Boys = Jett
 const SND={};
-function loadSounds(){for(const k in SFILES)fetch(SFILES[k]+'?'+VERSI).then(r=>r.arrayBuffer()).then(ab=>new Promise((ok,no)=>AU.ctx.decodeAudioData(ab,ok,no))).then(buf=>SND[k]=buf).catch(()=>{})}
+function loadSounds(){for(const k in SFILES)fetch(SFILES[k]+'?'+VERSI).then(r=>r.arrayBuffer()).then(ab=>new Promise((ok,no)=>AU.ctx.decodeAudioData(ab,ok,no))).then(buf=>{SND[k]=buf;if(k==='music')startMusic()}).catch(()=>{})}
 function play(k,vol=1){if(!AU.on||!AU.ctx||!SND[k])return;if(AU.ctx.state!=='running')AU.ctx.resume();const s=AU.ctx.createBufferSource(),g=AU.ctx.createGain();s.buffer=SND[k];g.gain.value=vol;s.connect(g).connect(AU.ctx.destination);s.start()}
+// musik latar: diulang terus, volume pelan, ikut tombol suara
+const MUSICVOL=.35;let musicSrc=null,musicGain=null;
+function startMusic(){if(musicSrc||!AU.on||!SND.music)return;musicGain=AU.ctx.createGain();musicGain.gain.value=MUSICVOL;
+ musicSrc=AU.ctx.createBufferSource();musicSrc.buffer=SND.music;musicSrc.loop=true;musicSrc.connect(musicGain).connect(AU.ctx.destination);musicSrc.start()}
+function stopMusic(){if(musicSrc){try{musicSrc.stop()}catch(e){}musicSrc=null}}
 let voiceBusy=0;
 function hitSnd(t){if(!AU.on)return;play('blup',.9);
  const now=performance.now();if(now<voiceBusy)return;voiceBusy=now+650;   // suara tim tidak menumpuk saat gift beruntun
@@ -107,6 +112,7 @@ function hitSnd(t){if(!AU.on)return;play('blup',.9);
 function toggleSound(){AU.on=!AU.on;
  if(AU.on){if(!AU.ctx){AU.ctx=new (window.AudioContext||window.webkitAudioContext)();loadSounds()}AU.ctx.resume();
   const s=AU.ctx.createBufferSource();s.buffer=AU.ctx.createBuffer(1,1,22050);s.connect(AU.ctx.destination);s.start()}   // buka audio iPhone
+ if(AU.on)startMusic();else stopMusic();
  document.getElementById('snd').textContent=AU.on?'🔊 Suara':'🔇 Suara'}
 function sfx(big){if(!AU.on)return;const C2=AU.ctx,t=C2.currentTime,o=C2.createOscillator(),g=C2.createGain();
  o.type=big?'sawtooth':'triangle';o.frequency.setValueAtTime(big?180:420,t);o.frequency.exponentialRampToValueAtTime(big?60:160,t+(big?.35:.15));
