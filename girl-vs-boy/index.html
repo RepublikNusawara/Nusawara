@@ -29,7 +29,7 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v28';
+const VERSI='v29';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
@@ -123,7 +123,11 @@ function toggleSound(){AU.on=!AU.on;
 function sfx(big){if(!AU.on)return;const C2=AU.ctx,t=C2.currentTime,o=C2.createOscillator(),g=C2.createGain();
  o.type=big?'sawtooth':'triangle';o.frequency.setValueAtTime(big?180:420,t);o.frequency.exponentialRampToValueAtTime(big?60:160,t+(big?.35:.15));
  g.gain.setValueAtTime(big?.35:.22,t);g.gain.exponentialRampToValueAtTime(.001,t+(big?.4:.18));o.connect(g).connect(C2.destination);o.start(t);o.stop(t+.45)}
-cv.addEventListener('click',()=>{if(LIVE)toggleSound()});
+cv.addEventListener('click',()=>{if(!LIVE)return;if(AU.ctx&&AU.ctx.state!=='running'){AU.ctx.resume();return}toggleSound()});
+// suara & musik otomatis menyala saat halaman dibuka; kalau browser menahan, langsung jalan di klik/ketukan pertama
+function autoSound(){if(AU.on)return;toggleSound()}
+autoSound();
+for(const ev of ['pointerdown','keydown','touchstart'])addEventListener(ev,()=>{if(AU.ctx&&AU.ctx.state!=='running')AU.ctx.resume()},{capture:true});
 
 // ===== LATAR (Arena Nusawara malam) =====
 const BG=document.createElement('canvas');BG.width=W;BG.height=H;
