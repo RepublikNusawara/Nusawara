@@ -22,14 +22,14 @@ body.live #wrap{height:100vh}
  <input id="cu" value="@nadya" style="grid-column:1/2">
  <button class="g" onclick="comment(cu.value,'G')">Komen G</button>
  <button class="b" onclick="comment(cu.value,'B')">Komen B</button>
- <button class="n" onclick="tes('perfume')">🧴 Gift lain</button>
+ <button class="g" onclick="tes('rosa')">💐 Super G</button><button class="b" onclick="tes('gold boxing gloves')">🥊 Super B</button>
  <button class="n" onclick="toggleSound()" id="snd">🔇 Suara</button>
  <button class="n" onclick="resetAll()">↺ Reset</button>
  <select id="ws" onchange="WS=+this.value" style="border-radius:12px;padding:8px;font-weight:700"><option value=1>Menang 1 Confetti</option><option value=2>Menang 2 Mahkota</option><option value=3>Menang 3 Kembang api</option><option value=4>Menang 4 Zoom + cap</option></select>
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v26';
+const VERSI='v27';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
@@ -38,12 +38,16 @@ const STEP=2.5;   // tiap 1 gift = 2,5% (mulai 50% : 50%, menang di 100%)
 const ADMIN=['@anty_verse','@nusawara.republik'];       // boleh ketik !reset
 // Gift tim: Rose = GIRL, TikTok = BOY. Gift lain = untuk tim pilihan penonton (komen G / B). Tiap gift = 2,5%.
 const TEAMGIFT={'rose':'g','tiktok':'b'};
+const SUPER={'rosa':'g','gold boxing gloves':'b'},SUPERX=10;   // super gift (10 koin) = 10x gift biasa = +25%
 const W=1080,H=1920,cv=document.getElementById('c'),ctx=cv.getContext('2d');
 if(LIVE)document.body.classList.add('live');
 
 // ===== GAMBAR =====
 const IMG={g:[],b:[]};let loaded=0;
 for(const t of ['g','b'])for(let i=1;i<=6;i++){const im=new Image();im.src='img/'+(t==='g'?'girl':'boy')+i+'.webp';im.onload=()=>loaded++;IMG[t].push(im)}
+const GLOVE=new Image();GLOVE.src='img/gloves.webp';
+function coin(x,y,r){const g=ctx.createRadialGradient(x-r*.3,y-r*.3,1,x,y,r);g.addColorStop(0,'#fff6b0');g.addColorStop(.6,'#ffc81e');g.addColorStop(1,'#c98a00');   // koin emas
+ ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=g;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#a86f00';ctx.stroke();ctx.beginPath();ctx.arc(x,y,r*.55,0,7);ctx.strokeStyle='#e0a200';ctx.stroke()}
 const PAN={g:new Image(),b:new Image()};PAN.g.src='img/panel_g.webp';PAN.b.src='img/panel_b.webp';
 
 // ===== STATE =====
@@ -52,7 +56,7 @@ let line=W/2,shake=0,parts=[],banners=[],flash={g:0,b:0};
 const C={g:{act:null,t:0,hit:0,x:0},b:{act:null,t:0,hit:0,x:0}};
 const team={};   // pilihan tim penonton
 
-function addPts(t,n,u,label){if(S.over)return;S.pct=Math.max(0,Math.min(100,S.pct+(t==='g'?1:-1)*STEP*n));anim(t);
+function addPts(t,n,u,label,big){if(S.over)return;S.pct=Math.max(0,Math.min(100,S.pct+(t==='g'?1:-1)*STEP*n));anim(t,big);
  banners.unshift({t,txt:u+'  '+label+'  →  '+(t==='g'?'GIRL':'BOY')+' +'+(STEP*n)+'%',life:3.2});if(banners.length>3)banners.pop();
  if(S.pct>=100)win('g');else if(S.pct<=0)win('b')}
 function anim(t,big){const o=t==='g'?'b':'g';C[t].act=1;C[t].t=0.7;C[o].hit=0.7;flash[t]=1;
@@ -60,16 +64,16 @@ function anim(t,big){const o=t==='g'?'b':'g';C[t].act=1;C[t].t=0.7;C[o].hit=0.7;
 
 const GIFTERS={};   // semua penonton yang kirim gift: jumlah gift, foto, tim
 function onGift(u,name,n,coin,pic){name=(name||'').toLowerCase().trim();n=Math.max(1,n||1);
- const t=TEAMGIFT[name]||team[u];
+ const sup=SUPER[name],t=sup||TEAMGIFT[name]||team[u];
  if(!t){banners.unshift({t:'n',txt:u+' komen G atau B dulu untuk pilih tim!',life:3});return}
- const lab=name==='rose'?'🌹 Rose':name==='tiktok'?'🎵 TikTok':'🎁 '+name;
+ const lab=sup?(sup==='g'?'💐 SUPER G':'🥊 SUPER B'):name==='rose'?'🌹 Rose':name==='tiktok'?'🎵 TikTok':'🎁 '+name;
  const G=GIFTERS[u]||(GIFTERS[u]={u,n:0,pic:null,t});G.n+=n;G.t=t;if(pic)G.pic=pic;G.last=performance.now();   // catat untuk billboard top gifter
- if(S.over)return;for(let i=0;i<Math.min(n,6);i++)setTimeout(()=>throwAva(t,u,pic,i===0?n:0,lab+' x'+n),i*450)}
+ if(S.over)return;for(let i=0;i<Math.min(n,6);i++)setTimeout(()=>throwAva(t,u,pic,i===0?n*(sup?SUPERX:1):0,lab+' x'+n,!!sup),i*450)}
 // ===== LEMPAR PROFIL PENONTON ke garis penghalang =====
 const AV={};let throws=[];
 function avatar(pic){if(!pic)return null;if(!AV[pic]){const im=new Image();im.referrerPolicy='no-referrer';im.src=pic;AV[pic]=im}return AV[pic]}
-function throwAva(t,u,pic,pts,label){if(S.over)return;const fromL=t==='g';
- throws.push({t,u,pts,label,img:avatar(pic),x0:fromL?-90:W+90,y0:880+Math.random()*120,y1:1080+Math.random()*120,t0:performance.now(),dur:750,rot:0})}
+function throwAva(t,u,pic,pts,label,big){if(S.over)return;const fromL=t==='g';
+ throws.push({t,u,pts,label,big,img:avatar(pic),x0:fromL?-90:W+90,y0:880+Math.random()*120,y1:1080+Math.random()*120,t0:performance.now(),dur:750,rot:0})}
 function drawThrows(now){throws=throws.filter(o=>{const p=Math.min(1,(now-o.t0)/o.dur),x1=line;
  const x=o.x0+(x1-o.x0)*p,y=o.y0+(o.y1-o.y0)*p-Math.sin(p*Math.PI)*260,r=58;o.rot+=(o.t==='g'?.25:-.25);
  ctx.save();ctx.translate(x,y);ctx.rotate(o.rot);ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fillStyle=o.t==='g'?'#ff4f9a':'#3d8bff';ctx.fill();
@@ -77,7 +81,7 @@ function drawThrows(now){throws=throws.filter(o=>{const p=Math.min(1,(now-o.t0)/
  if(o.img&&o.img.complete&&o.img.naturalWidth)ctx.drawImage(o.img,-r+7,-r+7,2*r-14,2*r-14);
  else{ctx.fillStyle='#fff';ctx.fillRect(-r,-r,2*r,2*r);ctx.fillStyle=o.t==='g'?'#ff4f9a':'#3d8bff';ctx.font='900 56px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText((o.u.replace('@','')[0]||'?').toUpperCase(),0,4)}
  ctx.restore();ctx.restore();
- if(p>=1){if(o.pts>0)addPts(o.t,o.pts,o.u,o.label);else anim(o.t,false);impact(o.t,y);return false}return true})}
+ if(p>=1){if(o.pts>0)addPts(o.t,o.pts,o.u,o.label,o.big);else anim(o.t,o.big);impact(o.t,y);return false}return true})}
 function impact(t,y){for(let i=0;i<22;i++){const a=Math.random()*Math.PI*2,v=6+Math.random()*9;parts.push({x:line,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.6,c:i%2?'#fff':(t==='g'?'#ff7fbf':'#7fc0ff'),r:9,s:1})}}
 function comment(u,text){const s=text.trim().toLowerCase();
  if(ADMIN.includes(u.toLowerCase())&&s==='!reset'){resetAll();return}
@@ -193,11 +197,13 @@ function drawUI(now){
  ctx.font='900 36px system-ui';ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText('GIRL '+(+S.pct.toFixed(1))+'%',bx+24,by+bh/2+2);
  ctx.textAlign='right';ctx.fillText((+(100-S.pct).toFixed(1))+'% BOY',bx+bw-24,by+bh/2+2);
  // cara main
- // daftar gift simpel (seperti contoh): ikon + nama tim
- {const px=870,py=505,pw=180,rh=46,rows=[['🎵','boys','#b8dcff'],['🌹','girls','#ffb8da']];
+ // daftar gift simpel (seperti contoh): ikon + nama tim, super = 10 koin
+ {const px=854,py=470,pw=214,rh=46,rows=[['🎵','boys','#b8dcff'],['🌹','girls','#ffb8da'],['glove','super b','#b8dcff',10],['💐','super g','#ffb8da',10]];
   ctx.save();rr(px,py,pw,rh*rows.length+8,16);ctx.fillStyle='rgba(10,6,30,.72)';ctx.fill();ctx.textBaseline='middle';
-  rows.forEach((r,i)=>{const y=py+4+rh*i+rh/2;ctx.textAlign='center';ctx.font='34px system-ui';ctx.fillText(r[0],px+36,y);
-   ctx.textAlign='left';ctx.font='800 26px system-ui';ctx.fillStyle=r[2];ctx.fillText(r[1],px+66,y)});ctx.restore()}
+  rows.forEach((r,i)=>{const y=py+4+rh*i+rh/2;ctx.textAlign='center';
+   if(r[0]==='glove'){if(GLOVE.complete&&GLOVE.naturalWidth)ctx.drawImage(GLOVE,px+16,y-19,38,38)}else{ctx.font='32px system-ui';ctx.fillText(r[0],px+35,y)}
+   ctx.textAlign='left';ctx.font=r[3]?'800 20px system-ui':'800 26px system-ui';ctx.fillStyle=r[2];ctx.fillText(r[1],px+62,y);
+   if(r[3]){const cx=px+pw-40;coin(cx,y,10);ctx.font='900 19px system-ui';ctx.fillStyle='#fff';ctx.fillText(String(r[3]),cx+15,y+1)}});ctx.restore()}
  ctx.restore();
  // billboard TOP GIFTER: daftar peringkat 1-10 (foto, nama, jumlah gift), 2 kolom
  {const bx=40,by=262,bw=1000,bh=186,top=Object.values(GIFTERS).sort((a,b)=>b.n-a.n||a.last-b.last).slice(0,10);
