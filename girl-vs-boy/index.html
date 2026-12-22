@@ -29,7 +29,7 @@ body.live #wrap{height:100vh}
  <button class="g" onclick="win('g')">Tes GIRL menang</button><button class="b" onclick="win('b')">Tes BOY menang</button>
 </div>
 <script>
-const VERSI='v24';
+const VERSI='v25';
 // ===== PENGATURAN =====
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 let WS=parseInt(QS.get('win')||'1');   // gaya animasi menang 1-4 (?win=2 dst)
@@ -138,13 +138,14 @@ function camTarget(){if(!S.over||!S.winner||!IMG.g[5].naturalWidth)return [1,W/2
  const L=S.winner==='g'?'b':'g',[fx,sw]=fallX(L),dir=S.winner==='g'?1:-1,wx=Math.max(190,Math.min(W-190,line-dir*205));
  const fa=L==='g'?fx-sw/2+sw*FALLHEAD.g:fx+sw/2-sw*FALLHEAD.b,lo=Math.min(fa,wx-200,line),hi=Math.max(fa,wx+200,line);
  if(lo>=10&&hi<=W-10)return [1,W/2];const k=Math.min(1,(W-20)/(hi-lo));return [k,(lo+hi)/2]}
+const BARB=745;   // bawah bar % (ujung atas garis)
 function lineTop(){return 50+980*(line-330)/(W-660)}   // titik garis di bar % (ikut posisi garis)
 function drawStage(){
  // lampu sorot pink kiri & biru kanan
  for(const [x,c] of [[60,'255,80,170'],[W-60,'70,150,255']]){const g=ctx.createRadialGradient(x,640,10,x,1150,760);g.addColorStop(0,'rgba('+c+',.45)');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;ctx.fillRect(-W,500,3*W,1100)}
  // lantai panggung, terbagi di garis dorong
  const top=1020,bot=1430;ctx.save();ctx.beginPath();ctx.moveTo(90,top);ctx.lineTo(W-90,top);ctx.lineTo(W,bot);ctx.lineTo(0,bot);ctx.closePath();ctx.clip();
- const yT=CAM.y+(669-CAM.y)/CAM.k,xT=lineTop();   // ujung atas ikut kamera supaya kemiringan garis tidak berubah   // ujung atas tetap menempel bar walau kamera zoom out
+ const yT=CAM.y+(BARB-CAM.y)/CAM.k,xT=lineTop();   // ujung atas ikut kamera supaya kemiringan garis tidak berubah   // ujung atas tetap menempel bar walau kamera zoom out
  const xAt=y=>line+(xT-line)*(bot-y)/(bot-yT);ctx.fillStyle='#3d8bff';ctx.fillRect(0,top,W,bot-top);
  ctx.fillStyle='#ff4f9a';ctx.beginPath();ctx.moveTo(0,top);ctx.lineTo(xAt(top),top);ctx.lineTo(line,bot);ctx.lineTo(0,bot);ctx.fill();
  const sh=ctx.createLinearGradient(0,top,0,bot);sh.addColorStop(0,'rgba(0,0,0,.35)');sh.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=sh;ctx.fillRect(0,top,W,bot-top);
@@ -181,42 +182,38 @@ function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
 function drawUI(now){
  // papan skor: panel GIRL & BOY, angka = jumlah menang
  ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
- const PW=500;[['g',25,PAN.g,0.722],['b',555,PAN.b,0.664]].forEach(([t,x,im,cx])=>{if(!im.complete||!im.naturalWidth)return;const ph=PW*im.naturalHeight/im.naturalWidth,y=280;
+ const PW=420;[['g',20,PAN.g,0.722],['b',460,PAN.b,0.664]].forEach(([t,x,im,cx])=>{if(!im.complete||!im.naturalWidth)return;const ph=PW*im.naturalHeight/im.naturalWidth,y=428;
   const pop=flash[t]>0&&S.over&&S.winner===t?1.08:1;ctx.save();ctx.translate(x+PW/2,y+ph/2);ctx.scale(pop,pop);ctx.drawImage(im,-PW/2,-ph/2,PW,ph);ctx.restore();
-  ctx.font='900 92px system-ui';ctx.lineWidth=10;ctx.strokeStyle=t==='g'?'#e0287a':'#1f63d6';const n=String(t==='g'?S.menangG:S.menangB),nx=x+PW*cx,ny=y+ph*0.655;
+  ctx.font='900 78px system-ui';ctx.lineWidth=9;ctx.strokeStyle=t==='g'?'#e0287a':'#1f63d6';const n=String(t==='g'?S.menangG:S.menangB),nx=x+PW*cx,ny=y+ph*0.655;
   ctx.strokeText(n,nx,ny);ctx.fillStyle='#fff';ctx.fillText(n,nx,ny)});
  // bar persen (mulai 50% : 50%)
- const bx=50,bw=980,by=615,bh=54,sh=S.pct/100;
+ const bx=50,bw=980,by=695,bh=50,sh=S.pct/100;
  rr(bx,by,bw,bh,27);ctx.fillStyle='#3d8bff';ctx.fill();ctx.save();rr(bx,by,bw,bh,27);ctx.clip();ctx.fillStyle='#ff4f9a';ctx.fillRect(bx,by,bw*sh,bh);
  ctx.fillStyle='#fff';ctx.fillRect(bx+bw*sh-3,by,6,bh);ctx.restore();ctx.lineWidth=4;ctx.strokeStyle='#ffffffcc';rr(bx,by,bw,bh,27);ctx.stroke();
  ctx.font='900 36px system-ui';ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText('GIRL '+(+S.pct.toFixed(1))+'%',bx+24,by+bh/2+2);
  ctx.textAlign='right';ctx.fillText((+(100-S.pct).toFixed(1))+'% BOY',bx+bw-24,by+bh/2+2);
  // cara main
  // daftar gift simpel (seperti contoh): ikon + nama tim
- {const px=840,py=684,pw=210,rh=46,rows=[['🎵','boys','#b8dcff'],['🌹','girls','#ffb8da']];
+ {const px=890,py=478,pw=170,rh=46,rows=[['🎵','boys','#b8dcff'],['🌹','girls','#ffb8da']];
   ctx.save();rr(px,py,pw,rh*rows.length+8,16);ctx.fillStyle='rgba(10,6,30,.72)';ctx.fill();ctx.textBaseline='middle';
   rows.forEach((r,i)=>{const y=py+4+rh*i+rh/2;ctx.textAlign='center';ctx.font='34px system-ui';ctx.fillText(r[0],px+36,y);
-   ctx.textAlign='left';ctx.font='800 28px system-ui';ctx.fillStyle=r[2];ctx.fillText(r[1],px+70,y)});ctx.restore()}
+   ctx.textAlign='left';ctx.font='800 26px system-ui';ctx.fillStyle=r[2];ctx.fillText(r[1],px+66,y)});ctx.restore()}
  ctx.restore();
  // billboard TOP GIFTER (5 teratas: foto, nama, jumlah gift)
- {const bx=40,by=1470,bw=1000,bh=200,top=Object.values(GIFTERS).sort((a,b)=>b.n-a.n||a.last-b.last).slice(0,5);
+ {const bx=40,by=268,bw=1000,bh=150,top=Object.values(GIFTERS).sort((a,b)=>b.n-a.n||a.last-b.last).slice(0,5);
   ctx.save();rr(bx,by,bw,bh,22);ctx.fillStyle='rgba(12,8,34,.9)';ctx.fill();ctx.lineWidth=6;ctx.strokeStyle='#ffd23f';ctx.stroke();
   for(let i=0;i<28;i++){const on=(Math.floor(now/250)+i)%2;ctx.fillStyle=on?'#fff3b0':'#a8841c';const p=i/28;
    ctx.beginPath();ctx.arc(bx+20+p*(bw-40),by+8,4,0,7);ctx.fill();ctx.beginPath();ctx.arc(bx+20+p*(bw-40),by+bh-8,4,0,7);ctx.fill()}   // lampu billboard
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 30px system-ui';ctx.fillStyle='#ffd23f';ctx.fillText('🏆 TOP GIFTER',540,by+34);
-  if(!top.length){ctx.font='700 26px system-ui';ctx.fillStyle='#cfc8ff';ctx.fillText('Kirim gift untuk tampil di sini!',540,by+115)}
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 26px system-ui';ctx.fillStyle='#ffd23f';ctx.fillText('🏆 TOP GIFTER',540,by+26);
+  if(!top.length){ctx.font='700 26px system-ui';ctx.fillStyle='#cfc8ff';ctx.fillText('Kirim gift untuk tampil di sini!',540,by+90)}
   const sw=bw/5,medal=['🥇','🥈','🥉','4','5'];
-  top.forEach((g,i)=>{const cx=bx+sw*i+sw/2,cy=by+98,r=36,col=g.t==='g'?'#ff4f9a':'#3d8bff',im=avatar(g.pic);
+  top.forEach((g,i)=>{const cx=bx+sw*i+sw/2,cy=by+70,r=27,col=g.t==='g'?'#ff4f9a':'#3d8bff',im=avatar(g.pic);
    ctx.beginPath();ctx.arc(cx,cy,r+5,0,7);ctx.fillStyle=col;ctx.fill();ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.clip();
-   if(im&&im.complete&&im.naturalWidth)ctx.drawImage(im,cx-r,cy-r,2*r,2*r);else{ctx.fillStyle='#fff';ctx.fillRect(cx-r,cy-r,2*r,2*r);ctx.fillStyle=col;ctx.font='900 40px system-ui';ctx.fillText((g.u.replace('@','')[0]||'?').toUpperCase(),cx,cy+2)}
-   ctx.restore();ctx.font=i<3?'30px system-ui':'800 22px system-ui';ctx.fillStyle='#fff';ctx.fillText(medal[i],cx-r-4,cy-r+4);
-   let nm=g.u.replace('@','');ctx.font='800 22px system-ui';while(ctx.measureText(nm).width>sw-16&&nm.length>3)nm=nm.slice(0,-2)+'…';
-   ctx.fillStyle='#fff';ctx.fillText(nm,cx,cy+56);ctx.font='900 22px system-ui';ctx.fillStyle=g.t==='g'?'#ffb8da':'#b8dcff';ctx.fillText(g.n+' gift',cx,cy+82)});
+   if(im&&im.complete&&im.naturalWidth)ctx.drawImage(im,cx-r,cy-r,2*r,2*r);else{ctx.fillStyle='#fff';ctx.fillRect(cx-r,cy-r,2*r,2*r);ctx.fillStyle=col;ctx.font='900 30px system-ui';ctx.fillText((g.u.replace('@','')[0]||'?').toUpperCase(),cx,cy+2)}
+   ctx.restore();ctx.font=i<3?'24px system-ui':'800 18px system-ui';ctx.fillStyle='#fff';ctx.fillText(medal[i],cx-r-4,cy-r+4);
+   let nm=g.u.replace('@','');ctx.font='800 19px system-ui';while(ctx.measureText(nm).width>sw-16&&nm.length>3)nm=nm.slice(0,-2)+'…';
+   ctx.fillStyle='#fff';ctx.fillText(nm,cx,cy+44);ctx.font='900 18px system-ui';ctx.fillStyle=g.t==='g'?'#ffb8da':'#b8dcff';ctx.fillText(g.n+' gift',cx,cy+64)});
   ctx.restore()}
- // notifikasi gift
- if(!S.over)banners.forEach((b,i)=>{ctx.save();ctx.globalAlpha=Math.min(1,b.life*2);ctx.font='800 32px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
-  const w=Math.min(1000,ctx.measureText(b.txt).width+60);rr(540-w/2,1690+i*58,w,50,25);ctx.fillStyle=b.t==='g'?'#ff4f9acc':b.t==='b'?'#3d8bffcc':'#5a5a8acc';ctx.fill();
-  ctx.fillStyle='#fff';ctx.fillText(b.txt,540,1716+i*58);ctx.restore()});
  if(!LIVE){ctx.font='600 24px system-ui';ctx.fillStyle='#ffffff88';ctx.textAlign='right';ctx.fillText(VERSI+(liveStat?'  '+liveStat:''),1050,1890)}
  else if(liveStat&&!liveStat.startsWith('●')){ctx.font='600 24px system-ui';ctx.fillStyle='#ffffff88';ctx.textAlign='right';ctx.fillText(liveStat,1050,1890)}}
 
