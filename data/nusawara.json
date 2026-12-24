@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T06:20:30+11:00",
+  "updatedAt": "2026-12-25T06:19:35+11:00",
   "penduduk": 853,
   "warga": {
     "._yeeyy": {
@@ -2095,6 +2095,13 @@
       "houseId": null,
       "follow": null
     },
+    "forrtarrzz": {
+      "username": "forrtarrzz",
+      "niwn": "NUS-000855",
+      "terdaftar": "24 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
     "fraprba": {
       "username": "fraprba",
       "niwn": "NUS-000668",
@@ -2991,6 +2998,13 @@
       "houseId": null,
       "follow": null
     },
+    "khaizuranraka": {
+      "username": "khaizuranraka",
+      "niwn": "NUS-000854",
+      "terdaftar": "23 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
     "khanza": {
       "username": "khanza",
       "niwn": "NUS-000011",
@@ -3617,13 +3631,6 @@
     "muhamadilham.syukur": {
       "username": "muhamadilham.syukur",
       "niwn": "NUS-000730",
-      "terdaftar": "9 Des 2026",
-      "houseId": null,
-      "follow": null
-    },
-    "muhamadilhamsyukur": {
-      "username": "muhamadilhamsyukur",
-      "niwn": "NUS-000749",
       "terdaftar": "9 Des 2026",
       "houseId": null,
       "follow": null
@@ -5560,13 +5567,6 @@
       "houseId": null,
       "follow": null
     },
-    "warga_c6500b9b": {
-      "username": "warga_c6500b9b",
-      "niwn": "NUS-000274",
-      "terdaftar": "16 Nov 2026",
-      "houseId": null,
-      "follow": null
-    },
     "warga_c69f5c82": {
       "username": "warga_c69f5c82",
       "niwn": "NUS-000148",
@@ -5989,19 +5989,19 @@
     }
   },
   "billboards": {
-    "bhr-mawar-001": {
-      "kind": "text",
-      "title": "AdamJohnAaro",
-      "sub": "The Phantom Thieves of Hearts",
-      "bg": "#1f3a5f",
-      "fg": "#ff0000"
-    },
     "backdrop": {
       "kind": "text",
       "title": "Republik Nusawara",
       "sub": "",
       "bg": "#1f3a5f",
       "fg": "#ffffff"
+    },
+    "bhr-mawar-001": {
+      "kind": "text",
+      "title": "AdamJohnAaro",
+      "sub": "The Phantom Thieves of Hearts",
+      "bg": "#1f3a5f",
+      "fg": "#ff0000"
     }
   },
   "rumah": {
@@ -6028,235 +6028,235 @@
   },
   "undian": [
     {
-      "no": 1,
-      "tanggal": "14 Nov 2026",
-      "houseId": "BHR-MAWAR-001",
       "alamat": "Jalan Mawar No. 1, Distrik Bahari",
+      "at": 1794610304057,
+      "houseId": "BHR-MAWAR-001",
+      "no": 1,
       "peserta": [
         {
-          "username": "remetemeh",
-          "niwn": "NUS-000002"
+          "niwn": "NUS-000002",
+          "username": "remetemeh"
         },
         {
-          "username": "liam",
-          "niwn": "NUS-000003"
+          "niwn": "NUS-000003",
+          "username": "liam"
         },
         {
-          "username": "harviansyahs",
-          "niwn": "NUS-000004"
+          "niwn": "NUS-000004",
+          "username": "harviansyahs"
         },
         {
-          "username": "yamaalghazali",
-          "niwn": "NUS-000005"
+          "niwn": "NUS-000005",
+          "username": "yamaalghazali"
         },
         {
-          "username": "SabriGeboy",
-          "niwn": "NUS-000009"
+          "niwn": "NUS-000009",
+          "username": "SabriGeboy"
         },
         {
-          "username": "kamugppsab",
-          "niwn": "NUS-000010"
+          "niwn": "NUS-000010",
+          "username": "kamugppsab"
         },
         {
-          "username": "Khanza",
-          "niwn": "NUS-000011"
+          "niwn": "NUS-000011",
+          "username": "Khanza"
         },
         {
-          "username": "msyaquilaazzahra",
-          "niwn": "NUS-000012"
+          "niwn": "NUS-000012",
+          "username": "msyaquilaazzahra"
         },
         {
-          "username": "malikha",
-          "niwn": "NUS-000013"
+          "niwn": "NUS-000013",
+          "username": "malikha"
         },
         {
-          "username": "rerey",
-          "niwn": "NUS-000014"
+          "niwn": "NUS-000014",
+          "username": "rerey"
         },
         {
-          "username": "izaa",
-          "niwn": "NUS-000015"
+          "niwn": "NUS-000015",
+          "username": "izaa"
         },
         {
-          "username": "Frii.hart",
-          "niwn": "NUS-000016"
+          "niwn": "NUS-000016",
+          "username": "Frii.hart"
         },
         {
-          "username": "hakimdunia",
-          "niwn": "NUS-000017"
+          "niwn": "NUS-000017",
+          "username": "hakimdunia"
         },
         {
-          "username": "rainman",
-          "niwn": "NUS-000018"
+          "niwn": "NUS-000018",
+          "username": "rainman"
         },
         {
-          "username": "erlanggamakanserangga",
-          "niwn": "NUS-000019"
+          "niwn": "NUS-000019",
+          "username": "erlanggamakanserangga"
         },
         {
-          "username": "mar.vinn2299",
-          "niwn": "NUS-000020"
+          "niwn": "NUS-000020",
+          "username": "mar.vinn2299"
         },
         {
-          "username": "_12k1la",
-          "niwn": "NUS-000021"
+          "niwn": "NUS-000021",
+          "username": "_12k1la"
         },
         {
-          "username": "29_Rezky",
-          "niwn": "NUS-000022"
+          "niwn": "NUS-000022",
+          "username": "29_Rezky"
         },
         {
-          "username": "adityaaaaa_prtm",
-          "niwn": "NUS-000023"
+          "niwn": "NUS-000023",
+          "username": "adityaaaaa_prtm"
         },
         {
-          "username": "el_ysiaaaa",
-          "niwn": "NUS-000024"
+          "niwn": "NUS-000024",
+          "username": "el_ysiaaaa"
         },
         {
-          "username": "_ayaaeriee",
-          "niwn": "NUS-000025"
+          "niwn": "NUS-000025",
+          "username": "_ayaaeriee"
         },
         {
-          "username": "kalilaaa_12",
-          "niwn": "NUS-000026"
+          "niwn": "NUS-000026",
+          "username": "kalilaaa_12"
         },
         {
-          "username": "nailaaacuteeecantikkkkkkk",
-          "niwn": "NUS-000027"
+          "niwn": "NUS-000027",
+          "username": "nailaaacuteeecantikkkkkkk"
         },
         {
-          "username": "liaaaa",
-          "niwn": "NUS-000028"
+          "niwn": "NUS-000028",
+          "username": "liaaaa"
         },
         {
-          "username": "starr_light",
-          "niwn": "NUS-000029"
+          "niwn": "NUS-000029",
+          "username": "starr_light"
         },
         {
-          "username": "_onyotgeboy",
-          "niwn": "NUS-000030"
+          "niwn": "NUS-000030",
+          "username": "_onyotgeboy"
         },
         {
-          "username": "ardhiaadia",
-          "niwn": "NUS-000031"
+          "niwn": "NUS-000031",
+          "username": "ardhiaadia"
         },
         {
-          "username": "zuhana",
-          "niwn": "NUS-000032"
+          "niwn": "NUS-000032",
+          "username": "zuhana"
         },
         {
-          "username": "mingz_019",
-          "niwn": "NUS-000033"
+          "niwn": "NUS-000033",
+          "username": "mingz_019"
         },
         {
-          "username": "ilham",
-          "niwn": "NUS-000034"
+          "niwn": "NUS-000034",
+          "username": "ilham"
         },
         {
-          "username": "rinynatyansya",
-          "niwn": "NUS-000035"
+          "niwn": "NUS-000035",
+          "username": "rinynatyansya"
         },
         {
-          "username": "__v4nnnnn__",
-          "niwn": "NUS-000036"
+          "niwn": "NUS-000036",
+          "username": "__v4nnnnn__"
         },
         {
-          "username": "rapaaa_105",
-          "niwn": "NUS-000037"
+          "niwn": "NUS-000037",
+          "username": "rapaaa_105"
         },
         {
-          "username": "Farhan",
-          "niwn": "NUS-000038"
+          "niwn": "NUS-000038",
+          "username": "Farhan"
         },
         {
-          "username": "dapincupuu",
-          "niwn": "NUS-000039"
+          "niwn": "NUS-000039",
+          "username": "dapincupuu"
         },
         {
-          "username": "Itsme.violaw",
-          "niwn": "NUS-000040"
+          "niwn": "NUS-000040",
+          "username": "Itsme.violaw"
         },
         {
-          "username": "Adrel",
-          "niwn": "NUS-000041"
+          "niwn": "NUS-000041",
+          "username": "Adrel"
         },
         {
-          "username": "Roro",
-          "niwn": "NUS-000042"
+          "niwn": "NUS-000042",
+          "username": "Roro"
         },
         {
-          "username": "gwen",
-          "niwn": "NUS-000043"
+          "niwn": "NUS-000043",
+          "username": "gwen"
         },
         {
-          "username": "rangga",
-          "niwn": "NUS-000044"
+          "niwn": "NUS-000044",
+          "username": "rangga"
         },
         {
-          "username": "kayla",
-          "niwn": "NUS-000045"
+          "niwn": "NUS-000045",
+          "username": "kayla"
         },
         {
-          "username": "yunyun_016",
-          "niwn": "NUS-000046"
+          "niwn": "NUS-000046",
+          "username": "yunyun_016"
         },
         {
-          "username": "SERAPHINE224",
-          "niwn": "NUS-000047"
+          "niwn": "NUS-000047",
+          "username": "SERAPHINE224"
         },
         {
-          "username": "sheinaputriii",
-          "niwn": "NUS-000048"
+          "niwn": "NUS-000048",
+          "username": "sheinaputriii"
         },
         {
-          "username": "caca",
-          "niwn": "NUS-000049"
+          "niwn": "NUS-000049",
+          "username": "caca"
         },
         {
-          "username": "aadamaalto",
-          "niwn": "NUS-000050"
+          "niwn": "NUS-000050",
+          "username": "aadamaalto"
         },
         {
-          "username": "Martin",
-          "niwn": "NUS-000051"
+          "niwn": "NUS-000051",
+          "username": "Martin"
         },
         {
-          "username": "aatlorenza",
-          "niwn": "NUS-000052"
+          "niwn": "NUS-000052",
+          "username": "aatlorenza"
         },
         {
-          "username": "Ehan",
-          "niwn": "NUS-000053"
+          "niwn": "NUS-000053",
+          "username": "Ehan"
         },
         {
-          "username": "rhnmlnibrhm_",
-          "niwn": "NUS-000054"
+          "niwn": "NUS-000054",
+          "username": "rhnmlnibrhm_"
         },
         {
-          "username": "Vioo",
-          "niwn": "NUS-000055"
+          "niwn": "NUS-000055",
+          "username": "Vioo"
         },
         {
-          "username": "Poengky_poer",
-          "niwn": "NUS-000056"
+          "niwn": "NUS-000056",
+          "username": "Poengky_poer"
         }
       ],
+      "tanggal": "14 Nov 2026",
       "winner": {
-        "username": "aadamaalto",
-        "niwn": "NUS-000050"
+        "niwn": "NUS-000050",
+        "username": "aadamaalto"
       }
     },
     {
-      "no": 2,
-      "at": 1794699321188,
-      "tanggal": "15 Nov 2026",
-      "houseId": "BKT-MAWAR-002",
       "alamat": "Jalan Mawar No. 2, Distrik Bukit",
+      "at": 1794699321188,
+      "houseId": "BKT-MAWAR-002",
+      "no": 2,
       "peserta": [
         {
           "niwn": "NUS-000001",
-          "username": "Admin"
+          "username": "Julianto_Jul"
         },
         {
           "niwn": "NUS-000002",
@@ -6935,6 +6935,7 @@
           "username": "kkx"
         }
       ],
+      "tanggal": "15 Nov 2026",
       "winner": {
         "niwn": "NUS-000137",
         "username": "iruzz"
@@ -7231,6 +7232,7 @@
     "fiqihhh_69": "f91f65250dfca9cc2305fd04a0b7fef25916b1fc5b792de12ab9c23cd47e5bf5",
     "fitraramadhaniittagmail.com": "4491a69ba3edc8664be7a025b5e701eb5b283949470ff9d75b8c4f2f8fbdaea4",
     "fizz": "d4269658a5bc7fecc7d6d6034aeee5d33a6f115bf13020d241f2dc97177cb22d",
+    "forrtarrzz": "1ce5f76ad9dcbc0403f1a4ac8e2a63229addae443959011382b5630391d8320c",
     "fraprba": "587fdf53fd8a7c53d402546f0acd7e1ecd3e3c4324397ad514b20934c8de2d05",
     "frii.hart": "5eaf4763cdb940054ee74832a4db2f73978c9a8c83eb9f4334491de43cc701a1",
     "frl36firli": "3aa60beca22b9f25a43794c41b871dc9d2c040783415278a749d902d063335d8",
@@ -7353,6 +7355,7 @@
     "keziaa_0895": "fc50bbb76ccd81f49ad273fe54e1c77f637e5fede660303cc35ed895ccc221da",
     "khairin_niswa_nasution": "6ce85d3567cd5a91beb8325b037d3bff2fd03f6cee454b6077094191482838af",
     "khairinniswanasution": "c23528a1441efda2c1e020c4204b9999925947b491f1475926e5e3c95d5bf441",
+    "khaizuranraka": "7669c30ef3392bf50c12045e4a271f41ad2e7fe7cc633ba221b9c84f50b82004",
     "khanza": "9e4be24374c276a92db439a35147a6457c7c95d66b43b77b7e094e5e3ebe7d89",
     "kifli_lakadjo": "5b00754436a1980fd3fed056d3601fa198a4bb465f2599ebb947b151dabfb428",
     "kikomiracle9": "677c9b06f25bc0e92bd66b107328e0af55684a613f091af8103debfe3621baf0",
