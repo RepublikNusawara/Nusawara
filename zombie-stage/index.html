@@ -25,15 +25,15 @@ const ZORD=Object.keys(ZT);
 // ---------- STAGES ----------
 const G=(t,v,hp)=>({t,v,hp:hp||0,max:hp||0});
 const STAGES=[
- {n:'PADANG RUMPUT',tot:300,ov:null,pt:'leaf',gates:[G('x',2,40),G('+',5,20),G('0'),G('0')]},
- {n:'HUTAN GELAP',tot:600,ov:['#1d5a2a',.38],pt:'leaf',gates:[G('x',2,70),G('+',5,40),G('-',5),G('0')]},
- {n:'GURUN TANDUS',tot:1000,ov:['#e8a040',.30],pt:'dust',gates:[G('x',3,120),G('+',10,60),G('0'),G('-',5)]},
- {n:'RAWA BERACUN',tot:1500,ov:['#3d5a1a',.42],pt:'bubble',gates:[G('x',3,180),G('+',10,90),G('/',2),G('-',5)]},
- {n:'PEGUNUNGAN SALJU',tot:2200,ov:['#9cc8ff',.30],pt:'snow',gates:[G('x',3,260),G('+',15,130),G('-',10),G('/',2)]},
- {n:'KOTA RERUNTUHAN',tot:3000,ov:['#55565c',.50],pt:'ash',gates:[G('x',5,380),G('+',15,180),G('/',2),G('-',10)]},
- {n:'GUNUNG BERAPI',tot:4000,ov:['#8a1a0a',.45],pt:'ember',gates:[G('x',5,520),G('+',20,250),G('-',20),G('/',2)]},
- {n:'ISTANA KEGELAPAN',tot:5500,ov:['#2a1650',.55],pt:'spark',gates:[G('x',5,720),G('+',20,350),G('/',2),G('-',20)]},
- {n:'TAKHTA EMPEROR',tot:8000,ov:['#3a0a5a',.60],pt:'void',gates:[G('x',10,1000),G('+',30,500),G('/',2),G('/',2)]}];
+ {n:'PADANG RUMPUT',tot:300,ov:null,pt:'leaf',gates:[G('+',5,40),G('+',3,20),G('0'),G('0')]},
+ {n:'HUTAN GELAP',tot:700,ov:['#1d5a2a',.38],pt:'leaf',gates:[G('x',2,70),G('+',5,40),G('-',5),G('0')]},
+ {n:'GURUN TANDUS',tot:1300,ov:['#e8a040',.30],pt:'dust',gates:[G('x',3,120),G('+',10,60),G('0'),G('-',5)]},
+ {n:'RAWA BERACUN',tot:1800,ov:['#3d5a1a',.42],pt:'bubble',gates:[G('x',3,180),G('+',10,90),G('/',2),G('-',5)]},
+ {n:'PEGUNUNGAN SALJU',tot:2600,ov:['#9cc8ff',.30],pt:'snow',gates:[G('x',3,260),G('+',15,130),G('-',10),G('/',2)]},
+ {n:'KOTA RERUNTUHAN',tot:4000,ov:['#55565c',.50],pt:'ash',gates:[G('x',5,380),G('+',15,180),G('/',2),G('-',10)]},
+ {n:'GUNUNG BERAPI',tot:5000,ov:['#8a1a0a',.45],pt:'ember',gates:[G('x',5,520),G('+',20,250),G('-',20),G('/',2)]},
+ {n:'ISTANA KEGELAPAN',tot:6500,ov:['#2a1650',.55],pt:'spark',gates:[G('x',5,720),G('+',20,350),G('/',2),G('-',20)]},
+ {n:'TAKHTA EMPEROR',tot:10000,ov:['#3a0a5a',.60],pt:'void',gates:[G('x',10,1000),G('+',30,500),G('/',2),G('/',2)]}];
 // gate rects: top, mid, left, right  (x0,x1,y0,y1)
 const GR=[[379,714,725,822],[415,671,918,1010],[126,333,1042,1136],[767,962,1042,1136]];
 // ---------- ASSETS ----------
