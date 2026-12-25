@@ -25,7 +25,7 @@ const ZORD=Object.keys(ZT);
 // ---------- STAGES ----------
 const G=(t,v,hp)=>({t,v,hp:hp||0,max:hp||0});
 const STAGES=[
- {ar:'a1',n:'PADANG RUMPUT',tot:300,ov:null,pt:'leaf',gates:[G('+',5,40),G('+',3,20),G('0'),G('0')]},
+ {ar:'a1',n:'PADANG RUMPUT',tot:300,ov:null,pt:'leaf',gates:[G('0'),G('+',5,30),G('0'),G('0')]},
  {n:'HUTAN GELAP',tot:700,ov:['#1d5a2a',.38],pt:'leaf',gates:[G('x',2,70),G('+',5,40),G('-',5),G('0')]},
  {n:'GURUN TANDUS',tot:1300,ov:['#e8a040',.30],pt:'dust',gates:[G('x',3,120),G('+',10,60),G('0'),G('-',5)]},
  {n:'RAWA BERACUN',tot:1800,ov:['#3d5a1a',.42],pt:'bubble',gates:[G('x',3,180),G('+',10,90),G('/',2),G('-',5)]},
