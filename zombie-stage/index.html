@@ -25,15 +25,15 @@ const ZORD=Object.keys(ZT);
 // ---------- STAGES ----------
 const G=(t,v,hp)=>({t,v,hp:hp||0,max:hp||0});
 const STAGES=[
- {n:'PADANG RUMPUT',tot:300, ov:null,               pt:'leaf', gates:[G('x',2,40),G('+',10,25),G('x',2,30),G('+',5,15)]},
- {n:'HUTAN GELAP',  tot:600, ov:['#1d5a2a',.38],    pt:'leaf', gates:[G('x',3,70),G('x',2,45),G('-',5),G('+',10,30)]},
- {n:'GURUN TANDUS', tot:1000,ov:['#e8a040',.30],    pt:'dust', gates:[G('x',3,110),G('+',20,60),G('x',2,60),G('-',5)]},
- {n:'RAWA BERACUN', tot:1500,ov:['#3d5a1a',.42],    pt:'bubble',gates:[G('x',5,170),G('x',2,90),G('/',2),G('+',20,70)]},
- {n:'PEGUNUNGAN SALJU',tot:2200,ov:['#9cc8ff',.30], pt:'snow', gates:[G('x',5,250),G('+',30,130),G('x',3,120),G('-',10)]},
- {n:'KOTA RERUNTUHAN',tot:3000,ov:['#55565c',.50],  pt:'ash',  gates:[G('x',5,350),G('x',3,180),G('-',10),G('/',2)]},
- {n:'GUNUNG BERAPI',tot:4000,ov:['#8a1a0a',.45],    pt:'ember',gates:[G('x',10,500),G('+',50,250),G('/',2),G('x',3,220)]},
- {n:'ISTANA KEGELAPAN',tot:5500,ov:['#2a1650',.55], pt:'spark',gates:[G('x',10,700),G('x',3,350),G('-',20),G('+',50,300)]},
- {n:'TAKHTA EMPEROR',tot:8000,ov:['#3a0a5a',.60],   pt:'void', gates:[G('x',10,1000),G('+',99,500),G('/',2),G('x',5,450)]}];
+ {n:'PADANG RUMPUT',tot:300,ov:null,pt:'leaf',gates:[G('x',2,40),G('+',5,20),G('0'),G('0')]},
+ {n:'HUTAN GELAP',tot:600,ov:['#1d5a2a',.38],pt:'leaf',gates:[G('x',2,70),G('+',5,40),G('-',5),G('0')]},
+ {n:'GURUN TANDUS',tot:1000,ov:['#e8a040',.30],pt:'dust',gates:[G('x',3,120),G('+',10,60),G('0'),G('-',5)]},
+ {n:'RAWA BERACUN',tot:1500,ov:['#3d5a1a',.42],pt:'bubble',gates:[G('x',3,180),G('+',10,90),G('/',2),G('-',5)]},
+ {n:'PEGUNUNGAN SALJU',tot:2200,ov:['#9cc8ff',.30],pt:'snow',gates:[G('x',3,260),G('+',15,130),G('-',10),G('/',2)]},
+ {n:'KOTA RERUNTUHAN',tot:3000,ov:['#55565c',.50],pt:'ash',gates:[G('x',5,380),G('+',15,180),G('/',2),G('-',10)]},
+ {n:'GUNUNG BERAPI',tot:4000,ov:['#8a1a0a',.45],pt:'ember',gates:[G('x',5,520),G('+',20,250),G('-',20),G('/',2)]},
+ {n:'ISTANA KEGELAPAN',tot:5500,ov:['#2a1650',.55],pt:'spark',gates:[G('x',5,720),G('+',20,350),G('/',2),G('-',20)]},
+ {n:'TAKHTA EMPEROR',tot:8000,ov:['#3a0a5a',.60],pt:'void',gates:[G('x',10,1000),G('+',30,500),G('/',2),G('/',2)]}];
 // gate rects: top, mid, left, right  (x0,x1,y0,y1)
 const GR=[[379,714,725,822],[415,671,918,1010],[126,333,1042,1136],[767,962,1042,1136]];
 // ---------- ASSETS ----------
@@ -71,10 +71,10 @@ function openList(){const a=[];for(let i=0;i<unlocked&&i<12;i++)a.push(i);return
 // ---------- KNIGHT FORMATION ----------
 let swayT=0;
 function kpos(i){const n=Math.min(unlocked,12),row=i<6?0:1,inRow=row?n-6:Math.min(6,n),c=row?i-6:i;const span=Math.min(inRow,6)*96;
- const cx=540+Math.sin(swayT*2*Math.PI/9)*Math.max(60,330-span/2);return{x:cx+(c-(inRow-1)/2)*96,y:1560-row*78}}
+ const cx=540+Math.sin(swayT*2*Math.PI/16)*Math.max(40,(860-span)/2);return{x:cx+(c-(inRow-1)/2)*96,y:1560-row*78}}
 // ---------- SHOTS ----------
 function fire(i,opt={}){const p=kpos(i);const k=knights[i];k.shootT=.22;
- S.push({m:i,x:p.x+(Math.random()-.5)*10,y:p.y-150,vy:opt.gift?-900:-760,d:opt.d||2,gift:!!opt.gift,name:opt.name||null,passed:0,tx:null,life:4});if(!opt.gift)SFX.pew()}
+ S.push({m:i,off:60+Math.random()*80,x:p.x+(Math.random()-.5)*10,y:p.y-150,vy:opt.gift?-900:-760,d:opt.d||2,gift:!!opt.gift,name:opt.name||null,passed:0,tx:null,life:4});if(!opt.gift)SFX.pew()}
 function applyGate(s,gi){const q=GATES[gi];s.passed|=1<<gi;
  if(q.t==='x'){const nd=s.d*q.v,cp=s.gift?1:Math.min(q.v,4);s.d=nd/cp;for(let k=1;k<cp;k++)S.push({...s,x:s.x+(k%2?1:-1)*Math.ceil(k/2)*26,y:s.y+Math.random()*20})}
  else if(q.t==='+'){const nd=s.d+q.v;const cp=s.gift?1:Math.min(1+Math.ceil(q.v/25),4);s.d=nd/cp;for(let k=1;k<cp;k++)S.push({...s,x:s.x+(k%2?1:-1)*Math.ceil(k/2)*26})}
@@ -126,10 +126,10 @@ function update(dt){swayT+=dt;rapid=Math.max(0,rapid-dt);shake=Math.max(0,shake-
  // shots
  for(const s of S){if(s.dead)continue;s.life-=dt;if(s.life<=0){s.dead=1;continue}const py=s.y;s.y+=s.vy*dt;
   // steer side lanes toward top gate
-  if(s.y<1040&&s.y>760){if(s.x<400)s.x+=Math.min(400-s.x,500*dt);if(s.x>690)s.x-=Math.min(s.x-690,500*dt)}
+  if(s.y<1045&&s.y>780){if(s.lane==null)s.lane=s.x<380?-1:s.x>720?1:0;if(s.lane){const tx=540+s.lane*(s.off||0);const k=Math.min(1,(1045-s.y)/180);s.x+=(tx-s.x)*Math.min(1,dt*3.2*k+dt)}}
   for(let gi=0;gi<4;gi++){if(s.passed&(1<<gi))continue;const r=GATES[gi].r;if(s.x>=r[0]&&s.x<=r[1]&&py>=r[2]&&s.y<=r[3]){const q=GATES[gi];
     if(q.max>0&&q.hp>0){q.hp=Math.max(0,q.hp-(s.gift?6:1));q.flash=.12;if(q.hp===0){SFX.gate();showBanner('GERBANG '+gl(q)+' TERBUKA!','#7fe8ff',1.8)}s.passed|=1<<gi;if(!s.gift){s.dead=1;PT.push({x:s.x,y:r[3],t:'',e:.6,spark:1})}}
-    else applyGate(s,gi);if(s.dead)break}}
+    else if(q.t!=='0')applyGate(s,gi);if(s.dead)break}}
   if(s.dead)continue;
   if(s.gift){const hitZ=Z.find(z=>!z.dead&&Math.abs(z.x-s.x)<ZT[z.t].h*.45&&Math.abs(z.y-ZT[z.t].h*.4-s.y)<ZT[z.t].h*.5);if(hitZ||s.y<160){explode(s);s.dead=1}}
   else{for(const z of Z){if(z.dead)continue;const T=ZT[z.t];if(Math.abs(z.x-s.x)<T.h*.38&&Math.abs(z.y-T.h*.4-s.y)<T.h*.45){const dd=Math.min(s.d,z.hp);z.hp-=dd;s.d-=dd;z.hit=.12;if(z.hp<=0)kill(z,s);if(s.d<=0){s.dead=1;break}}}
@@ -154,7 +154,7 @@ function ambient(dt){const p=STAGES[stage].pt;for(const a of AMB){
 function drawKnight(i){const p=kpos(i),k=knights[i],m=M[i],sh=k.shootT>0,im=I[m+(sh?'f':'d')];if(!im)return;const md=META[m]?META[m][sh?'f':'d']:[im.width/2,im.height];
  const sc=.74;g.drawImage(im,p.x-md[0]*sc,p.y-md[1]*sc,im.width*sc,im.height*sc);
  if(Object.values(userMonth).includes(i)){}}
-function drawGate(q){const [x0,x1,y0,y1]=q.r,w=x1-x0,h=y1-y0,locked=q.max>0&&q.hp>0,bad=q.t==='-'||q.t==='/';
+function drawGate(q){if(q.t==='0')return;const [x0,x1,y0,y1]=q.r,w=x1-x0,h=y1-y0,locked=q.max>0&&q.hp>0,bad=q.t==='-'||q.t==='/';
  g.save();g.globalAlpha=locked?.55:.72;g.fillStyle=bad?'#e0262e':(locked?'#5a6a8a':'#2b6bff');if(q.flash>0)g.fillStyle='#fff';rr(x0+4,y0+4,w-8,h-8,8);g.fill();g.restore();
  txt(gl(q),x0+w/2,locked?y0+48:y0+h/2+20,locked?40:58,'#fff',bad?'#4a0000':'#08205a');
  if(locked){const p=q.hp/q.max;rr(x0+14,y1-36,w-28,26,13);g.fillStyle='rgba(0,0,0,.75)';g.fill();rr(x0+16,y1-34,(w-32)*p,22,11);g.fillStyle='#ffb020';g.fill();txt('🔒 '+q.hp,x0+w/2,y1-16,20,'#fff')}}
@@ -163,9 +163,9 @@ function drawZ(z){const T=ZT[z.t],im=I[(Math.floor(z.f)%2?'z2_':'z_')+z.t]||I['z
  if(T.hp>=40){const p=Math.max(0,z.hp/z.max),bw=Math.min(260,w);rr(z.x-bw/2,z.y-h-18,bw,12,6);g.fillStyle='rgba(0,0,0,.7)';g.fill();rr(z.x-bw/2+1,z.y-h-17,(bw-2)*p,10,5);g.fillStyle='#ff4d4d';g.fill();
   if(T.hp>=150)txt(T.nm,z.x,z.y-h-26,T.hp>=2500?34:22,'#fff','#400')}}
 function drawShot(s){const m=M[s.m];if(s.gift){const im=I[m+'gj'];if(im){const h=170,w=h*im.width/im.height;g.drawImage(im,s.x-w/2,s.y-h/2,w,h)}}
- else{const im=I[m+'j'];if(im){const h=s.name?78:56,w=h*im.width/im.height;g.drawImage(im,s.x-w/2,s.y-h/2,w,h)}}
+ else{const im=I[m+'j'];if(im){if(s.name){g.save();const rg=g.createRadialGradient(s.x,s.y,4,s.x,s.y,70);rg.addColorStop(0,'rgba(255,255,220,.8)');rg.addColorStop(1,'rgba(255,220,120,0)');g.fillStyle=rg;g.beginPath();g.arc(s.x,s.y,70,0,7);g.fill();g.restore()}const h=s.name?120:56,w=h*im.width/im.height;g.drawImage(im,s.x-w/2,s.y-h/2,w,h)}}
  if(s.d>=2.5&&!s.gift)txt(fmt(s.d),s.x,s.y-30,24,'#fff');if(s.gift)txt(fmt(s.d),s.x,s.y-90,30,'#ffd34d');
- if(s.name)txt(s.name,s.x,s.y+50,20,'#fff')}
+ if(s.name)txt(s.name,s.x,s.y+78,24,'#fff')}
 function drawFX(f){const im=I[f.k];if(!im)return;const p=f.e/f.d,sc=(f.big===1?1.7:1)*(0.5+Math.min(1,p*3)*0.9),a=p<.6?1:1-(p-.6)/.4;const h=360*sc*(f.big===1?1:.6),w=h*im.width/im.height;
  g.save();g.globalAlpha=a;g.globalCompositeOperation='lighter';g.drawImage(im,f.x-w/2,f.y-h*.75,w,h);g.globalCompositeOperation='source-over';g.drawImage(im,f.x-w/2,f.y-h*.75,w,h);g.restore()}
 function drawHUD(){const st=STAGES[stage];
