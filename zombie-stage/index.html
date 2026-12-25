@@ -17,7 +17,7 @@ const W=1080,H=1920,cv=document.getElementById('c'),g=cv.getContext('2d');
 const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 const M=['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'];
 const FULL=['JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI','JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'];
-const COST=[0,50,100,200,350,600,1000,1600,2500,4000,6000,9000,15000];
+const COST=[0,150,300,600,1050,1800,3000,4800,7500,12000,18000,27000,45000];
 const ZT={anak:{hp:1,sp:26,h:44,n:126,em:1,dm:.5,nm:'ZOMBIE BIASA'},prajurit:{hp:2,sp:24,h:48,n:136,em:2,dm:1,nm:'PRAJURIT'},brute:{hp:8,sp:20,h:62,n:160,em:5,dm:4,nm:'BRUTE'},
  boss:{hp:40,sp:16,h:92,n:220,em:20,dm:10,nm:'BOSS'},panglima:{hp:150,sp:13,h:132,n:290,em:100,dm:20,nm:'PANGLIMA'},
  raja:{hp:300,sp:11,h:172,n:360,em:250,dm:30,nm:'RAJA ZOMBIE'},kaisar:{hp:600,sp:10,h:230,n:450,em:500,dm:40,nm:'KAISAR ZOMBIE'},emperor:{hp:2500,sp:7,h:360,n:600,em:1000,dm:100,nm:'ZOMBIE EMPEROR'}};
@@ -25,15 +25,15 @@ const ZORD=Object.keys(ZT);
 // ---------- STAGES ----------
 const G=(t,v,hp)=>({t,v,hp:hp||0,max:hp||0});
 const STAGES=[
- {ar:'a1',n:'PADANG RUMPUT',tot:300,ov:null,pt:'leaf',gates:[G('0'),G('+',5,30),G('0'),G('0')]},
- {n:'HUTAN GELAP',tot:700,ov:['#1d5a2a',.38],pt:'leaf',gates:[G('x',2,70),G('+',5,40),G('-',5),G('0')]},
- {n:'GURUN TANDUS',tot:1300,ov:['#e8a040',.30],pt:'dust',gates:[G('x',3,120),G('+',10,60),G('0'),G('-',5)]},
- {n:'RAWA BERACUN',tot:1800,ov:['#3d5a1a',.42],pt:'bubble',gates:[G('x',3,180),G('+',10,90),G('/',2),G('-',5)]},
- {n:'PEGUNUNGAN SALJU',tot:2600,ov:['#9cc8ff',.30],pt:'snow',gates:[G('x',3,260),G('+',15,130),G('-',10),G('/',2)]},
- {n:'KOTA RERUNTUHAN',tot:4000,ov:['#55565c',.50],pt:'ash',gates:[G('x',5,380),G('+',15,180),G('/',2),G('-',10)]},
- {n:'GUNUNG BERAPI',tot:5000,ov:['#8a1a0a',.45],pt:'ember',gates:[G('x',5,520),G('+',20,250),G('-',20),G('/',2)]},
- {n:'ISTANA KEGELAPAN',tot:6500,ov:['#2a1650',.55],pt:'spark',gates:[G('x',5,720),G('+',20,350),G('/',2),G('-',20)]},
- {n:'TAKHTA EMPEROR',tot:10000,ov:['#3a0a5a',.60],pt:'void',gates:[G('x',10,1000),G('+',30,500),G('/',2),G('/',2)]}];
+ {ar:'a1',n:'PADANG RUMPUT',tot:1000,ov:null,pt:'leaf',gates:[G('0'),G('+',5,30),G('0'),G('0')]},
+ {n:'HUTAN GELAP',tot:2300,ov:['#1d5a2a',.38],pt:'leaf',gates:[G('x',2,70),G('+',5,40),G('-',5),G('0')]},
+ {n:'GURUN TANDUS',tot:4300,ov:['#e8a040',.30],pt:'dust',gates:[G('x',3,120),G('+',10,60),G('0'),G('-',5)]},
+ {n:'RAWA BERACUN',tot:6000,ov:['#3d5a1a',.42],pt:'bubble',gates:[G('x',3,180),G('+',10,90),G('/',2),G('-',5)]},
+ {n:'PEGUNUNGAN SALJU',tot:8700,ov:['#9cc8ff',.30],pt:'snow',gates:[G('x',3,260),G('+',15,130),G('-',10),G('/',2)]},
+ {n:'KOTA RERUNTUHAN',tot:13000,ov:['#55565c',.50],pt:'ash',gates:[G('x',5,380),G('+',15,180),G('/',2),G('-',10)]},
+ {n:'GUNUNG BERAPI',tot:16500,ov:['#8a1a0a',.45],pt:'ember',gates:[G('x',5,520),G('+',20,250),G('-',20),G('/',2)]},
+ {n:'ISTANA KEGELAPAN',tot:21500,ov:['#2a1650',.55],pt:'spark',gates:[G('x',5,720),G('+',20,350),G('/',2),G('-',20)]},
+ {n:'TAKHTA EMPEROR',tot:33000,ov:['#3a0a5a',.60],pt:'void',gates:[G('x',10,1000),G('+',30,500),G('/',2),G('/',2)]}];
 // gate rects: top, mid, left, right  (x0,x1,y0,y1)
 const ARENA={old:{img:'arena',GR:[[379,714,725,822],[415,671,918,1010],[126,333,1042,1136],[767,962,1042,1136]],kY:1560,fun:[620,830],lane:[1045,780],lose:1470,spawn:[40,600],persp:0},
  a1:{img:'arena1',GR:[[344,735,1238,1318],[407,669,1398,1476],[118,333,1490,1566],[752,962,1490,1566]],kY:1790,fun:[1060,1240],lane:[1575,1330],lose:1700,spawn:[300,760],persp:[170,1240]}};
@@ -116,7 +116,7 @@ function update(dt){swayT+=dt;rapid=Math.max(0,rapid-dt);shake=Math.max(0,shake-
  if(stageState==='play'){const iv=rapid>0?.4:1.3;for(const i of openList()){const k=knights[i];k.cd-=dt;if(k.cd<=0){k.cd=iv*(0.85+Math.random()*.3);fire(i)}}}
  knights.forEach(k=>k.shootT=Math.max(0,k.shootT-dt));
  // spawn
- if(stageState!=='lose'){spawnAcc+=dt*(1+stage*.5);while(spawnAcc>=1&&zReserve>0&&Z.length<300){spawnAcc--;spawnZ(false)}if(spawnAcc>3)spawnAcc=3;
+ if(stageState!=='lose'){spawnAcc+=dt*(1+stage*.5)*3;while(spawnAcc>=1&&zReserve>0&&Z.length<300){spawnAcc--;spawnZ(false)}if(spawnAcc>3)spawnAcc=3;
   if(stage===8&&!emperorDone&&zReserve<STAGES[8].tot*0.75){emperorDone=true;spawnZ(false,'emperor');const e=Z[Z.length-1];e.x=540;e.y=AR.persp?AR.spawn[0]:-60;showBanner('⚠️ ZOMBIE EMPEROR DATANG!','#ff4d4d',3.5);SFX.boom();shake=1}}
  // zombies
  for(const z of Z){if(z.dead)continue;const T=ZT[z.t];z.hit=Math.max(0,z.hit-dt);if(stageState!=='play'&&stageState!=='intro'){continue}
