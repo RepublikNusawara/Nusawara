@@ -76,7 +76,7 @@ let swayT=0;
 function kpos(i){const n=Math.min(unlocked,12),row=i<6?0:1,inRow=row?n-6:Math.min(6,n),c=row?i-6:i;const span=Math.min(inRow,6)*96;
  const cx=540+Math.sin(swayT*2*Math.PI/16)*Math.max(40,(860-span)/2);return{x:cx+(c-(inRow-1)/2)*96,y:AR.kY-row*70}}
 // ---------- SHOTS ----------
-function fire(i,opt={}){const p=kpos(i);const k=knights[i];k.shootT=.22;
+function fire(i,opt={}){let o=opt.from!=null?opt.from:i;if(o>=unlocked)o=null;let p;if(o==null){const ol=openList(),a=kpos(ol[0]),b=kpos(ol[ol.length-1]);p={x:(a.x+b.x)/2,y:a.y}}else{p=kpos(o);knights[o].shootT=.22}
  S.push({m:i,off:60+Math.random()*80,x:p.x+(Math.random()-.5)*10,y:p.y-150,vy:opt.gift?-900:-760,d:opt.d||2,gift:!!opt.gift,name:opt.name||null,passed:0,tx:null,life:4});if(!opt.gift)SFX.pew()}
 function applyGate(s,gi){const q=GATES[gi];s.passed|=1<<gi;
  if(q.t==='x'){const nd=s.d*q.v,cp=s.gift?1:Math.min(q.v,4);s.d=nd/cp;for(let k=1;k<cp;k++)S.push({...s,x:s.x+(k%2?1:-1)*Math.ceil(k/2)*26,y:s.y+Math.random()*20})}
@@ -96,15 +96,15 @@ const cmCd={};const ADMIN=['@anty_verse','@nusawara.republik'];
 function comment(u,text){window.__lastc=u;const s=(text||'').trim().toLowerCase();
  if(ADMIN.includes(u.toLowerCase())){const zm=s.match(/^!\s*z\s*(\d)\s*(\d+)?\s*$/);if(zm){const t=ZORD[parseInt(zm[1])-1];/* z1..z8 */if(t){const n=Math.min(100,parseInt(zm[2]||'1'));for(let i=0;i<n;i++)setTimeout(()=>spawnZ(false,t),i*120)}return}
   const jm=s.match(/^!\s*(\d+)\s*$/);if(jm&&[1,5,10].includes(+jm[1])){gift(u,'gift',+jm[1],1);return}}
- const up=s.toUpperCase();for(let i=0;i<12;i++){const re=new RegExp('\\b('+FULL[i]+'|'+M[i]+')\\b');if(re.test(up)){if(i<unlocked){userMonth[u]=i}else{showBanner('🔒 Kesatria '+FULL[i]+' masih terkunci!','#aaa',2);}break}}
+ const up=s.toUpperCase();for(let i=0;i<12;i++){const re=new RegExp('\\b('+FULL[i]+'|'+M[i]+')\\b');if(re.test(up)){userMonth[u]=i;if(i>=unlocked)showBanner('🔒 Kesatria '+FULL[i]+' belum terbuka – jurus gift tetap keluar!','#ccc',2.2);break}}
  const now=performance.now();if(cmCd[u]>now)return;cmCd[u]=now+1500;
  const ol=openList();const i=userMonth[u]!=null&&userMonth[u]<unlocked?userMonth[u]:ol[Math.random()*ol.length|0];fire(i,{d:2,name:u})}
 function like(){rapid=Math.min(10,rapid+1.5)}
 function gift(u,name,coins,n){n=Math.max(1,Math.min(n||1,100));const c=coins||1;TG[u]=(TG[u]||0)+c*n;
- for(let r=0;r<n;r++)setTimeout(()=>{heroShow(u,name);thanks(u);const ol=openList(),mine=userMonth[u]!=null&&userMonth[u]<unlocked?userMonth[u]:null;
-  if(c>=10){ol.forEach((i,j)=>setTimeout(()=>fire(i,{gift:1,d:40,name:u}),j*90));showBanner(u+' • SEMUA KESATRIA JURUS PAMUNGKAS!','#ffd34d',2.5)}
-  else{const N=c>=5?6:3,D=c>=5?30:25;for(let j=0;j<N;j++)setTimeout(()=>fire(mine!=null?mine:ol[j%ol.length],{gift:1,d:D,name:u}),j*160);showBanner(u+' • '+N+' JURUS ANDALAN!','#ffd34d',2)}},r*1500)}
-function heroShow(u,gname){const mi=userMonth[u]!=null&&userMonth[u]<unlocked?userMonth[u]:-1;if(HC&&HC.u===u){HC.e=Math.min(HC.e,.5);return}if(HQ.some(h=>h.u===u))return;HQ.push({u,mi,gname,e:0});if(HQ.length>4)HQ.shift()}
+ for(let r=0;r<n;r++)setTimeout(()=>{heroShow(u,name);thanks(u);const ol=openList(),mine=userMonth[u]!=null?userMonth[u]:null;const N=c>=10?12:c>=5?6:3,D=c>=10?40:c>=5?30:25;
+  for(let j=0;j<N;j++)setTimeout(()=>{if(mine!=null)fire(mine,{gift:1,d:D,name:u});else if(c>=10)fire(j,{gift:1,d:D,name:u,from:ol[j%ol.length]});else fire(ol[j%ol.length],{gift:1,d:D,name:u})},j*(c>=10?110:160));
+  showBanner(u+' • '+N+' JURUS ANDALAN'+(mine!=null?' '+FULL[mine]:'')+'!','#ffd34d',2.2)},r*1700)}
+function heroShow(u,gname){const mi=userMonth[u]!=null?userMonth[u]:-1;if(HC&&HC.u===u){HC.e=Math.min(HC.e,.5);return}if(HQ.some(h=>h.u===u))return;HQ.push({u,mi,gname,e:0});if(HQ.length>4)HQ.shift()}
 function tgInfo(u,us){if(!us)return;const pic=us.profilePictureUrl||(us.profilePicture&&[].concat(us.profilePicture.url||us.profilePicture.urls||[])[0]);const o=TGI[u]||(TGI[u]={});if(us.nickname)o.nick=us.nickname;
  if(pic&&o.src!==pic){o.src=pic;const im=new Image();im.referrerPolicy='no-referrer';im.onload=()=>{o.img=im};im.src=pic}}
 // ---------- UPDATE ----------
