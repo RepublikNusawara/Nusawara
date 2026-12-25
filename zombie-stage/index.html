@@ -35,8 +35,8 @@ const STAGES=[
  {n:'ISTANA KEGELAPAN',tot:21500,ov:['#2a1650',.55],pt:'spark',gates:[G('x',5,720),G('+',20,350),G('/',2),G('-',20)]},
  {n:'TAKHTA EMPEROR',tot:33000,ov:['#3a0a5a',.60],pt:'void',gates:[G('x',10,1000),G('+',30,500),G('/',2),G('/',2)]}];
 // gate rects: top, mid, left, right  (x0,x1,y0,y1)
-const ARENA={old:{img:'arena',GR:[[379,714,725,822],[415,671,918,1010],[126,333,1042,1136],[767,962,1042,1136]],kY:1560,fun:[620,830],lane:[1045,780],lose:1470,spawn:[40,600],persp:0},
- a1:{img:'arena1',GR:[[404,670,1251,1366],[0,0,-200,-190],[124,311,1244,1386],[759,946,1244,1386]],kY:1565,fun:[9999,9999],lane:[0,0],lose:1425,spawn:[400,800],persp:[400,1250],spread:1}};
+const ARENA={old:{img:'arena',GR:[[379,714,725,822],[415,671,918,1010],[126,333,1042,1136],[767,962,1042,1136]],kY:1480,fun:[620,830],lane:[1045,780],lose:1470,spawn:[40,600],persp:0},
+ a1:{img:'arena1',GR:[[404,670,1251,1366],[0,0,-200,-190],[124,311,1244,1386],[759,946,1244,1386]],kY:1665,fun:[9999,9999],lane:[0,0],lose:1425,spawn:[400,800],persp:[400,1250],spread:1}};
 let AR=ARENA.old;const GR=AR.GR;
 // ---------- ASSETS ----------
 const I={};let toLoad=0,META={};
@@ -74,7 +74,7 @@ function openList(){const a=[];for(let i=0;i<unlocked&&i<12;i++)a.push(i);return
 // ---------- KNIGHT FORMATION ----------
 let swayT=0;
 function kpos(i){const n=Math.min(unlocked,12),row=i<6?0:1,inRow=row?n-6:Math.min(6,n),c=row?i-6:i;const span=Math.min(inRow,6)*96;
- const cx=540+Math.sin(swayT*2*Math.PI/16)*Math.max(40,(860-span)/2);return{x:cx+(c-(inRow-1)/2)*96,y:AR.kY-row*70}}
+ const cx=540+Math.sin(swayT*2*Math.PI/16)*Math.max(40,(860-span)/2);return{x:cx+(c-(inRow-1)/2)*96,y:AR.kY+row*95}}
 // ---------- SHOTS ----------
 function fire(i,opt={}){let o=opt.from!=null?opt.from:i;if(o>=unlocked)o=null;let p;if(o==null){const ol=openList(),a=kpos(ol[0]),b=kpos(ol[ol.length-1]);p={x:(a.x+b.x)/2,y:a.y}}else{p=kpos(o);knights[o].shootT=.22}
  S.push({m:i,off:60+Math.random()*80,x:p.x+(Math.random()-.5)*10,y:p.y-150,vy:opt.gift?-900:-760,d:opt.d||1,gift:!!opt.gift,name:opt.name||null,passed:0,tx:null,life:4});if(!opt.gift)SFX.pew()}
@@ -193,7 +193,7 @@ function drawHUD(){const st=STAGES[stage];
    if(!cmp)txt(open?M[i]:'🔒',x,y+52,open?16:18,open?'#fff':'#888')}else txt('?',x,y+12,36,'#c9a0ff')}
  const by=cmp?y+34:y+66;if(unlocked<12){const need=COST[unlocked],p=Math.min(1,emas/need);rr(160,by,760,24,12);g.fillStyle='rgba(0,0,0,.6)';g.fill();rr(162,by+2,756*p,20,10);g.fillStyle='#ffd34d';g.fill();txt('Berikutnya: '+FULL[unlocked]+'  '+fmt(emas)+' / '+fmt(need)+' 💰',540,by+19,18,'#fff')}
  else{txt('❓ Kesatria ke-13: '+fmt(Math.min(emas,COST[12]))+' / '+fmt(COST[12])+' 💰',540,by+19,20,'#e0b0ff')}
- if(rapid>0)txt('⚡ TEMBAKAN CEPAT!',540,AR.kY-190,30,'#ffe14d');
+ if(rapid>0)txt('⚡ TEMBAKAN CEPAT!',540,AR.kY-170,30,'#ffe14d');
  if(LIVE)txt(liveStat,540,120,20,liveStat[0]==='●'?'#7dff8a':'#ffb0b0')}
 function drawHero(){if(!HC)return;const e=HC.e,a=e<.25?e/.25:e>2.6?(3-e)/.4:1,pop=e<.35?.5+.6*(1-Math.pow(1-e/.35,3)):1;const cx=540,cy=1000;g.save();g.globalAlpha=Math.max(0,a);
  const rg=g.createRadialGradient(cx,cy,30,cx,cy,480);rg.addColorStop(0,'rgba(255,230,120,.5)');rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,cy-480,W,960);
@@ -209,7 +209,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(ov){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=ov[1]*1.4;g.fillStyle=ov[0];g.fillRect(-20,-20,W+40,H+40);g.restore()}
  ambient(dt);GATES.forEach(drawGate);
  [...Z].sort((a,b)=>a.y-b.y).forEach(drawZ);
- const ol=openList();ol.slice().reverse().forEach(drawKnight);
+ const ol=openList();ol.slice().sort((a,b)=>kpos(a).y-kpos(b).y).forEach(drawKnight);
  S.forEach(drawShot);FX.forEach(drawFX);
  for(const p of PT){if(p.spark){g.fillStyle='rgba(255,240,180,'+(1-p.e)+')';g.beginPath();g.arc(p.x,p.y,10*(1-p.e)+2,0,7);g.fill()}else txt(p.t,p.x,p.y-p.e*40,20,'#ffd34d')}
  g.setTransform(1,0,0,1,0,0);drawHUD();drawHero();
