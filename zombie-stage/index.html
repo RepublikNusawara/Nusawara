@@ -18,9 +18,9 @@ const QS=new URLSearchParams(location.search),LIVE=QS.get('live')==='1';
 const M=['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'];
 const FULL=['JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI','JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'];
 const COST=[0,150,300,600,1050,1800,3000,4800,7500,12000,18000,27000,45000];
-const ZT={anak:{hp:1,sp:26,h:44,n:126,em:1,dm:.5,nm:'ZOMBIE BIASA'},prajurit:{hp:2,sp:24,h:48,n:136,em:2,dm:1,nm:'PRAJURIT'},brute:{hp:8,sp:20,h:62,n:160,em:5,dm:4,nm:'BRUTE'},
- boss:{hp:40,sp:16,h:92,n:220,em:20,dm:10,nm:'BOSS'},panglima:{hp:150,sp:13,h:132,n:290,em:100,dm:20,nm:'PANGLIMA'},
- raja:{hp:300,sp:11,h:172,n:360,em:250,dm:30,nm:'RAJA ZOMBIE'},kaisar:{hp:600,sp:10,h:230,n:450,em:500,dm:40,nm:'KAISAR ZOMBIE'},emperor:{hp:2500,sp:7,h:360,n:600,em:1000,dm:100,nm:'ZOMBIE EMPEROR'}};
+const ZT={anak:{hp:2,sp:26,h:44,n:126,em:1,dm:.5,nm:'ZOMBIE BIASA'},prajurit:{hp:4,sp:24,h:48,n:136,em:2,dm:1,nm:'PRAJURIT'},brute:{hp:8,sp:20,h:62,n:160,em:5,dm:4,nm:'BRUTE'},
+ boss:{hp:16,sp:16,h:92,n:220,em:20,dm:10,nm:'BOSS'},panglima:{hp:32,sp:13,h:132,n:290,em:100,dm:20,nm:'PANGLIMA'},
+ raja:{hp:64,sp:11,h:172,n:360,em:250,dm:30,nm:'RAJA ZOMBIE'},kaisar:{hp:128,sp:10,h:230,n:450,em:500,dm:40,nm:'KAISAR ZOMBIE'},emperor:{hp:256,sp:7,h:360,n:600,em:1000,dm:100,nm:'ZOMBIE EMPEROR'}};
 const ZORD=Object.keys(ZT);
 // ---------- STAGES ----------
 const G=(t,v,hp)=>({t,v,hp:hp||0,max:hp||0});
@@ -77,7 +77,7 @@ function kpos(i){const n=Math.min(unlocked,12),row=i<6?0:1,inRow=row?n-6:Math.mi
  const cx=540+Math.sin(swayT*2*Math.PI/16)*Math.max(40,(860-span)/2);return{x:cx+(c-(inRow-1)/2)*96,y:AR.kY-row*70}}
 // ---------- SHOTS ----------
 function fire(i,opt={}){let o=opt.from!=null?opt.from:i;if(o>=unlocked)o=null;let p;if(o==null){const ol=openList(),a=kpos(ol[0]),b=kpos(ol[ol.length-1]);p={x:(a.x+b.x)/2,y:a.y}}else{p=kpos(o);knights[o].shootT=.22}
- S.push({m:i,off:60+Math.random()*80,x:p.x+(Math.random()-.5)*10,y:p.y-150,vy:opt.gift?-900:-760,d:opt.d||2,gift:!!opt.gift,name:opt.name||null,passed:0,tx:null,life:4});if(!opt.gift)SFX.pew()}
+ S.push({m:i,off:60+Math.random()*80,x:p.x+(Math.random()-.5)*10,y:p.y-150,vy:opt.gift?-900:-760,d:opt.d||1,gift:!!opt.gift,name:opt.name||null,passed:0,tx:null,life:4});if(!opt.gift)SFX.pew()}
 function applyGate(s,gi){const q=GATES[gi];s.passed|=1<<gi;
  if(q.t==='x'){const nd=s.d*q.v,cp=s.gift?1:Math.min(q.v,4);s.d=nd/cp;for(let k=1;k<cp;k++)S.push({...s,x:s.x+(k%2?1:-1)*Math.ceil(k/2)*26,y:s.y+Math.random()*20})}
  else if(q.t==='+'){const nd=s.d+q.v;const cp=s.gift?1:Math.min(1+Math.ceil(q.v/25),4);s.d=nd/cp;for(let k=1;k<cp;k++)S.push({...s,x:s.x+(k%2?1:-1)*Math.ceil(k/2)*26})}
@@ -88,7 +88,7 @@ function explode(s){const R=250;SFX.boom();shake=Math.max(shake,.6);FX.push({k:M
  let pool=s.d;const near=Z.filter(z=>!z.dead&&Math.hypot(z.x-s.x,(z.y-s.y)*1.3)<R).sort((a,b)=>Math.hypot(a.x-s.x,a.y-s.y)-Math.hypot(b.x-s.x,b.y-s.y));
  for(const z of near){if(pool<=0)break;const dd=Math.min(pool,z.hp);z.hp-=dd;pool-=dd;z.hit=.15;if(z.hp<=0)kill(z,s)}}
 function kill(z,s){z.dead=1;const T=ZT[z.t];emas+=T.em;killC[z.t]=(killC[z.t]||0)+1;PT.push({x:z.x,y:z.y-20,t:'+'+T.em,e:0});
- if(T.hp>=40){FX.push({k:M[s?s.m:0]+'gx',x:z.x,y:z.y,e:0,d:1,big:.6});shake=Math.max(shake,.3)}checkUnlock()}
+ if(T.hp>=16){FX.push({k:M[s?s.m:0]+'gx',x:z.x,y:z.y,e:0,d:1,big:.6});shake=Math.max(shake,.3)}checkUnlock()}
 function checkUnlock(){while(unlocked<12&&emas>=COST[unlocked]){emas-=COST[unlocked];unlocked++;SFX.unlock();showBanner('🔓 KESATRIA '+FULL[unlocked-1]+' TERBUKA!','#7fe8ff',3);HQ.push({mi:unlocked-1,u:'',gname:'',unlock:1,e:0})}
  if(unlocked===12&&emas>=COST[12]&&!window.__secret){window.__secret=1;showBanner('❓ KESATRIA KE-13... SEGERA HADIR!','#e0b0ff',3.5)}}
 // ---------- INTERACTION ----------
@@ -166,8 +166,8 @@ function drawGate(q){if(q.t==='0')return;const [x0,x1,y0,y1]=q.r,w=x1-x0,h=y1-y0
  if(locked)txt('🔒 '+q.hp,x0+w/2,y1-10,sm?20:22,'#ffd34d')}
 function drawZ(z){const T=ZT[z.t],im=I['zn_'+z.v+'_'+Math.floor(z.f)]||I['zn_'+z.t+'_1'];if(!im)return;const h=zh(z),w=h*im.width/im.height;
  g.save();if(z.hit>0)g.filter='brightness(2)';g.drawImage(im,z.x-w/2,z.y-h,w,h);g.restore();
- if(T.hp>=40){const p=Math.max(0,z.hp/z.max),bw=Math.min(260,w);rr(z.x-bw/2,z.y-h-18,bw,12,6);g.fillStyle='rgba(0,0,0,.7)';g.fill();rr(z.x-bw/2+1,z.y-h-17,(bw-2)*p,10,5);g.fillStyle='#ff4d4d';g.fill();
-  if(T.hp>=150&&h>120)txt(T.nm,z.x,z.y-h-26,T.hp>=2500?34:22,'#fff','#400')}}
+ if(T.hp>=16){const p=Math.max(0,z.hp/z.max),bw=Math.min(260,w);rr(z.x-bw/2,z.y-h-18,bw,12,6);g.fillStyle='rgba(0,0,0,.7)';g.fill();rr(z.x-bw/2+1,z.y-h-17,(bw-2)*p,10,5);g.fillStyle='#ff4d4d';g.fill();
+  if(T.hp>=32&&h>120)txt(T.nm,z.x,z.y-h-26,T.hp>=256?34:22,'#fff','#400')}}
 function drawShot(s){const m=M[s.m];const ang=Math.atan2(s.vx||0,-(s.vy||-1));g.save();g.translate(s.x,s.y);g.rotate(ang);g.translate(-s.x,-s.y);if(s.gift){const im=I[m+'gj'];if(im){const h=170,w=h*im.width/im.height;g.drawImage(im,s.x-w/2,s.y-h/2,w,h)}}
  else{const im=I[m+'j'];if(im){if(s.name){g.save();const rg=g.createRadialGradient(s.x,s.y,4,s.x,s.y,70);rg.addColorStop(0,'rgba(255,255,220,.8)');rg.addColorStop(1,'rgba(255,220,120,0)');g.fillStyle=rg;g.beginPath();g.arc(s.x,s.y,70,0,7);g.fill();g.restore()}const h=s.name?120:56,w=h*im.width/im.height;g.drawImage(im,s.x-w/2,s.y-h/2,w,h)}}
  g.restore();if(s.d>=2.5&&!s.gift)txt(fmt(s.d),s.x,s.y-30,24,'#fff');if(s.gift)txt(fmt(s.d),s.x,s.y-90,30,'#ffd34d');
