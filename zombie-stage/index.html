@@ -64,7 +64,7 @@ function stageMix(){const s=stage+1,arr=[];for(let k=0;k<Math.min(s,7);k++)arr.p
 function pickType(){const mix=stageMix();const w=[100,45,14,3.2,1.2,.45,.18];let tot=0;mix.forEach((t,i)=>tot+=w[i]);let r=Math.random()*tot;for(let i=0;i<mix.length;i++){r-=w[i];if(r<=0)return mix[i]}return 'anak'}
 function spawnZ(initial,forceType){if(!forceType){if(zReserve<=0)return;zReserve--}const t=forceType||pickType(),T=ZT[t];
  const sp=AR.spawn,y0=AR.persp?sp[0]:-20;Z.push({t,v:t==='anak'&&Math.random()<.45?'anak2':t,hp:T.hp,max:T.hp,x:AR.persp?140+Math.random()*800:120+Math.random()*840,y:initial?sp[0]+Math.random()*(sp[1]-sp[0])*(AR.persp?.55:1):y0-Math.random()*(AR.persp?10:60),f:1+Math.random()*11,hit:0})}
-function zh(z){const T=ZT[z.t];if(!AR.persp)return T.h;const p=Math.max(0,Math.min(1,(z.y-AR.persp[0])/(AR.persp[1]-AR.persp[0])));return T.n*(0.22+0.78*p*p)}
+function zh(z){const T=ZT[z.t];if(!AR.persp)return T.h;const p=Math.max(0,Math.min(1,(z.y-AR.persp[0])/(AR.persp[1]-AR.persp[0])));return T.n*(0.45+0.55*Math.pow(p,1.3))}
 // ---------- HELPERS ----------
 function rr(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
 function txt(t,x,y,sz,col,st,al='center'){g.font='900 '+sz+'px Arial';g.textAlign=al;g.textBaseline='alphabetic';g.lineJoin='round';g.lineWidth=Math.max(3,sz/5);g.strokeStyle=st||'#000';g.strokeText(t,x,y);g.fillStyle=col;g.fillText(t,x,y)}
