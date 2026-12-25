@@ -128,7 +128,10 @@ function update(dt){swayT+=dt;rapid=Math.max(0,rapid-dt);shake=Math.max(0,shake-
  if(def<=0&&stageState==='play'){stageState='lose';stT=0;SFX.lose();showBanner('PASUKAN TERDESAK! ULANGI STAGE '+(stage+1),'#ff5a5a',4)}
  if(stageState==='play'&&zReserve<=0&&Z.length===0&&(stage<8||emperorDone)){stageState='clear';stT=0;SFX.win();showBanner(stage<8?'STAGE '+(stage+1)+' MENANG! 🎉':'ZOMBIE EMPEROR KALAH! 🏆','#7dff8a',4.5)}
  // shots
- for(const s of S){if(s.dead)continue;s.life-=dt;if(s.life<=0){s.dead=1;continue}const py=s.y;s.y+=s.vy*dt;
+ for(const s of S){if(s.dead)continue;s.life-=dt;if(s.life<=0){s.dead=1;continue}const py=s.y;s.vx=s.vx||0;
+  {const gt=AR.GR[0][2];if(!s.tg||s.tg.dead){let best=null,bd=1e9;for(const z of Z){if(z.dead||z.y-zh(z)*.4>s.y)continue;const d=Math.abs(z.x-s.x)*1.5+(s.y-z.y);if(d<bd){bd=d;best=z}}s.tg=best}
+   const z=s.tg;if(z&&(s.y<gt||z.y>gt)){const sp=Math.hypot(s.vx,s.vy)||760,tx=z.x-s.x,ty=(z.y-zh(z)*.45)-s.y,L=Math.hypot(tx,ty)||1,k=Math.min(1,dt*(s.gift?4:6));s.vx+=(tx/L*sp-s.vx)*k;s.vy+=(ty/L*sp-s.vy)*k;const n=Math.hypot(s.vx,s.vy);s.vx*=sp/n;s.vy*=sp/n}}
+  s.x+=s.vx*dt;s.y+=s.vy*dt;
   // steer side lanes toward top gate
   if(s.y<AR.lane[0]&&s.y>AR.lane[1]){if(s.lane==null)s.lane=s.x<380?-1:s.x>720?1:0;if(s.lane){const tx=540+s.lane*(s.off||0);const k=Math.min(1,(AR.lane[0]-s.y)/180);s.x+=(tx-s.x)*Math.min(1,dt*3.2*k+dt)}}
   for(let gi=0;gi<4;gi++){if(s.passed&(1<<gi))continue;const r=GATES[gi].r;if(s.x>=r[0]&&s.x<=r[1]&&py>=r[2]&&s.y<=r[3]){const q=GATES[gi];
@@ -137,7 +140,7 @@ function update(dt){swayT+=dt;rapid=Math.max(0,rapid-dt);shake=Math.max(0,shake-
   if(s.dead)continue;
   if(s.gift){const hitZ=Z.find(z=>{if(z.dead)return false;const h=zh(z);return Math.abs(z.x-s.x)<h*.45&&Math.abs(z.y-h*.4-s.y)<h*.5});if(hitZ||s.y<(AR.persp?200:160)){explode(s);s.dead=1}}
   else{for(const z of Z){if(z.dead)continue;const h=zh(z);if(Math.abs(z.x-s.x)<h*.38&&Math.abs(z.y-h*.4-s.y)<h*.45){const dd=Math.min(s.d,z.hp);z.hp-=dd;s.d-=dd;z.hit=.12;if(z.hp<=0)kill(z,s);if(s.d<=0){s.dead=1;break}}}
-   if(s.y<60)s.dead=1}}
+   if(s.y<60||s.y>H||s.x<-50||s.x>W+50)s.dead=1}}
  S=S.filter(s=>!s.dead);if(S.length>500)S.splice(0,S.length-500);
  for(const f of FX)f.e+=dt;FX=FX.filter(f=>f.e<f.d);for(const p of PT)p.e+=dt;PT=PT.filter(p=>p.e<1);
  for(const q of GATES)q.flash=Math.max(0,q.flash-dt);
@@ -166,9 +169,9 @@ function drawZ(z){const T=ZT[z.t],im=I['zn_'+z.v+'_'+Math.floor(z.f)]||I['zn_'+z
  g.save();if(z.hit>0)g.filter='brightness(2)';g.drawImage(im,z.x-w/2,z.y-h,w,h);g.restore();
  if(T.hp>=40){const p=Math.max(0,z.hp/z.max),bw=Math.min(260,w);rr(z.x-bw/2,z.y-h-18,bw,12,6);g.fillStyle='rgba(0,0,0,.7)';g.fill();rr(z.x-bw/2+1,z.y-h-17,(bw-2)*p,10,5);g.fillStyle='#ff4d4d';g.fill();
   if(T.hp>=150&&h>120)txt(T.nm,z.x,z.y-h-26,T.hp>=2500?34:22,'#fff','#400')}}
-function drawShot(s){const m=M[s.m];if(s.gift){const im=I[m+'gj'];if(im){const h=170,w=h*im.width/im.height;g.drawImage(im,s.x-w/2,s.y-h/2,w,h)}}
+function drawShot(s){const m=M[s.m];const ang=Math.atan2(s.vx||0,-(s.vy||-1));g.save();g.translate(s.x,s.y);g.rotate(ang);g.translate(-s.x,-s.y);if(s.gift){const im=I[m+'gj'];if(im){const h=170,w=h*im.width/im.height;g.drawImage(im,s.x-w/2,s.y-h/2,w,h)}}
  else{const im=I[m+'j'];if(im){if(s.name){g.save();const rg=g.createRadialGradient(s.x,s.y,4,s.x,s.y,70);rg.addColorStop(0,'rgba(255,255,220,.8)');rg.addColorStop(1,'rgba(255,220,120,0)');g.fillStyle=rg;g.beginPath();g.arc(s.x,s.y,70,0,7);g.fill();g.restore()}const h=s.name?120:56,w=h*im.width/im.height;g.drawImage(im,s.x-w/2,s.y-h/2,w,h)}}
- if(s.d>=2.5&&!s.gift)txt(fmt(s.d),s.x,s.y-30,24,'#fff');if(s.gift)txt(fmt(s.d),s.x,s.y-90,30,'#ffd34d');
+ g.restore();if(s.d>=2.5&&!s.gift)txt(fmt(s.d),s.x,s.y-30,24,'#fff');if(s.gift)txt(fmt(s.d),s.x,s.y-90,30,'#ffd34d');
  if(s.name)txt(s.name,s.x,s.y+78,24,'#fff')}
 function drawFX(f){const im=I[f.k];if(!im)return;const p=f.e/f.d,sc=(f.big===1?1.7:1)*(0.5+Math.min(1,p*3)*0.9),a=p<.6?1:1-(p-.6)/.4;const h=360*sc*(f.big===1?1:.6),w=h*im.width/im.height;
  g.save();g.globalAlpha=a;g.globalCompositeOperation='lighter';g.drawImage(im,f.x-w/2,f.y-h*.75,w,h);g.globalCompositeOperation='source-over';g.drawImage(im,f.x-w/2,f.y-h*.75,w,h);g.restore()}
