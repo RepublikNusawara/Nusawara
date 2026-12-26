@@ -106,7 +106,7 @@ function comment(u,text){window.__lastc=u;const s=(text||'').trim().toLowerCase(
  const now=performance.now();if(cmCd[u]>now)return;cmCd[u]=now+1500;
  const ol=openList();const i=userMonth[u]!=null&&userMonth[u]<unlocked?userMonth[u]:ol[Math.random()*ol.length|0];CQ.push({i,u});if(CQ.length>40)CQ.shift()}
 let CQ=[],CSP=[];
-function spinUpdate(dt){const fast=CQ.length>6;while(CSP.length<3&&CQ.length){const q=CQ.shift(),used=CSP.map(c=>c.slot);let slot=[1,0,2].find(k=>!used.includes(k));CSP.push({...q,slot,x:540+(slot-1)*290,y:900,e:0,dur:fast?.75:1.4})}
+function spinUpdate(dt){const fast=CQ.length>6;while(CSP.length<3&&CQ.length){const q=CQ.shift(),used=CSP.map(c=>c.slot);let slot=[1,0,2].find(k=>!used.includes(k));CSP.push({...q,slot,x:540+(slot-1)*290,y:900,e:0,dur:fast?1.1:2.1})}
  for(const c of CSP){c.e+=dt;if(c.e>=c.dur){c.done=1;const sp=spinPos(c,1);fire(c.i,{d:2,name:c.u,at:{x:sp.x,y:sp.y}})}}CSP=CSP.filter(c=>!c.done)}
 function spinPos(c,p){const a=-Math.PI/2+p*Math.PI*6,R=120;return{x:c.x+Math.cos(a)*R,y:c.y+Math.sin(a)*R,rot:a+Math.PI}}
 function drawSpin(){for(const c of CSP){const im=I[M[c.i]+'j'];if(!im)continue;const p=c.e/c.dur,pop=p<.12?p/.12:1;g.save();
