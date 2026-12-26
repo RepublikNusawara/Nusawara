@@ -254,7 +254,17 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(banner){const e=banner.e,a=e<.2?e/.2:e>banner.d-.4?(banner.d-e)/.4:1;g.save();g.globalAlpha=Math.max(0,a);rr(60,1180,960,110,30);g.fillStyle='rgba(0,0,0,.72)';g.fill();
   g.font='900 44px Arial';let sz=44;while(g.measureText(banner.t).width>920&&sz>22){sz-=2;g.font='900 '+sz+'px Arial'}txt(banner.t,540,1250,sz,banner.col);g.restore()}}
 function loop(now){try{frame(now)}catch(e){g.setTransform(1,0,0,1,0,0);txt('Error: '+e.message,540,960,26,'#f66')}requestAnimationFrame(loop)}
-startStage(0);requestAnimationFrame(loop);
+// ---------- AUTO UPDATE + LANJUT ----------
+const MYV=parseInt(QS.get('v')||'0')||0;
+function saveState(){try{const ti={};for(const k in TGI)ti[k]={nick:TGI[k].nick,src:TGI[k].src};
+ localStorage.setItem('zs_state',JSON.stringify({t:Date.now(),stage,stOff,round,emas,unlocked,def,zReserve:zReserve+Z.filter(z=>!z.dead).length,TG,TGI:ti,userMonth,GQ}))}catch(e){}}
+function loadState(){try{const j=JSON.parse(localStorage.getItem('zs_state')||'null');localStorage.removeItem('zs_state');if(!j||Date.now()-j.t>15*60000)return false;
+ stOff=j.stOff||0;round=j.round||1;startStage(j.stage||0);emas=j.emas||0;unlocked=j.unlocked||1;def=j.def!=null?j.def:100;zReserve=j.zReserve;Z=[];
+ Object.assign(TG,j.TG||{});Object.assign(userMonth,j.userMonth||{});GQ=j.GQ||[];for(const k in (j.TGI||{})){const o=TGI[k]={nick:j.TGI[k].nick,src:j.TGI[k].src};if(o.src){const im=new Image();im.referrerPolicy='no-referrer';im.onload=()=>{o.img=im};im.src=o.src}}
+ for(let i=0;i<Math.min(30,zReserve);i++){spawnZ(true)}return true}catch(e){return false}}
+function checkUpdate(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>MYV){saveState();QS.set('v',j.v);location.replace(location.pathname+'?'+QS.toString())}}).catch(()=>{})}
+setInterval(checkUpdate,60000);setTimeout(checkUpdate,8000);
+if(!loadState())startStage(0);requestAnimationFrame(loop);
 // ---------- LIVE ----------
 function handle(ev,d){if(!d)return;const u='@'+(d.user&&d.user.uniqueId||d.uniqueId||'penonton');
  if(ev==='gift'){tgInfo(u,d.user||d);if(d.giftType===1&&!d.repeatEnd)return;gift(u,d.giftName||(d.extendedGiftInfo&&d.extendedGiftInfo.name)||'gift',d.diamondCount||(d.extendedGiftInfo&&d.extendedGiftInfo.diamond_count)||1,d.repeatCount)}
