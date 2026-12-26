@@ -63,7 +63,7 @@ let stage=0,round=1,emas=0,unlocked=1,def=100,zReserve=0,Z=[],S=[],FX=[],PT=[],G
 const userMonth={},TG={},TGI={},killC={};let HQ=[],HC=null;
 const knights=[];for(let i=0;i<12;i++)knights.push({i,cd:Math.random()*1.5,shootT:0});
 function startStage(s,keep){const same=keep&&s===stage;stage=s;const st=STAGES[s];AR=ARENA[st.ar||'old'];if(!same)GATES=st.gates.map((q,i)=>({...q,hp:0,max:0,r:AR.GR[i],flash:0}));zReserve=st.tot;Z=[];S=[];def=100;stageState='intro';stT=0;emperorDone=false;spawnAcc=0;try{playBGM()}catch(e){}
- for(let i=0;i<Math.min(30+Math.round(stage*7.5),st.tot);i++)spawnZ(true);showBanner('STAGE '+SN(),'#ffd34d',3)}
+ for(let i=0;i<Math.min(Math.round((30+stage*7.5)*KF()),st.tot);i++)spawnZ(true);showBanner('STAGE '+SN(),'#ffd34d',3)}
 function stageMix(){const s=stage+1,arr=[];for(let k=0;k<Math.min(s,7);k++)arr.push(ZORD[k]);return arr}
 function pickType(){const mix=stageMix();const w=[100,45,14,3.2,1.2,.45,.18];let tot=0;mix.forEach((t,i)=>tot+=w[i]);let r=Math.random()*tot;for(let i=0;i<mix.length;i++){r-=w[i];if(r<=0)return mix[i]}return 'anak'}
 function spawnZ(initial,forceType){if(!forceType){if(zReserve<=0)return;zReserve--}const t=forceType||pickType(),T=ZT[t];
@@ -97,6 +97,7 @@ function checkUnlock(){while(unlocked<12&&emas>=COST[unlocked]){emas-=COST[unloc
  if(unlocked===12&&emas>=COST[12]&&!window.__secret){window.__secret=1;showBanner('❓ KESATRIA KE-13... SEGERA HADIR!','#e0b0ff',3.5)}}
 // ---------- INTERACTION ----------
 const cmCd={};const ADMIN=['@anty_verse','@nusawara.republik'];
+function KF(){return .5*Math.max(1,Math.min(unlocked,12))}
 let stOff=0;function SN(){return stage+1+stOff}
 function comment(u,text){window.__lastc=u;const s=(text||'').trim().toLowerCase();
  if(ADMIN.includes(u.toLowerCase())){const sm=s.match(/^!\s*s\s*([1-9])(?:\s+s?\s*(\d{1,2}))?\s*$/i);if(sm){const a=parseInt(sm[1]);stOff=sm[2]?Math.max(1,parseInt(sm[2]))-a:0;startStage(a-1);return}const zm=s.match(/^!\s*z\s*([1-9])\s*(\d+)?\s*$/);if(zm){const k=parseInt(zm[1]),t=k<=2?'anak':ZORD[k-2],v=k===1?'anak':k===2?'anak2':t;const n=Math.min(100,parseInt(zm[2]||'1'));for(let i=0;i<n;i++)setTimeout(()=>{spawnZ(false,t);Z[Z.length-1].v=v;if(k===9)playBGM()},i*120);return}
@@ -125,7 +126,7 @@ function update(dt){giftQueue(dt);bgmChk-=dt;if(bgmChk<=0){bgmChk=1;try{playBGM(
  if(stageState==='play'){const iv=rapid>0?.4:1.3;for(const i of openList()){const k=knights[i];k.cd-=dt;if(k.cd<=0){k.cd=iv*(0.85+Math.random()*.3);fire(i)}}}
  knights.forEach(k=>k.shootT=Math.max(0,k.shootT-dt));
  // spawn
- if(stageState!=='lose'){spawnAcc+=dt*(1+stage*.5)*1.5;while(spawnAcc>=1&&zReserve>0&&Z.length<150){spawnAcc--;spawnZ(false)}if(spawnAcc>3)spawnAcc=3;
+ if(stageState!=='lose'){spawnAcc+=dt*(1+stage*.5)*1.5*KF();while(spawnAcc>=1&&zReserve>0&&Z.length<Math.min(300,Math.round(150*KF()))){spawnAcc--;spawnZ(false)}if(spawnAcc>3)spawnAcc=3;
   if(stage===8&&!emperorDone&&zReserve<STAGES[8].tot*0.75){emperorDone=true;spawnZ(false,'emperor');const e=Z[Z.length-1];e.x=540;e.ox=0;e.y=AR.persp?AR.spawn[0]:-60;showBanner('⚠️ ZOMBIE EMPEROR DATANG!','#ff4d4d',3.5);SFX.boom();shake=1}}
  // zombies
  for(const z of Z){if(z.dead)continue;const T=ZT[z.t];z.hit=Math.max(0,z.hit-dt);if(stageState!=='play'&&stageState!=='intro'){continue}
