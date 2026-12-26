@@ -126,7 +126,7 @@ function update(dt){giftQueue(dt);bgmChk-=dt;if(bgmChk<=0){bgmChk=1;try{playBGM(
  if(stageState==='play'){const iv=rapid>0?.8:2.6,ol=openList(),step=iv/ol.length;fireAcc+=dt;if(fireAcc>step*2)fireAcc=step*2;while(fireAcc>=step){fireAcc-=step;fire(ol[fireIdx++%ol.length])}}
  knights.forEach(k=>k.shootT=Math.max(0,k.shootT-dt));
  // spawn
- if(stageState!=='lose'){{const n=Z.filter(z=>!z.dead).length;spawnAcc+=dt*(n<20?30:n>50?7.5:15)}while(spawnAcc>=1&&zReserve>0&&Z.length<Math.min(300,Math.round(150*KF()))){spawnAcc--;spawnZ(false)}if(spawnAcc>3)spawnAcc=3;
+ if(stageState!=='lose'){{const n=Z.filter(z=>!z.dead).length;spawnAcc+=dt*(n<20?20:n>50?5:10)}while(spawnAcc>=1&&zReserve>0&&Z.length<Math.min(300,Math.round(150*KF()))){spawnAcc--;spawnZ(false)}if(spawnAcc>3)spawnAcc=3;
   if(stage===8&&!emperorDone&&zReserve<STAGES[8].tot*0.75){emperorDone=true;spawnZ(false,'emperor');const e=Z[Z.length-1];e.x=540;e.ox=0;e.y=AR.persp?AR.spawn[0]:-60;showBanner('⚠️ ZOMBIE EMPEROR DATANG!','#ff4d4d',3.5);SFX.boom();shake=1}}
  // zombies
  for(const z of Z){if(z.dead)continue;const T=ZT[z.t];z.hit=Math.max(0,z.hit-dt);if(stageState!=='play'&&stageState!=='intro'){continue}
