@@ -107,10 +107,12 @@ function comment(u,text){window.__lastc=u;const s=(text||'').trim().toLowerCase(
  const ol=openList();const i=userMonth[u]!=null&&userMonth[u]<unlocked?userMonth[u]:ol[Math.random()*ol.length|0];CQ.push({i,u});if(CQ.length>40)CQ.shift()}
 let CQ=[],CSP=[];
 function spinUpdate(dt){const fast=CQ.length>6;while(CSP.length<3&&CQ.length){const q=CQ.shift(),used=CSP.map(c=>c.slot);let slot=[1,0,2].find(k=>!used.includes(k));CSP.push({...q,slot,x:540+(slot-1)*290,y:900,e:0,dur:fast?.75:1.4})}
- for(const c of CSP){c.e+=dt;if(c.e>=c.dur){c.done=1;fire(c.i,{d:2,name:c.u,at:{x:c.x,y:c.y}})}}CSP=CSP.filter(c=>!c.done)}
-function drawSpin(){for(const c of CSP){const im=I[M[c.i]+'j'];if(!im)continue;const p=c.e/c.dur,pop=p<.15?p/.15:1,ang=p*Math.PI*6,h=300*pop,w=h*im.width/im.height;g.save();
- const rg=g.createRadialGradient(c.x,c.y,10,c.x,c.y,190);rg.addColorStop(0,'rgba(255,240,170,.55)');rg.addColorStop(1,'rgba(255,200,80,0)');g.fillStyle=rg;g.beginPath();g.arc(c.x,c.y,190,0,7);g.fill();
- g.translate(c.x,c.y);g.rotate(ang);g.drawImage(im,-w/2,-h/2,w,h);g.restore();txt(c.u,c.x,c.y+175,28,'#fff')}}
+ for(const c of CSP){c.e+=dt;if(c.e>=c.dur){c.done=1;const sp=spinPos(c,1);fire(c.i,{d:2,name:c.u,at:{x:sp.x,y:sp.y}})}}CSP=CSP.filter(c=>!c.done)}
+function spinPos(c,p){const a=-Math.PI/2+p*Math.PI*6,R=120;return{x:c.x+Math.cos(a)*R,y:c.y+Math.sin(a)*R,rot:a+Math.PI}}
+function drawSpin(){for(const c of CSP){const im=I[M[c.i]+'j'];if(!im)continue;const p=c.e/c.dur,pop=p<.12?p/.12:1;g.save();
+ g.strokeStyle='rgba(255,230,140,'+(.35*pop)+')';g.lineWidth=6;g.setLineDash([14,12]);g.beginPath();g.arc(c.x,c.y,120,0,7);g.stroke();g.setLineDash([]);
+ for(let k=4;k>=0;k--){const q=Math.max(0,p-k*.018),sp=spinPos(c,q),h=(170-k*14)*pop,w=h*im.width/im.height;g.globalAlpha=k?0.18*(5-k)/5:1;g.save();g.translate(sp.x,sp.y);g.rotate(sp.rot);g.drawImage(im,-w/2,-h/2,w,h);g.restore()}
+ g.restore();txt(c.u,c.x,c.y+10,26,'#fff')}}
 function like(){rapid=Math.min(10,rapid+1.5)}
 let GQ=[],GJ=null,gjId=0;
 function gift(u,name,coins,n){n=Math.max(1,Math.min(n||1,100));const c=coins||1;TG[u]=(TG[u]||0)+c*n;TGflash[u]=2;setTimeout(saveTG,1500);
