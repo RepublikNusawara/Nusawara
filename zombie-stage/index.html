@@ -246,7 +246,7 @@ startStage(0);requestAnimationFrame(loop);
 // ---------- LIVE ----------
 function handle(ev,d){if(!d)return;const u='@'+(d.user&&d.user.uniqueId||d.uniqueId||'penonton');
  if(ev==='gift'){tgInfo(u,d.user||d);if(d.giftType===1&&!d.repeatEnd)return;gift(u,d.giftName||(d.extendedGiftInfo&&d.extendedGiftInfo.name)||'gift',d.diamondCount||(d.extendedGiftInfo&&d.extendedGiftInfo.diamond_count)||1,d.repeatCount)}
- else if(ev==='chat'||ev==='comment')comment(u,d.comment||d.text||'');else if(ev==='like')like()}
+ else if(ev==='chat'||ev==='comment'){if(ADMIN.includes(u.toLowerCase()))tgInfo(u,d.user||d);comment(u,d.comment||d.text||'')}else if(false)comment(u,d.comment||d.text||'');else if(ev==='like')like()}
 function connectLive(){const src=QS.get('src')||'tikfinity';let url;
  if(src==='tiktools')url='wss://api.tik.tools?uniqueId='+encodeURIComponent(QS.get('user')||'')+'&apiKey='+encodeURIComponent(QS.get('key')||'');else url=QS.get('ws')||'ws://localhost:21213/';
  let ws;try{ws=new WebSocket(url)}catch(e){liveStat='✕ gagal sambung';setTimeout(connectLive,5000);return}
