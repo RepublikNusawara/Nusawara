@@ -52,7 +52,9 @@ function noise(d,v=.3,lp=900){if(!AU.on)return;const c=AU.ctx,b=c.createBuffer(1
 const SFX={pew(){tone(900,.08,'square',.03,500)},hit(){tone(220,.06,'triangle',.04,120)},gate(){tone(523,.12,'sine',.12);setTimeout(()=>tone(784,.2,'sine',.12),110)},boom(){noise(.9,.5,700);tone(90,.6,'sine',.3,40)},
  unlock(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.25,'triangle',.14),i*120))},win(){[392,523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.3,'square',.08),i*140))},lose(){tone(300,.8,'sawtooth',.08,80)}};
 const BGM=[...Array(9)].map((_,i)=>{const a=new Audio('music/'+(i+1)+'.mp3');a.loop=true;a.preload='auto';a.volume=.32;return a});let bgmCur=-1;
-function playBGM(){if(!AU.on)return;const i=stage;if(bgmCur===i&&!BGM[i].paused)return;BGM.forEach((a,j)=>{if(j!==i)a.pause()});BGM[i].currentTime=bgmCur===i?BGM[i].currentTime:0;bgmCur=i;BGM[i].play().catch(()=>{})}
+const TL={anak:0,prajurit:1,brute:2,boss:3,panglima:4,raja:5,kaisar:6,emperor:8};let bgmChk=0;
+function bgmLevel(){let m=stage;for(const z of Z)if(!z.dead&&TL[z.t]>m)m=TL[z.t];return m}
+function playBGM(){if(!AU.on)return;const i=bgmLevel();if(bgmCur===i&&!BGM[i].paused)return;BGM.forEach((a,j)=>{if(j!==i)a.pause()});BGM[i].currentTime=bgmCur===i?BGM[i].currentTime:0;bgmCur=i;BGM[i].play().catch(()=>{})}
 const THX=[...Array(16)].map((_,i)=>{const a=new Audio('thx/'+i+'.mp3');a.preload='auto';return a});let thxQ=[],thxCur=null,thxG=0;
 function thanks(u){if(!AU.on)return;if(thxCur&&thxCur.u===u||thxQ.some(q=>q.u===u))return;const i=userMonth[u]!=null?userMonth[u]:12+(thxG++%4);thxQ.push({u,i});if(thxQ.length>3)thxQ.shift();if(!thxCur)thxNext()}
 function thxNext(){const q=thxQ.shift();if(!q){thxCur=null;return}thxCur=q;const a=THX[q.i];a.currentTime=0;a.onended=thxNext;a.play().catch(()=>thxNext())}
@@ -97,7 +99,7 @@ function checkUnlock(){while(unlocked<12&&emas>=COST[unlocked]){emas-=COST[unloc
 const cmCd={};const ADMIN=['@anty_verse','@nusawara.republik'];
 let stOff=0;function SN(){return stage+1+stOff}
 function comment(u,text){window.__lastc=u;const s=(text||'').trim().toLowerCase();
- if(ADMIN.includes(u.toLowerCase())){const sm=s.match(/^!\s*s\s*([1-9])(?:\s+s?\s*(\d{1,2}))?\s*$/i);if(sm){const a=parseInt(sm[1]);stOff=sm[2]?Math.max(1,parseInt(sm[2]))-a:0;startStage(a-1);return}const zm=s.match(/^!\s*z\s*(\d)\s*(\d+)?\s*$/);if(zm){const t=ZORD[parseInt(zm[1])-1];/* z1..z8 */if(t){const n=Math.min(100,parseInt(zm[2]||'1'));for(let i=0;i<n;i++)setTimeout(()=>spawnZ(false,t),i*120)}return}
+ if(ADMIN.includes(u.toLowerCase())){const sm=s.match(/^!\s*s\s*([1-9])(?:\s+s?\s*(\d{1,2}))?\s*$/i);if(sm){const a=parseInt(sm[1]);stOff=sm[2]?Math.max(1,parseInt(sm[2]))-a:0;startStage(a-1);return}const zm=s.match(/^!\s*z\s*([1-9])\s*(\d+)?\s*$/);if(zm){const k=parseInt(zm[1]),t=k<=2?'anak':ZORD[k-2],v=k===1?'anak':k===2?'anak2':t;const n=Math.min(100,parseInt(zm[2]||'1'));for(let i=0;i<n;i++)setTimeout(()=>{spawnZ(false,t);Z[Z.length-1].v=v;if(k===9)playBGM()},i*120);return}
   const jm=s.match(/^!\s*(\d+)\s*$/);if(jm&&[1,5,10].includes(+jm[1])){gift(u,'gift',+jm[1],1);return}}
  const up=s.toUpperCase();for(let i=0;i<12;i++){const re=new RegExp('\\b('+FULL[i]+'|'+M[i]+')\\b');if(re.test(up)){userMonth[u]=i;if(i>=unlocked)showBanner('🔒 Kesatria '+FULL[i]+' belum terbuka – jurus gift tetap keluar!','#ccc',2.2);break}}
  const now=performance.now();if(cmCd[u]>now)return;cmCd[u]=now+1500;
@@ -111,7 +113,7 @@ function heroShow(u,gname){const mi=userMonth[u]!=null?userMonth[u]:-1;if(HC&&HC
 function tgInfo(u,us){if(!us)return;const pic=us.profilePictureUrl||(us.profilePicture&&[].concat(us.profilePicture.url||us.profilePicture.urls||[])[0]);const o=TGI[u]||(TGI[u]={});if(us.nickname)o.nick=us.nickname;
  if(pic&&o.src!==pic){o.src=pic;const im=new Image();im.referrerPolicy='no-referrer';im.onload=()=>{o.img=im};im.src=pic}}
 // ---------- UPDATE ----------
-function update(dt){swayT+=dt;rapid=Math.max(0,rapid-dt);shake=Math.max(0,shake-dt*1.5);
+function update(dt){bgmChk-=dt;if(bgmChk<=0){bgmChk=1;try{playBGM()}catch(e){}}swayT+=dt;rapid=Math.max(0,rapid-dt);shake=Math.max(0,shake-dt*1.5);
  if(banner){banner.e+=dt;if(banner.e>banner.d)banner=null}
  if(stageState==='intro'){stT+=dt;if(stT>2.5)stageState='play'}
  if(stageState==='clear'||stageState==='lose'){stT+=dt;if(stT>4.5){if(stageState==='clear'){if(stage<8)startStage(stage+1);else{round++;startStage(0)}}else startStage(stage,1)}}
