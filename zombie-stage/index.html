@@ -101,13 +101,13 @@ function KF(){return Math.max(1,Math.min(unlocked,12))}
 let stOff=0,fireAcc=0,fireIdx=0;function SN(){return stage+1+stOff}
 function comment(u,text){window.__lastc=u;const s=(text||'').trim().toLowerCase();
  if(ADMIN.includes(u.toLowerCase())){const sm=s.match(/^!\s*s\s*([1-9])(?:\s+s?\s*(\d{1,2}))?\s*$/i);if(sm){const a=parseInt(sm[1]);stOff=sm[2]?Math.max(1,parseInt(sm[2]))-a:0;startStage(a-1);return}const zm=s.match(/^!\s*z\s*([1-9])\s*(\d+)?\s*$/);if(zm){const k=parseInt(zm[1]),t=k<=2?'anak':ZORD[k-2],v=k===1?'anak':k===2?'anak2':t;const n=Math.min(100,parseInt(zm[2]||'1'));for(let i=0;i<n;i++)setTimeout(()=>{spawnZ(false,t);Z[Z.length-1].v=v;if(k===9)playBGM()},i*120);return}
-  const jm=s.match(/^!\s*(\d+)\s*$/);if(jm&&[1,5,10].includes(+jm[1])){gift(u,'gift',+jm[1],1);return}}
+  if(/^!\s*reset\s*$/.test(s)){for(const k in TG)delete TG[k];for(const k in TGflash)delete TGflash[k];try{localStorage.removeItem('zs_tg')}catch(e){}return}const jm=s.match(/^!\s*(\d+)\s*$/);if(jm&&[1,5,10].includes(+jm[1])){gift(u,'gift',+jm[1],1);return}}
  const up=s.toUpperCase();for(let i=0;i<12;i++){const re=new RegExp('\\b('+FULL[i]+'|'+M[i]+')\\b');if(re.test(up)){userMonth[u]=i;if(i>=unlocked)showBanner('🔒 Kesatria '+FULL[i]+' belum terbuka – jurus gift tetap keluar!','#ccc',2.2);break}}
  const now=performance.now();if(cmCd[u]>now)return;cmCd[u]=now+1500;
  const ol=openList();const i=userMonth[u]!=null&&userMonth[u]<unlocked?userMonth[u]:ol[Math.random()*ol.length|0];fire(i,{d:2,name:u})}
 function like(){rapid=Math.min(10,rapid+1.5)}
 let GQ=[],GJ=null,gjId=0;
-function gift(u,name,coins,n){n=Math.max(1,Math.min(n||1,100));const c=coins||1;TG[u]=(TG[u]||0)+c*n;TGflash[u]=2;
+function gift(u,name,coins,n){n=Math.max(1,Math.min(n||1,100));const c=coins||1;TG[u]=(TG[u]||0)+c*n;TGflash[u]=2;setTimeout(saveTG,1500);
  const last=GQ[GQ.length-1];if(last&&last.u===u&&last.c===c)last.n+=n;else GQ.push({u,name,c,n})}
 function giftQueue(dt){if(GJ){GJ.t+=dt;const alive=S.some(s=>s.job===GJ.id);if((GJ.fired>=GJ.N&&!alive&&GJ.t>1.2)||GJ.t>9)GJ=null;return}
  if(!GQ.length)return;const q=GQ[0];q.n--;if(q.n<=0)GQ.shift();runGift(q.u,q.name,q.c)}
@@ -260,6 +260,8 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
 function loop(now){try{frame(now)}catch(e){g.setTransform(1,0,0,1,0,0);txt('Error: '+e.message,540,960,26,'#f66')}requestAnimationFrame(loop)}
 // ---------- AUTO UPDATE + LANJUT ----------
 const MYV=parseInt(QS.get('v')||'0')||0;
+function saveTG(){try{const ti={};for(const k in TG)if(TGI[k])ti[k]={nick:TGI[k].nick,src:TGI[k].src};localStorage.setItem('zs_tg',JSON.stringify({TG,TGI:ti}))}catch(e){}}
+function loadTG(){try{const j=JSON.parse(localStorage.getItem('zs_tg')||'null');if(!j)return;Object.assign(TG,j.TG||{});for(const k in (j.TGI||{})){if(TGI[k]&&TGI[k].img)continue;const o=TGI[k]={nick:j.TGI[k].nick,src:j.TGI[k].src};if(o.src){const im=new Image();im.referrerPolicy='no-referrer';im.onload=()=>{o.img=im};im.src=o.src}}}catch(e){}}
 function saveState(){try{const ti={};for(const k in TGI)ti[k]={nick:TGI[k].nick,src:TGI[k].src};
  localStorage.setItem('zs_state',JSON.stringify({t:Date.now(),stage,stOff,round,emas,unlocked,def,zReserve:zReserve+Z.filter(z=>!z.dead).length,TG,TGI:ti,userMonth,GQ}))}catch(e){}}
 function loadState(){try{const j=JSON.parse(localStorage.getItem('zs_state')||'null');localStorage.removeItem('zs_state');if(!j||Date.now()-j.t>15*60000)return false;
@@ -268,7 +270,7 @@ function loadState(){try{const j=JSON.parse(localStorage.getItem('zs_state')||'n
 return true}catch(e){return false}}
 function checkUpdate(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>MYV){saveState();QS.set('v',j.v);location.replace(location.pathname+'?'+QS.toString())}}).catch(()=>{})}
 setInterval(checkUpdate,60000);setTimeout(checkUpdate,8000);
-if(!loadState())startStage(0);requestAnimationFrame(loop);
+if(!loadState())startStage(0);loadTG();requestAnimationFrame(loop);
 // ---------- LIVE ----------
 function handle(ev,d){if(!d)return;const u='@'+(d.user&&d.user.uniqueId||d.uniqueId||'penonton');
  if(ev==='gift'){tgInfo(u,d.user||d);if(d.giftType===1&&!d.repeatEnd)return;gift(u,d.giftName||(d.extendedGiftInfo&&d.extendedGiftInfo.name)||'gift',d.diamondCount||(d.extendedGiftInfo&&d.extendedGiftInfo.diamond_count)||1,d.repeatCount)}
