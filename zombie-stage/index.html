@@ -232,6 +232,7 @@ function drawHUD(){const st=STAGES[stage];
  const by=cmp?y+34:y+66;if(unlocked<12){const need=COST[unlocked],p=Math.min(1,emas/need);rr(160,by,760,24,12);g.fillStyle='rgba(0,0,0,.6)';g.fill();rr(162,by+2,756*p,20,10);g.fillStyle='#ffd34d';g.fill();txt('Berikutnya: '+FULL[unlocked]+'  '+fmt(emas)+' / '+fmt(need)+' 💰',540,by+19,18,'#fff')}
  else{txt('❓ Kesatria ke-13: '+fmt(Math.min(emas,COST[12]))+' / '+fmt(COST[12])+' 💰',540,by+19,20,'#e0b0ff')}
  if(rapid>0)txt('⚡ TEMBAKAN CEPAT!',540,AR.kY-170,30,'#ffe14d');
+ {const on=bgmCur>=0&&BGM[bgmCur]&&!BGM[bgmCur].paused,t=on?'🎵 Musik ON':'🔇 Musik diblokir';g.font='900 20px Arial';const w=g.measureText(t).width+28;rr(1056-w,40,w,40,20);g.fillStyle=on?'rgba(10,60,20,.8)':'rgba(110,0,0,.85)';g.fill();txt(t,1056-w/2,67,20,on?'#7dff8a':'#ffd0d0')}
  if(LIVE)txt(liveStat,540,120,20,liveStat[0]==='●'?'#7dff8a':'#ffb0b0')}
 function drawHero(){if(!HC)return;const e=HC.e,a=e<.25?e/.25:e>2.6?(3-e)/.4:1,pop=e<.35?.5+.6*(1-Math.pow(1-e/.35,3)):1;const cx=540,cy=1000;g.save();g.globalAlpha=Math.max(0,a);
  const rg=g.createRadialGradient(cx,cy,30,cx,cy,480);rg.addColorStop(0,'rgba(255,230,120,.5)');rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,cy-480,W,960);
