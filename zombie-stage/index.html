@@ -80,7 +80,7 @@ let swayT=0;
 function kpos(i){const n=Math.min(unlocked,12),row=i<6?0:1,inRow=row?n-6:Math.min(6,n),c=row?i-6:i;const span=Math.min(inRow,6)*96;
  const cx=540+Math.sin(swayT*2*Math.PI/16)*Math.max(40,(860-span)/2);return{x:cx+(c-(inRow-1)/2)*96,y:AR.kY+row*95}}
 // ---------- SHOTS ----------
-function fire(i,opt={}){let o=opt.from!=null?opt.from:i;if(o>=unlocked)o=null;let p;if(o==null){const ol=openList(),a=kpos(ol[0]),b=kpos(ol[ol.length-1]);p={x:(a.x+b.x)/2,y:a.y}}else{p=kpos(o);knights[o].shootT=.22}
+function fire(i,opt={}){let o=opt.from!=null?opt.from:i;if(o>=unlocked)o=null;let p;if(opt.at){p={x:opt.at.x,y:opt.at.y+150};o=-1}else if(o==null){const ol=openList(),a=kpos(ol[0]),b=kpos(ol[ol.length-1]);p={x:(a.x+b.x)/2,y:a.y}}else{p=kpos(o);knights[o].shootT=.22}if(o===-1)o=null;
  S.push({m:i,off:60+Math.random()*80,x:p.x+(Math.random()-.5)*10,y:p.y-150,vy:opt.gift?-900:-760,d:opt.d||1,gift:!!opt.gift,job:opt.job||0,name:opt.name||null,passed:0,tx:null,life:4});if(!opt.gift)SFX.pew()}
 function applyGate(s,gi){const q=GATES[gi];s.passed|=1<<gi;
  if(q.t==='x'){const nd=s.d*q.v,cp=s.gift?1:Math.min(q.v,4);s.d=nd/cp;for(let k=1;k<cp;k++)S.push({...s,x:s.x+(k%2?1:-1)*Math.ceil(k/2)*26,y:s.y+Math.random()*20})}
@@ -104,7 +104,13 @@ function comment(u,text){window.__lastc=u;const s=(text||'').trim().toLowerCase(
   if(/^!\s*reset\s*$/.test(s)){for(const k in TG)delete TG[k];for(const k in TGflash)delete TGflash[k];try{localStorage.removeItem('zs_tg')}catch(e){}return}const jm=s.match(/^!\s*(\d+)\s*$/);if(jm&&[1,5,10].includes(+jm[1])){gift(u,'gift',+jm[1],1);return}}
  const up=s.toUpperCase();for(let i=0;i<12;i++){const re=new RegExp('\\b('+FULL[i]+'|'+M[i]+')\\b');if(re.test(up)){userMonth[u]=i;if(i>=unlocked)showBanner('🔒 Kesatria '+FULL[i]+' belum terbuka – jurus gift tetap keluar!','#ccc',2.2);break}}
  const now=performance.now();if(cmCd[u]>now)return;cmCd[u]=now+1500;
- const ol=openList();const i=userMonth[u]!=null&&userMonth[u]<unlocked?userMonth[u]:ol[Math.random()*ol.length|0];fire(i,{d:2,name:u})}
+ const ol=openList();const i=userMonth[u]!=null&&userMonth[u]<unlocked?userMonth[u]:ol[Math.random()*ol.length|0];CQ.push({i,u});if(CQ.length>40)CQ.shift()}
+let CQ=[],CSP=[];
+function spinUpdate(dt){const fast=CQ.length>6;while(CSP.length<3&&CQ.length){const q=CQ.shift(),used=CSP.map(c=>c.slot);let slot=[1,0,2].find(k=>!used.includes(k));CSP.push({...q,slot,x:540+(slot-1)*290,y:900,e:0,dur:fast?.75:1.4})}
+ for(const c of CSP){c.e+=dt;if(c.e>=c.dur){c.done=1;fire(c.i,{d:2,name:c.u,at:{x:c.x,y:c.y}})}}CSP=CSP.filter(c=>!c.done)}
+function drawSpin(){for(const c of CSP){const im=I[M[c.i]+'j'];if(!im)continue;const p=c.e/c.dur,pop=p<.15?p/.15:1,ang=p*Math.PI*6,h=300*pop,w=h*im.width/im.height;g.save();
+ const rg=g.createRadialGradient(c.x,c.y,10,c.x,c.y,190);rg.addColorStop(0,'rgba(255,240,170,.55)');rg.addColorStop(1,'rgba(255,200,80,0)');g.fillStyle=rg;g.beginPath();g.arc(c.x,c.y,190,0,7);g.fill();
+ g.translate(c.x,c.y);g.rotate(ang);g.drawImage(im,-w/2,-h/2,w,h);g.restore();txt(c.u,c.x,c.y+175,28,'#fff')}}
 function like(){rapid=Math.min(10,rapid+1.5)}
 let GQ=[],GJ=null,gjId=0;
 function gift(u,name,coins,n){n=Math.max(1,Math.min(n||1,100));const c=coins||1;TG[u]=(TG[u]||0)+c*n;TGflash[u]=2;setTimeout(saveTG,1500);
@@ -118,7 +124,7 @@ function heroShow(u,gname){const mi=userMonth[u]!=null?userMonth[u]:-1;if(HC&&HC
 function tgInfo(u,us){if(!us)return;const pic=us.profilePictureUrl||(us.profilePicture&&[].concat(us.profilePicture.url||us.profilePicture.urls||[])[0]);const o=TGI[u]||(TGI[u]={});if(us.nickname)o.nick=us.nickname;
  if(pic&&o.src!==pic){o.src=pic;const im=new Image();im.referrerPolicy='no-referrer';im.onload=()=>{o.img=im};im.src=pic}}
 // ---------- UPDATE ----------
-function update(dt){giftQueue(dt);bgmChk-=dt;if(bgmChk<=0){bgmChk=1;try{playBGM()}catch(e){}}swayT+=dt;rapid=Math.max(0,rapid-dt);shake=Math.max(0,shake-dt*1.5);
+function update(dt){spinUpdate(dt);giftQueue(dt);bgmChk-=dt;if(bgmChk<=0){bgmChk=1;try{playBGM()}catch(e){}}swayT+=dt;rapid=Math.max(0,rapid-dt);shake=Math.max(0,shake-dt*1.5);
  if(banner){banner.e+=dt;if(banner.e>banner.d)banner=null}
  if(stageState==='intro'){stT+=dt;if(stT>2.5)stageState='play'}
  if(stageState==='clear'||stageState==='lose'){stT+=dt;if(stT>4.5){if(stageState==='clear'){if(stage<8)startStage(stage+1);else{round++;startStage(0)}}else startStage(stage,1)}}
@@ -252,7 +258,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(ov){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=ov[1]*1.4;g.fillStyle=ov[0];g.fillRect(-20,-20,W+40,H+40);g.restore()}
  ambient(dt);GATES.forEach(drawGate);
  const ol=openList();[...Z.map(z=>[z.y,z]),...ol.map(i=>[kpos(i).y+1,i])].sort((a,b)=>a[0]-b[0]).forEach(([y,o])=>typeof o==='number'?drawKnight(o):drawZ(o));
- S.forEach(drawShot);FX.forEach(drawFX);
+ S.forEach(drawShot);FX.forEach(drawFX);drawSpin();
  for(const p of PT){if(p.spark){g.fillStyle='rgba(255,240,180,'+(1-p.e)+')';g.beginPath();g.arc(p.x,p.y,10*(1-p.e)+2,0,7);g.fill()}else txt(p.t,p.x,p.y-p.e*40,20,'#ffd34d')}
  g.setTransform(1,0,0,1,0,0);drawHUD();drawHero();
  if(banner){const e=banner.e,a=e<.2?e/.2:e>banner.d-.4?(banner.d-e)/.4:1;g.save();g.globalAlpha=Math.max(0,a);rr(60,1180,960,110,30);g.fillStyle='rgba(0,0,0,.72)';g.fill();
