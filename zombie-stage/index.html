@@ -96,7 +96,7 @@ function checkUnlock(){while(unlocked<12&&emas>=COST[unlocked]){emas-=COST[unloc
 // ---------- INTERACTION ----------
 const cmCd={};const ADMIN=['@anty_verse','@nusawara.republik'];
 function comment(u,text){window.__lastc=u;const s=(text||'').trim().toLowerCase();
- if(ADMIN.includes(u.toLowerCase())){const zm=s.match(/^!\s*z\s*(\d)\s*(\d+)?\s*$/);if(zm){const t=ZORD[parseInt(zm[1])-1];/* z1..z8 */if(t){const n=Math.min(100,parseInt(zm[2]||'1'));for(let i=0;i<n;i++)setTimeout(()=>spawnZ(false,t),i*120)}return}
+ if(ADMIN.includes(u.toLowerCase())){const sm=s.match(/^!\s*s\s*([1-9])\s*$/i);if(sm){startStage(parseInt(sm[1])-1);return}const zm=s.match(/^!\s*z\s*(\d)\s*(\d+)?\s*$/);if(zm){const t=ZORD[parseInt(zm[1])-1];/* z1..z8 */if(t){const n=Math.min(100,parseInt(zm[2]||'1'));for(let i=0;i<n;i++)setTimeout(()=>spawnZ(false,t),i*120)}return}
   const jm=s.match(/^!\s*(\d+)\s*$/);if(jm&&[1,5,10].includes(+jm[1])){gift(u,'gift',+jm[1],1);return}}
  const up=s.toUpperCase();for(let i=0;i<12;i++){const re=new RegExp('\\b('+FULL[i]+'|'+M[i]+')\\b');if(re.test(up)){userMonth[u]=i;if(i>=unlocked)showBanner('🔒 Kesatria '+FULL[i]+' belum terbuka – jurus gift tetap keluar!','#ccc',2.2);break}}
  const now=performance.now();if(cmCd[u]>now)return;cmCd[u]=now+1500;
