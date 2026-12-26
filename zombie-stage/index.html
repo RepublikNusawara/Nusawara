@@ -208,7 +208,7 @@ function topBoard(x,y,w,h){const t=performance.now()/1000;g.save();
   g.font='900 17px Arial';const full=inf.nick||u;let nm=full;while(g.measureText(nm).width>w-160&&nm.length>4)nm=nm.slice(0,-2);if(nm!==full)nm+='…';
   txt(nm,x+70,yy+18,17,'#fff','#000','left');txt(fmt(c),x+w-36,yy+18,17,'#ffd34d','#000','right');goldCoin(x+w-20,yy+11,9)});
  for(const k in TGflash)TGflash[k]=Math.max(0,TGflash[k]-0.016);g.restore()}
-function drawQueue(){const L=GQ.slice(0,6);if(!L.length)return;const x=786,w=270,y0=548;
+function drawQueue(){const L=GQ.slice(0,6);if(!L.length)return;const x=24,w=270,y0=548;
  rr(x,y0,w,40+L.length*44+(GQ.length>6?28:0),16);g.fillStyle='rgba(8,8,26,.78)';g.fill();g.lineWidth=3;g.strokeStyle='#7fe8ff';g.stroke();txt('⏳ ANTRIAN GIFT',x+w/2,y0+28,19,'#7fe8ff');
  L.forEach((q,i)=>{const yy=y0+40+i*44,inf=TGI[q.u]||{},ax=x+26,ay=yy+18;g.save();g.beginPath();g.arc(ax,ay,16,0,7);g.closePath();if(inf.img){g.clip();g.drawImage(inf.img,ax-16,ay-16,32,32)}else{g.fillStyle='#3a3a6a';g.fill()}g.restore();
   g.font='900 17px Arial';const full=inf.nick||q.u;let nm=full;while(g.measureText(nm).width>w-120&&nm.length>4)nm=nm.slice(0,-2);if(nm!==full)nm+='…';
