@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-25T06:19:35+11:00",
-  "penduduk": 853,
+  "updatedAt": "2026-12-26T18:23:37+11:00",
+  "penduduk": 856,
   "warga": {
     "._yeeyy": {
       "username": "._yeeyy",
@@ -1623,6 +1623,13 @@
       "username": "dzaky_ziaaa6",
       "niwn": "NUS-000383",
       "terdaftar": "22 Nov 2026",
+      "houseId": null,
+      "follow": null
+    },
+    "earlyta.26": {
+      "username": "earlyta.26",
+      "niwn": "NUS-000856",
+      "terdaftar": "26 Des 2026",
       "houseId": null,
       "follow": null
     },
@@ -3635,6 +3642,13 @@
       "houseId": null,
       "follow": null
     },
+    "muhamadilhamsyukur": {
+      "username": "muhamadilhamsyukur",
+      "niwn": "NUS-000749",
+      "terdaftar": "9 Des 2026",
+      "houseId": null,
+      "follow": null
+    },
     "muhammad1004": {
       "username": "muhammad1004",
       "niwn": "NUS-000852",
@@ -5567,6 +5581,13 @@
       "houseId": null,
       "follow": null
     },
+    "warga_c6500b9b": {
+      "username": "warga_c6500b9b",
+      "niwn": "NUS-000274",
+      "terdaftar": "16 Nov 2026",
+      "houseId": null,
+      "follow": null
+    },
     "warga_c69f5c82": {
       "username": "warga_c69f5c82",
       "niwn": "NUS-000148",
@@ -7165,6 +7186,7 @@
     "dramapendk_09": "1b5b831a7d1726a51ca4bb73a3f260c0069d4f7bcbbf4df1ec7b8d4bc96c1c7c",
     "dyyxzyy": "4a8d40edd4011e98aa352cb38a0dacbf48443a74b6285b5f0fbb05183b9115ba",
     "dzaky_ziaaa6": "f2798a91a06236f349064d0304403e933b352982fb1ce0432d04bd36cd5fa879",
+    "earlyta.26": "af6c93d60c419818cc4d88bdff00807c6821ab91fb37410b0746a570a260ee1b",
     "egi_panjaitan": "7140f08b07ffdb4b5f30ef7741b302bb7c088e1cc2e681be74b78e26b6b21d68",
     "egipanjaitan": "236248fe93bb8186aaeb9a7c97f680b2927fa1f5aa378ff17934f0c5f77d41f6",
     "eh_eh_eh": "322f808400e4f5bfed3985f983c243e9b96a8d83f57aa46db9e871072fc71c64",
